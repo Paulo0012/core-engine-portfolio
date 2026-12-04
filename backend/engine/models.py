@@ -32,7 +32,7 @@ class Project(models.Model):
     # Imagem de Capa (Principal)
     cover_image = models.ImageField(upload_to='projects/covers/', null=True, blank=True)
     
-    # Vídeo de Demonstração (Opcional - Aceita MP4/MOV)
+    # Vídeo de Demonstração (Opcional - Aceita MP4/MOV legado ou Link externo ex: Google Drive)
     # FileExtensionValidator garante que o usuário não suba arquivos errados
     video_demo = models.FileField(
         upload_to='projects/videos/', 
@@ -40,6 +40,7 @@ class Project(models.Model):
         blank=True,
         validators=[FileExtensionValidator(allowed_extensions=['mp4', 'mov', 'avi'])]
     )
+    video_url = models.URLField(max_length=500, blank=True, null=True)
     
     # Repositórios
     github_link = models.URLField(blank=True, null=True)
@@ -160,4 +161,4 @@ class ContactInfo(models.Model):
         verbose_name_plural = "Informações de Contato"
 
     def __str__(self):
-        return "Contact Details"
+        return "Contact Details"

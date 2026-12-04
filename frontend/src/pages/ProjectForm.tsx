@@ -6,6 +6,7 @@ import {
 } from 'lucide-react';
 import api from '../services/api';
 import { useProjectSubmit } from '../hooks/useProjectSubmit';
+import { getGoogleDriveEmbedUrl, isGoogleDriveUrl } from '../utils/videoUrl';
 
 export default function ProjectForm() {
   const { id } = useParams();
@@ -13,7 +14,6 @@ export default function ProjectForm() {
   
   // Referências para os inputs de arquivo escondidos
   const fileInputRef = useRef<HTMLInputElement>(null);
-  const videoInputRef = useRef<HTMLInputElement>(null);
   const galleryInputRef = useRef<HTMLInputElement>(null);
 
   const { submitForm, loading, errorMsg, setErrorMsg } = useProjectSubmit(id);
@@ -28,11 +28,12 @@ export default function ProjectForm() {
     technologies: '',
     github_link: '',
     live_demo: '',
+    video_url: '',
   });
 
   // Estados para Armazenamento de Arquivos (Binários)
   const [coverImage, setCoverImage] = useState<File | null>(null);
-  const [demoVideo, setDemoVideo] = useState<File | null>(null);
+  const [hasLegacyVideo, setHasLegacyVideo] = useState(false);
   const [galleryImages, setGalleryImages] = useState<File[]>([]);
   
   // Estados para Visualização (Previews)
@@ -65,9 +66,11 @@ export default function ProjectForm() {
           technologies: p.technologies ? p.technologies.join(', ') : '',
           github_link: p.github_link || '',
           live_demo: p.live_demo || '',
+          video_url: p.video_url || '',
         });
+        setHasLegacyVideo(Boolean(p.video_demo && !p.video_url));
         if (p.cover_image) setPreview(p.cover_image);
-        if (p.gallery) setGalleryPreviews(p.gallery.map((img: any) => img.image));
+        if (p.gallery) setGalleryPreviews(p.gallery.map((img: { image: string }) => img.image));
       });
     }
   }, [id]);
@@ -90,8 +93,12 @@ export default function ProjectForm() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    await submitForm(formData, coverImage, demoVideo, galleryImages);
+    await submitForm(formData, coverImage, galleryImages);
   };
+
+  const trimmedVideoUrl = formData.video_url.trim();
+  const driveEmbedUrl = getGoogleDriveEmbedUrl(trimmedVideoUrl);
+  const isInvalidDriveLink = Boolean(trimmedVideoUrl) && isGoogleDriveUrl(trimmedVideoUrl) && !driveEmbedUrl;
 
   return (
     <div className="max-w-5xl mx-auto pb-48 pt-10 px-6 font-mono text-base text-gn-text">
@@ -248,12 +255,55 @@ export default function ProjectForm() {
             }} />
           </div>
 
-          <div onClick={() => videoInputRef.current?.click()} className="group h-56 border-2 border-dashed border-gn-surface/50 bg-white/50 rounded-2xl flex flex-col items-center justify-center gap-3 hover:border-gn-accent cursor-pointer transition-all">
-            <Film size={40} className={demoVideo ? 'text-gn-accent' : 'text-gn-surface'} />
-            <span className="text-[11px] font-bold text-gn-highlight uppercase tracking-widest">
-              {demoVideo ? 'Demo_Video_Ready ✅' : 'Demo_Video (Opcional)'}
-            </span>
-            <input type="file" ref={videoInputRef} hidden accept="video/*" onChange={e => setDemoVideo(e.target.files?.[0] || null)} />
+          <div className="min-h-56 bg-white/50 p-6 rounded-2xl border border-gn-surface/50 shadow-sm flex flex-col justify-between gap-4">
+            <div className="space-y-3">
+              <label className="text-xs font-bold text-gn-text uppercase tracking-widest flex items-center gap-2">
+                <Film size={16} className={driveEmbedUrl ? 'text-gn-accent' : 'text-gn-surface'} />
+                Demo_Video_Google_Drive (Opcional)
+              </label>
+              <input
+                type="url"
+                className="w-full bg-gn-bg border border-gn-surface/50 p-4 text-sm text-gn-highlight focus:border-gn-accent outline-none rounded-xl transition-all"
+                placeholder="https://drive.google.com/file/d/.../view?usp=sharing"
+                value={formData.video_url}
+                onChange={e => setFormData({ ...formData, video_url: e.target.value })}
+              />
+            </div>
+
+            <div className="space-y-1.5 text-[11px] leading-relaxed">
+              {driveEmbedUrl ? (
+                <div className="flex items-center justify-between gap-2 text-gn-highlight font-bold">
+                  <span>Link do Google Drive reconhecido ✅</span>
+                  <a
+                    href={driveEmbedUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="underline text-gn-accent hover:text-gn-highlight"
+                  >
+                    Testar player
+                  </a>
+                </div>
+              ) : isInvalidDriveLink ? (
+                <p className="text-red-600 font-bold">
+                  Link do Drive inválido: cole o link de um arquivo de vídeo específico (não de uma pasta).
+                </p>
+              ) : trimmedVideoUrl ? (
+                <p className="text-gn-highlight font-bold">
+                  URL de vídeo externo configurada.
+                </p>
+              ) : (
+                <p className="text-gn-text">
+                  Cole o link de compartilhamento do Google Drive com permissão{' '}
+                  <span className="font-bold text-gn-highlight">"Qualquer pessoa com o link (Leitor)"</span>.
+                </p>
+              )}
+
+              {hasLegacyVideo && !trimmedVideoUrl && (
+                <p className="text-gn-accent">
+                  Este projeto ainda possui um vídeo legado no servidor; cole um link do Drive acima para substituí-lo.
+                </p>
+              )}
+            </div>
           </div>
         </section>
 

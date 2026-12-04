@@ -22,6 +22,59 @@ def get_project(request, project_id: int):
     """Busca um nó específico com todos os ativos de mídia."""
     return get_object_or_404(Project, id=project_id)
 
+CATEGORY_MAP = {
+    'FULLSTACK': 'FULLSTACK',
+    'MACHINE_LEARNING': 'MACHINE_LEARNING',
+    'HARDWARE': 'HARDWARE',
+    'BE': 'FULLSTACK',
+    'AT': 'FULLSTACK',
+    'CV': 'MACHINE_LEARNING',
+    'IOT': 'HARDWARE',
+}
+
+
+def _clean_optional_str(value: Optional[str]) -> Optional[str]:
+    if value is None:
+        return None
+    stripped = value.strip()
+    return stripped if stripped else None
+
+
+def _parse_technologies(technologies: str) -> list:
+    if not isinstance(technologies, str):
+        return []
+    try:
+        parsed = json.loads(technologies)
+        return parsed if isinstance(parsed, list) else [str(parsed)]
+    except (ValueError, TypeError):
+        return [t.strip() for t in technologies.split(',') if t.strip()]
+
+
+def _build_project_data(
+    title: str,
+    category: str,
+    status: str,
+    technologies: str,
+    problem_statement: str,
+    solution_architecture: str,
+    impact_metrics: str,
+    github_link: Optional[str],
+    live_demo: Optional[str],
+) -> dict:
+    normalized_category = CATEGORY_MAP.get(category.strip().upper(), category.strip())
+    return {
+        'title': title,
+        'category': normalized_category,
+        'status': status,
+        'technologies': _parse_technologies(technologies),
+        'problem_statement': problem_statement,
+        'solution_architecture': solution_architecture,
+        'impact_metrics': impact_metrics,
+        'github_link': _clean_optional_str(github_link),
+        'live_demo': _clean_optional_str(live_demo),
+    }
+
+
 # --- ROTAS PROTEGIDAS (REQUEREM LOGIN) ---
 
 @router.post("/", response={201: ProjectOut}, auth=auth_bearer)
@@ -36,39 +89,18 @@ def create_project(
     impact_metrics: str = Form(...),
     github_link: str = Form(None),
     live_demo: str = Form(None),
+    video_url: str = Form(None),
     cover_image: UploadedFile = File(None), 
     demo_video: UploadedFile = File(None),
     gallery_images: List[UploadedFile] = File(None) 
 ):
     with transaction.atomic():
-        category_map = {
-            'FULLSTACK': 'FULLSTACK',
-            'MACHINE_LEARNING': 'MACHINE_LEARNING',
-            'HARDWARE': 'HARDWARE',
-            'BE': 'FULLSTACK',
-            'AT': 'FULLSTACK',
-            'CV': 'MACHINE_LEARNING',
-            'IOT': 'HARDWARE',
-        }
-        normalized_category = category_map.get(category.strip().upper(), category.strip())
-
-        project_data = {
-            'title': title,
-            'category': normalized_category,
-            'status': status,
-            'problem_statement': problem_statement,
-            'solution_architecture': solution_architecture,
-            'impact_metrics': impact_metrics,
-            'github_link': github_link if github_link != "" else None,
-            'live_demo': live_demo if live_demo != "" else None,
-        }
-        
-        techs = technologies
-        if isinstance(techs, str):
-            try:
-                project_data['technologies'] = json.loads(techs)
-            except:
-                project_data['technologies'] = [t.strip() for t in techs.split(',') if t]
+        project_data = _build_project_data(
+            title, category, status, technologies,
+            problem_statement, solution_architecture, impact_metrics,
+            github_link, live_demo,
+        )
+        project_data['video_url'] = _clean_optional_str(video_url)
 
         project = Project.objects.create(**project_data)
 
@@ -105,6 +137,7 @@ def update_project(
     impact_metrics: str = Form(...),
     github_link: str = Form(None),
     live_demo: str = Form(None),
+    video_url: str = Form(None),
     cover_image: UploadedFile = File(None), 
     demo_video: UploadedFile = File(None),
     gallery_images: List[UploadedFile] = File(None) 
@@ -113,37 +146,17 @@ def update_project(
     project = get_object_or_404(Project, id=project_id)
     
     with transaction.atomic():
-        category_map = {
-            'FULLSTACK': 'FULLSTACK',
-            'MACHINE_LEARNING': 'MACHINE_LEARNING',
-            'HARDWARE': 'HARDWARE',
-            'BE': 'FULLSTACK',
-            'AT': 'FULLSTACK',
-            'CV': 'MACHINE_LEARNING',
-            'IOT': 'HARDWARE',
-        }
-        normalized_category = category_map.get(category.strip().upper(), category.strip())
-
-        project_data = {
-            'title': title,
-            'category': normalized_category,
-            'status': status,
-            'problem_statement': problem_statement,
-            'solution_architecture': solution_architecture,
-            'impact_metrics': impact_metrics,
-            'github_link': github_link if github_link != "" else None,
-            'live_demo': live_demo if live_demo != "" else None,
-        }
-        
-        techs = technologies
-        if isinstance(techs, str):
-            try:
-                project_data['technologies'] = json.loads(techs)
-            except:
-                project_data['technologies'] = [t.strip() for t in techs.split(',') if t]
+        project_data = _build_project_data(
+            title, category, status, technologies,
+            problem_statement, solution_architecture, impact_metrics,
+            github_link, live_demo,
+        )
 
         for key, value in project_data.items():
             setattr(project, key, value)
+
+        if video_url is not None:
+            project.video_url = _clean_optional_str(video_url)
             
         if cover_image:
             project.cover_image = cover_image

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import axios from 'axios';
 import api from '../services/api';
 
 export interface ProjectFormData {
@@ -12,6 +13,7 @@ export interface ProjectFormData {
   technologies: string;
   github_link: string;
   live_demo: string;
+  video_url: string;
 }
 
 export function useProjectSubmit(id?: string) {
@@ -22,7 +24,6 @@ export function useProjectSubmit(id?: string) {
   const submitForm = async (
     formData: ProjectFormData, 
     coverImage: File | null, 
-    demoVideo: File | null, 
     galleryImages: File[]
   ) => {
     setLoading(true);
@@ -37,13 +38,13 @@ export function useProjectSubmit(id?: string) {
     data.append('impact_metrics', formData.impact_metrics);
     data.append('github_link', formData.github_link);
     data.append('live_demo', formData.live_demo);
+    data.append('video_url', formData.video_url);
     
     // Processamento de tecnologias
     const techArray = formData.technologies.split(',').map(t => t.trim()).filter(t => t !== "");
     data.append('technologies', JSON.stringify(techArray));
 
     if (coverImage) data.append('cover_image', coverImage);
-    if (demoVideo) data.append('demo_video', demoVideo);
     
     galleryImages.forEach((file) => {
       data.append('gallery_images', file);
@@ -62,12 +63,13 @@ export function useProjectSubmit(id?: string) {
         await api.post('/cases/', data, config);
       }
       navigate('/admin');
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error("Erro 422/500:", err);
       
       // Tratamento amigável de erro da API
-      const responseData = err.response?.data;
-      if (err.response?.status === 422 && responseData?.detail) {
+      const responseData = axios.isAxiosError(err) ? err.response?.data : undefined;
+      const status = axios.isAxiosError(err) ? err.response?.status : undefined;
+      if (status === 422 && responseData?.detail) {
         // Ninja retorna array de erros em 'detail'
         const firstError = Array.isArray(responseData.detail) 
             ? `${responseData.detail[0].loc?.join('.')}: ${responseData.detail[0].msg}`

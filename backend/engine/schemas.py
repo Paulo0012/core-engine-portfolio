@@ -29,6 +29,7 @@ class ProjectIn(Schema):
     impact_metrics: str
     github_link: Optional[str] = None
     live_demo: Optional[str] = None
+    video_url: Optional[str] = None
 
 class ProjectOut(Schema):
     """Esquema de SAÍDA (O que o seu Portfólio exibe)."""
@@ -45,12 +46,14 @@ class ProjectOut(Schema):
     # URLs de Mídia
     cover_image: Optional[str] = None
     video_demo: Optional[str] = None
+    video_url: Optional[str] = None
     
     # Lista de fotos extras (Ex: Fotos dos Isoladores da Equatorial)
     gallery: List[ProjectGalleryOut]
     
     github_link: Optional[str] = None
     live_demo: Optional[str] = None
+    video_url: Optional[str] = None
     created_at: datetime
 
 # --- CMS SCHEMAS ---
@@ -93,4 +96,4 @@ class ContactInfoSchema(Schema):
     phone: Optional[str] = None
     linkedin: Optional[str] = None
     github: Optional[str] = None
-    lattes: Optional[str] = None
+    lattes: Optional[str] = None

@@ -30,6 +30,7 @@ class ProjectIntegrationTest(TestCase):
             'impact_metrics': 'Redução de 40% em tempo de inatividade.',
             'github_link': 'https://github.com/paulo/iot-project',
             'live_demo': 'https://iot.demo.com',
+            'video_url': 'https://drive.google.com/file/d/1AbCdEfGhIjKlMnOpQrStUvWxYz/view?usp=sharing',
         }
         
         # O NinjaAPI com Form[] espera dados como multipart/form-data ou x-www-form-urlencoded
@@ -45,9 +46,37 @@ class ProjectIntegrationTest(TestCase):
         self.assertEqual(project_data['solution_architecture'], data['solution_architecture'])
         self.assertEqual(project_data['github_link'], data['github_link'])
         self.assertEqual(project_data['live_demo'], data['live_demo'])
+        self.assertEqual(project_data['video_url'], data['video_url'])
         
         # O backend converte o JSON de technologies devolta para lista
         self.assertIn("Django", project_data['technologies'])
+
+    def test_update_project_video_url(self):
+        """Testa atualização e remoção do video_url via endpoint de edição."""
+        create_payload = {
+            'title': 'Projeto Drive Video',
+            'category': 'FULLSTACK',
+            'status': 'Concluído',
+            'technologies': json.dumps(["React", "Django"]),
+            'problem_statement': 'Problema inicial.',
+            'solution_architecture': 'Arquitetura inicial.',
+            'impact_metrics': '+30% performance',
+            'video_url': 'https://drive.google.com/file/d/11111111111111111/view',
+        }
+        create_res = self.client.post('/api/v1/cases/', create_payload, **self.auth_headers)
+        self.assertEqual(create_res.status_code, 201)
+        project_id = create_res.json()['id']
+
+        new_url = 'https://drive.google.com/file/d/22222222222222222/view?usp=sharing'
+        update_payload = {**create_payload, 'video_url': new_url}
+        update_res = self.client.post(f'/api/v1/cases/{project_id}', update_payload, **self.auth_headers)
+        self.assertEqual(update_res.status_code, 200)
+        self.assertEqual(update_res.json()['video_url'], new_url)
+
+        clear_payload = {**create_payload, 'video_url': ''}
+        clear_res = self.client.post(f'/api/v1/cases/{project_id}', clear_payload, **self.auth_headers)
+        self.assertEqual(clear_res.status_code, 200)
+        self.assertIsNone(clear_res.json()['video_url'])
 
     def test_list_projects(self):
         """

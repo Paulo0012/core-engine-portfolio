@@ -6,6 +6,7 @@ import {
 } from 'lucide-react';
 import GlowCard from '../ui/GlowCard';
 import FadeUp from '../ui/FadeUp';
+import { getGoogleDriveEmbedUrl } from '../../utils/videoUrl';
 
 interface ProjectGallery {
   id: number;
@@ -24,6 +25,7 @@ interface Project {
   impact_metrics?: string;
   cover_image?: string;
   video_demo?: string;
+  video_url?: string;
   technologies?: string[];
   live_demo?: string;
   github_link?: string;
@@ -174,6 +176,7 @@ export default function ProjectsSection({ projects }: ProjectsSectionProps) {
                 ) : (
                   colProjects.map((p, pIndex) => {
                     const coverUrl = getMediaUrl(p.cover_image);
+                    const hasVideo = Boolean(p.video_url || p.video_demo);
 
                     return (
                       <FadeUp key={p.id} delay={colIndex * 0.1 + pIndex * 0.05}>
@@ -184,7 +187,7 @@ export default function ProjectsSection({ projects }: ProjectsSectionProps) {
                           >
                             {/* Mídia / Prévia no Topo */}
                             <div className="relative rounded-2xl overflow-hidden border border-gn-surface/30 bg-[#050505] aspect-video w-full shrink-0">
-                              {p.video_demo ? (
+                              {!p.video_url && p.video_demo ? (
                                 <video
                                   src={getMediaUrl(p.video_demo)}
                                   autoPlay
@@ -199,13 +202,18 @@ export default function ProjectsSection({ projects }: ProjectsSectionProps) {
                                   alt={p.title} 
                                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" 
                                 />
+                              ) : p.video_url ? (
+                                <div className="w-full h-full flex flex-col items-center justify-center gap-2 text-gn-surface font-mono text-xs bg-gradient-to-br from-black via-zinc-900 to-black">
+                                  <PlayCircle size={32} className="text-white/70" />
+                                  <span>demo_video.drive</span>
+                                </div>
                               ) : (
                                 <div className="w-full h-full flex items-center justify-center text-gn-accent font-mono text-xs">
                                   sem_midia.jpg
                                 </div>
                               )}
 
-                              {p.video_demo && (
+                              {hasVideo && (
                                 <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity z-10 bg-black/20">
                                   <PlayCircle size={40} className="text-white drop-shadow-lg" />
                                 </div>
@@ -313,15 +321,35 @@ export default function ProjectsSection({ projects }: ProjectsSectionProps) {
             {/* Modal Body */}
             <div className="p-6 space-y-8">
               {/* Vídeo de Demonstração */}
-              {selectedProject.video_demo && (
-                <div className="rounded-xl overflow-hidden border border-gn-surface bg-black">
-                  <video 
-                    src={getMediaUrl(selectedProject.video_demo)} 
-                    controls 
-                    className="w-full max-h-[500px] object-contain"
-                  />
-                </div>
-              )}
+              {(() => {
+                const driveEmbedUrl = getGoogleDriveEmbedUrl(selectedProject.video_url);
+                if (driveEmbedUrl) {
+                  return (
+                    <div className="rounded-xl overflow-hidden border border-gn-surface bg-black aspect-video w-full">
+                      <iframe
+                        src={driveEmbedUrl}
+                        title={`Demo - ${selectedProject.title}`}
+                        className="w-full h-full border-0"
+                        allow="autoplay; fullscreen; picture-in-picture"
+                        allowFullScreen
+                      />
+                    </div>
+                  );
+                }
+
+                const fallbackVideoSrc = selectedProject.video_url || getMediaUrl(selectedProject.video_demo);
+                if (!fallbackVideoSrc) return null;
+
+                return (
+                  <div className="rounded-xl overflow-hidden border border-gn-surface bg-black">
+                    <video
+                      src={fallbackVideoSrc}
+                      controls
+                      className="w-full max-h-[500px] object-contain"
+                    />
+                  </div>
+                );
+              })()}
 
               {/* Detalhes Técnicos */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
