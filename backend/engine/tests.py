@@ -100,3 +100,113 @@ class ProjectIntegrationTest(TestCase):
         self.assertIn('problem_statement', first_project)
         self.assertIn('github_link', first_project)
         self.assertIn('category', first_project)
+
+
+class CmsCrudIntegrationTest(TestCase):
+    def setUp(self):
+        self.client = Client()
+        self.user = User.objects.create_user(username='cms_admin', password='password123')
+        self.token = create_token(self.user)
+        self.auth_headers = {'HTTP_AUTHORIZATION': f'Bearer {self.token}'}
+
+    def test_academic_crud(self):
+        payload = {
+            'course': 'Engenharia da Computação',
+            'institution': 'UFMA',
+            'period': '2021 - 2026',
+            'status': 'Cursando',
+            'order': 1,
+        }
+        create_res = self.client.post(
+            '/api/v1/cms/academic/',
+            data=json.dumps(payload),
+            content_type='application/json',
+            **self.auth_headers,
+        )
+        self.assertEqual(create_res.status_code, 201)
+        item_id = create_res.json()['id']
+
+        update_res = self.client.put(
+            f'/api/v1/cms/academic/{item_id}',
+            data=json.dumps({**payload, 'status': 'Concluído', 'order': None}),
+            content_type='application/json',
+            **self.auth_headers,
+        )
+        self.assertEqual(update_res.status_code, 200)
+        self.assertEqual(update_res.json()['status'], 'Concluído')
+        self.assertEqual(update_res.json()['order'], 0)
+
+        delete_res = self.client.delete(f'/api/v1/cms/academic/{item_id}', **self.auth_headers)
+        self.assertEqual(delete_res.status_code, 204)
+
+    def test_certification_form_crud(self):
+        create_res = self.client.post(
+            '/api/v1/cms/certifications/',
+            data={
+                'name': 'AWS Cloud Foundations',
+                'issuer': 'AWS Academy',
+                'date_info': '40h, 2025',
+                'link': 'https://example.com/cert',
+                'order': '1',
+            },
+            **self.auth_headers,
+        )
+        self.assertEqual(create_res.status_code, 201)
+        cert_id = create_res.json()['id']
+
+        update_res = self.client.post(
+            f'/api/v1/cms/certifications/{cert_id}',
+            data={
+                'name': 'AWS Cloud Practitioner',
+                'issuer': 'AWS',
+                'date_info': '2026',
+                'link': '',
+                'order': '2',
+            },
+            **self.auth_headers,
+        )
+        self.assertEqual(update_res.status_code, 200)
+        self.assertEqual(update_res.json()['name'], 'AWS Cloud Practitioner')
+        self.assertIsNone(update_res.json()['link'])
+
+        delete_res = self.client.delete(f'/api/v1/cms/certifications/{cert_id}', **self.auth_headers)
+        self.assertEqual(delete_res.status_code, 204)
+
+    def test_experience_and_skill_crud(self):
+        exp_payload = {
+            'role': 'Engenheiro de Software',
+            'company': 'Core Engine',
+            'period': '2025 - Atual',
+            'description': 'Desenvolvimento fullstack.',
+            'order': 1,
+        }
+        exp_res = self.client.post(
+            '/api/v1/cms/experiences/',
+            data=json.dumps(exp_payload),
+            content_type='application/json',
+            **self.auth_headers,
+        )
+        self.assertEqual(exp_res.status_code, 201)
+        exp_id = exp_res.json()['id']
+
+        exp_upd = self.client.put(
+            f'/api/v1/cms/experiences/{exp_id}',
+            data=json.dumps({**exp_payload, 'role': 'Tech Lead'}),
+            content_type='application/json',
+            **self.auth_headers,
+        )
+        self.assertEqual(exp_upd.status_code, 200)
+        self.assertEqual(exp_upd.json()['role'], 'Tech Lead')
+
+        skill_payload = {'category': 'Backend', 'name': 'Django Ninja', 'level': 'Avançado', 'order': 1}
+        skill_res = self.client.post(
+            '/api/v1/cms/skills/',
+            data=json.dumps(skill_payload),
+            content_type='application/json',
+            **self.auth_headers,
+        )
+        self.assertEqual(skill_res.status_code, 201)
+        skill_id = skill_res.json()['id']
+
+        self.assertEqual(self.client.delete(f'/api/v1/cms/experiences/{exp_id}', **self.auth_headers).status_code, 204)
+        self.assertEqual(self.client.delete(f'/api/v1/cms/skills/{skill_id}', **self.auth_headers).status_code, 204)

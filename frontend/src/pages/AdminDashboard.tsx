@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { 
-  Plus, Edit, Trash2, RefreshCw, 
+import {
+  Plus, Edit, Trash2, RefreshCw,
   Database, ShieldCheck,
-  LayoutGrid, Activity
+  Activity, AlertTriangle
 } from 'lucide-react';
 import api from '../services/api';
+import MasterCmsPanel from '../components/admin/MasterCmsPanel';
 
 interface Project {
   id: number;
@@ -71,7 +72,7 @@ export default function AdminDashboard() {
     if (window.confirm(`SISTEMA: Confirmar deleção permanente do nó [${title}]?`)) {
       try {
         await api.delete(`/cases/${id}/`);
-        loadProjects(); 
+        loadProjects();
       } catch {
         alert("ERRO: O sistema impediu a exclusão. Verifique o token JWT.");
       }
@@ -80,7 +81,7 @@ export default function AdminDashboard() {
 
   return (
     <div className="max-w-7xl mx-auto space-y-12 pb-24 pt-10 px-6 font-mono text-base text-gn-text">
-      
+
       {/* HEADER DE OPERAÇÃO */}
       <header className="flex flex-col md:flex-row justify-between items-start md:items-end border-b border-gn-surface pb-10 gap-6">
         <div className="space-y-2">
@@ -92,7 +93,7 @@ export default function AdminDashboard() {
           </h2>
         </div>
 
-        <button 
+        <button
           onClick={() => navigate('/admin/new')}
           className="bg-gn-highlight text-gn-bg px-10 py-4 text-sm font-black uppercase hover:bg-gn-accent transition-all flex items-center gap-3 rounded-lg shadow-lg"
         >
@@ -116,41 +117,18 @@ export default function AdminDashboard() {
         </div>
       </div>
 
-      {/* INTEGRAÇÃO CMS (DJANGO ADMIN) */}
-      <div className="border border-gn-surface/50 bg-gn-surface/10 rounded-xl p-8 space-y-6 shadow-sm">
-        <div className="flex items-center gap-3">
-          <Database size={24} className="text-gn-accent" />
-          <h3 className="text-xl font-bold text-gn-highlight uppercase tracking-widest">Master CMS Access</h3>
-        </div>
-        <p className="text-sm text-gn-text">
-          Para realizar o CRUD avançado (com suporte a upload de certificados, ordenação e metadados) nas demais entidades do sistema, utilize o Master CMS (Django Admin).
-        </p>
-        <div className="flex flex-wrap gap-4">
-          <a href={`${import.meta.env.VITE_API_URL ? import.meta.env.VITE_API_URL.replace('/api/v1', '') : 'http://localhost:8000'}/admin/engine/academicjourney/`} target="_blank" rel="noreferrer" className="px-6 py-3 border border-gn-surface/50 hover:border-gn-accent bg-gn-surface/20 hover:bg-gn-surface/40 text-gn-highlight text-sm font-bold uppercase transition-all rounded-lg flex items-center gap-2">
-            <LayoutGrid size={16}/> Jornada Acadêmica
-          </a>
-          <a href={`${import.meta.env.VITE_API_URL ? import.meta.env.VITE_API_URL.replace('/api/v1', '') : 'http://localhost:8000'}/admin/engine/certification/`} target="_blank" rel="noreferrer" className="px-6 py-3 border border-gn-surface/50 hover:border-gn-accent bg-gn-surface/20 hover:bg-gn-surface/40 text-gn-highlight text-sm font-bold uppercase transition-all rounded-lg flex items-center gap-2">
-            <LayoutGrid size={16}/> Certificações
-          </a>
-          <a href={`${import.meta.env.VITE_API_URL ? import.meta.env.VITE_API_URL.replace('/api/v1', '') : 'http://localhost:8000'}/admin/engine/professionalexperience/`} target="_blank" rel="noreferrer" className="px-6 py-3 border border-gn-surface/50 hover:border-gn-accent bg-gn-surface/20 hover:bg-gn-surface/40 text-gn-highlight text-sm font-bold uppercase transition-all rounded-lg flex items-center gap-2">
-            <LayoutGrid size={16}/> Experiências
-          </a>
-          <a href={`${import.meta.env.VITE_API_URL ? import.meta.env.VITE_API_URL.replace('/api/v1', '') : 'http://localhost:8000'}/admin/engine/skill/`} target="_blank" rel="noreferrer" className="px-6 py-3 border border-gn-surface/50 hover:border-gn-accent bg-gn-surface/20 hover:bg-gn-surface/40 text-gn-highlight text-sm font-bold uppercase transition-all rounded-lg flex items-center gap-2">
-            <LayoutGrid size={16}/> Habilidades
-          </a>
-        </div>
-      </div>
+      {/* INTEGRAÇÃO CMS NO FRONTEND */}
+      <MasterCmsPanel />
 
       {/* FILTRO DE CATEGORIAS */}
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div className="flex flex-wrap items-center gap-2">
           <button
             onClick={() => setSelectedCategory('ALL')}
-            className={`px-4 py-2 text-xs font-bold uppercase rounded-lg border transition-all ${
-              selectedCategory === 'ALL'
+            className={`px-4 py-2 text-xs font-bold uppercase rounded-lg border transition-all ${selectedCategory === 'ALL'
                 ? 'bg-gn-highlight text-gn-bg border-gn-highlight shadow-sm'
                 : 'bg-gn-surface/10 text-gn-text border-gn-surface/30 hover:border-gn-surface hover:text-gn-highlight'
-            }`}
+              }`}
           >
             Todos ({projects.length})
           </button>
@@ -162,11 +140,10 @@ export default function AdminDashboard() {
               <button
                 key={cat}
                 onClick={() => setSelectedCategory(cat)}
-                className={`px-4 py-2 text-xs font-bold uppercase rounded-lg border transition-all ${
-                  isSelected
+                className={`px-4 py-2 text-xs font-bold uppercase rounded-lg border transition-all ${isSelected
                     ? 'bg-gn-highlight text-gn-bg border-gn-highlight shadow-sm'
                     : 'bg-gn-surface/10 text-gn-text border-gn-surface/30 hover:border-gn-surface hover:text-gn-highlight'
-                }`}
+                  }`}
               >
                 {meta.label} ({count})
               </button>
@@ -219,19 +196,19 @@ export default function AdminDashboard() {
                         </td>
                         <td className="p-6 text-right">
                           <div className="flex justify-end gap-8">
-                            <button 
+                            <button
                               onClick={() => navigate(`/admin/edit/${p.id}`)}
                               className="text-gn-text hover:text-gn-accent transition-all transform hover:scale-125"
                               title="EDIT_NODE"
                             >
-                              <Edit size={20}/>
+                              <Edit size={20} />
                             </button>
-                            <button 
-                              onClick={() => handleDelete(p.id, p.title)} 
+                            <button
+                              onClick={() => handleDelete(p.id, p.title)}
                               className="text-gn-text hover:text-red-500 transition-all transform hover:scale-125"
                               title="TERMINATE_NODE"
                             >
-                              <Trash2 size={20}/>
+                              <Trash2 size={20} />
                             </button>
                           </div>
                         </td>
@@ -269,11 +246,11 @@ export default function AdminDashboard() {
       {/* BARRA DE STATUS INFERIOR */}
       <footer className="flex flex-col md:flex-row justify-between items-center gap-4 text-[10px] text-gn-text uppercase tracking-[0.5em] border-t border-gn-surface/50 pt-10">
         <div className="flex items-center gap-3">
-          <Activity size={14} className="text-gn-accent" /> 
+          <Activity size={14} className="text-gn-accent" />
           Server_Status: <span className="text-gn-accent font-bold tracking-normal">Optimal_200_OK</span>
         </div>
         <div className="flex items-center gap-3">
-          <Database size={14} /> 
+          <Database size={14} />
           Storage: <span className="text-gn-text font-bold tracking-normal italic">Local_SQLite_Provider</span>
         </div>
       </footer>
