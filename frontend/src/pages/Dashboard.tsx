@@ -4,6 +4,8 @@ import HeroSection from '../components/dashboard/HeroSection';
 import EducationSection from '../components/dashboard/EducationSection';
 import ExperienceSection from '../components/dashboard/ExperienceSection';
 import TechStackSection from '../components/dashboard/TechStackSection';
+import SkillsSection from '../components/SkillsSection';
+import EngineeringPipeline from '../components/EngineeringPipeline';
 import ProjectsSection from '../components/dashboard/ProjectsSection';
 import AboutSection from '../components/dashboard/AboutSection';
 import ContactSection from '../components/dashboard/ContactSection';
@@ -47,6 +49,8 @@ export default function Dashboard() {
         <FadeUp><EducationSection /></FadeUp>
         <FadeUp><ExperienceSection /></FadeUp>
         <FadeUp><TechStackSection /></FadeUp>
+        <FadeUp><SkillsSection /></FadeUp>
+        <FadeUp><EngineeringPipeline /></FadeUp>
         <FadeUp><ProjectsSection projects={projects} /></FadeUp>
         <FadeUp><ContactSection /></FadeUp>
       </div>

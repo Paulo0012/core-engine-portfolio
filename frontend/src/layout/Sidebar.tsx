@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Server, Home, User, GraduationCap, Code, Briefcase, Globe, Cpu } from 'lucide-react';
+import { Server, Home, User, GraduationCap, Code, Briefcase, Globe, Cpu, Workflow } from 'lucide-react';
 
 export default function Navbar() {
   const navigate = useNavigate();
@@ -26,6 +26,7 @@ export default function Navbar() {
     { label: 'Formações', id: 'formacoes', icon: GraduationCap },
     { label: 'Linguagens', id: 'linguagens', icon: Code },
     { label: 'Habilidades', id: 'habilidades', icon: Cpu },
+    { label: 'Engenharia', id: 'engenharia', icon: Workflow },
     { label: 'Projetos', id: 'projetos', icon: Briefcase },
     { label: 'Contato', id: 'contato', icon: Globe },
   ];
@@ -82,14 +83,14 @@ export default function Navbar() {
       </div>
 
       {/* Links de Navegação (Desktop) */}
-      <div className="hidden lg:flex items-center gap-6 xl:gap-8">
+      <div className="hidden lg:flex items-center gap-4 xl:gap-6">
         {menuItems.map(({ label, id, icon: Icon }) => (
           <button
             key={id}
             onClick={() => handleNavigation(id)}
-            className="flex items-center gap-2 text-[11px] font-bold text-gn-surface hover:text-gn-highlight transition-all uppercase tracking-[0.1em] relative group"
+            className="flex items-center gap-1.5 text-[11px] font-bold text-gn-surface hover:text-gn-highlight transition-all uppercase tracking-[0.08em] relative group whitespace-nowrap"
           >
-            <Icon size={16} className="transition-transform group-hover:scale-110" />
+            <Icon size={15} className="transition-transform group-hover:scale-110 shrink-0" />
             <span>{label}</span>
             <span className="absolute -bottom-1.5 left-0 w-0 h-[1px] bg-gn-highlight transition-all duration-300 group-hover:w-full"></span>
           </button>

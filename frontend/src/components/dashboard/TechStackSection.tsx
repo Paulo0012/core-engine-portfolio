@@ -1,81 +1,61 @@
+import type { ComponentType } from 'react';
 import { FaPython, FaReact, FaPhp, FaDatabase } from 'react-icons/fa';
 import { SiDjango, SiTypescript, SiCplusplus, SiOpencv } from 'react-icons/si';
-import { Code2, Cpu } from 'lucide-react';
-import { SkillsRadar } from '../SkillsRadar';
+import { Code2 } from 'lucide-react';
+import GlowCard from '../ui/GlowCard';
+import FadeUp from '../ui/FadeUp';
+
+interface TechItem {
+  name: string;
+  role: string;
+  icon: ComponentType<{ className?: string }>;
+}
+
+const TECHNOLOGIES: TechItem[] = [
+  { name: 'Python', role: 'Backend & IA', icon: FaPython },
+  { name: 'Django', role: 'APIs & Arquitetura', icon: SiDjango },
+  { name: 'React', role: 'Interfaces SPA', icon: FaReact },
+  { name: 'TypeScript', role: 'Tipagem Estrita', icon: SiTypescript },
+  { name: 'SQL', role: 'Modelagem & Dados', icon: FaDatabase },
+  { name: 'C++', role: 'Sistemas & Embarcados', icon: SiCplusplus },
+  { name: 'OpenCV', role: 'Visão Computacional', icon: SiOpencv },
+  { name: 'PHP', role: 'Integrações Web', icon: FaPhp },
+];
 
 export default function TechStackSection() {
-  const technologies = [
-    { name: 'Python', icon: FaPython },
-    { name: 'Django', icon: SiDjango },
-    { name: 'React', icon: FaReact },
-    { name: 'PHP', icon: FaPhp },
-    { name: 'TypeScript', icon: SiTypescript },
-    { name: 'SQL', icon: FaDatabase },
-    { name: 'C++', icon: SiCplusplus },
-    { name: 'OpenCV', icon: SiOpencv },
-  ];
-
-  // Divide as tecnologias em duas linhas
-  const row1Tech = technologies.slice(0, 4);
-  const row2Tech = technologies.slice(4, 8);
-
-  // Componente interno para renderizar um conjunto de itens
-  const TechSet = ({ items, suffix }: { items: typeof technologies, suffix: string }) => (
-    <div className="flex gap-6 pr-6">
-      {items.map(({ name, icon: Icon }) => (
-        <div 
-          key={`${name}-${suffix}`} 
-          className="w-40 p-6 border border-gn-surface bg-gn-bg rounded-xl flex flex-col items-center justify-center gap-3 shrink-0 hover:-translate-y-1 hover:shadow-lg hover:shadow-gn-surface/20 hover:bg-gn-surface/10 transition-all duration-300 group cursor-pointer"
-        >
-          <Icon className="text-3xl text-gn-accent group-hover:text-gn-highlight transition-colors duration-300" />
-          <span className="font-mono text-sm text-gn-accent group-hover:text-gn-highlight transition-colors duration-300">{name}</span>
-        </div>
-      ))}
-    </div>
-  );
-
   return (
-    <>
-      <section id="linguagens" className="scroll-mt-32 pt-16 overflow-hidden">
-        <div className="flex items-center gap-4 mb-12">
-          <h2 className="text-2xl font-medium text-gn-highlight tracking-tight flex items-center gap-3">
-            <Code2 className="text-gn-highlight" size={28} />
-            Stack & Tecnologias
-          </h2>
-          
-        </div>
-        
-        {/* Container com máscara de gradiente e track animada */}
-        <div className="ticker-wrapper relative w-full overflow-hidden py-4 flex flex-col gap-6">
-          
-          {/* Linha 1 - Move para a Esquerda */}
-          <div className="ticker-track flex w-max">
-            {/* Multiplicado 8 vezes para cobrir telas ultra-wide (50% do total = 4 sets) */}
-            {Array.from({ length: 8 }).map((_, i) => (
-              <TechSet key={`r1-${i}`} suffix={`r1-${i}`} items={row1Tech} />
-            ))}
-          </div>
+    <section id="linguagens" className="scroll-mt-32 pt-16">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+        <h2 className="text-2xl font-medium text-gn-highlight tracking-tight flex items-center gap-3">
+          <Code2 className="text-gn-highlight" size={28} />
+          Stack & Tecnologias
+        </h2>
+        <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-gn-accent">
+          {TECHNOLOGIES.length} tecnologias centrais
+        </span>
+      </div>
 
-          {/* Linha 2 - Move para a Direita (animation-direction: reverse) */}
-          <div className="ticker-track flex w-max" style={{ animationDirection: 'reverse' }}>
-            {Array.from({ length: 8 }).map((_, i) => (
-              <TechSet key={`r2-${i}`} suffix={`r2-${i}`} items={row2Tech} />
-            ))}
-          </div>
-
-        </div>
-      </section>
-
-      <section id="habilidades" className="scroll-mt-32 pt-16">
-        <div className="flex items-center gap-4 mb-8">
-          <h2 className="text-2xl font-medium text-gn-highlight tracking-tight flex items-center gap-3">
-            <Cpu className="text-gn-highlight" size={28} />
-            Habilidades Específicas
-          </h2>
-        </div>
-        
-        <SkillsRadar />
-      </section>
-    </>
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-5">
+        {TECHNOLOGIES.map(({ name, role, icon: Icon }, index) => (
+          <FadeUp key={name} delay={index * 0.04}>
+            <GlowCard className="rounded-2xl h-full" glowColor="rgba(92, 78, 78, 0.16)">
+              <div className="p-6 border border-black/10 bg-white/40 backdrop-blur-md rounded-2xl flex flex-col items-center justify-center text-center gap-3 h-full hover:-translate-y-1 hover:border-gn-highlight/40 hover:bg-gn-surface/15 hover:shadow-lg hover:shadow-gn-surface/15 transition-all duration-300 group">
+                <div className="p-3 rounded-xl bg-gn-surface/15 border border-black/10 group-hover:bg-gn-highlight/10 transition-colors duration-300">
+                  <Icon className="text-3xl text-gn-accent group-hover:text-gn-highlight transition-colors duration-300" />
+                </div>
+                <div className="space-y-1">
+                  <span className="font-mono text-sm font-bold text-gn-highlight block">
+                    {name}
+                  </span>
+                  <span className="text-[10px] font-mono uppercase tracking-wider text-gn-accent block">
+                    {role}
+                  </span>
+                </div>
+              </div>
+            </GlowCard>
+          </FadeUp>
+        ))}
+      </div>
+    </section>
   );
 }
