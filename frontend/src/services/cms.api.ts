@@ -1,6 +1,7 @@
 import api from './api';
 
 export type CmsTabKey = 'academic' | 'certifications' | 'experiences' | 'skills';
+export type MasterCmsTabKey = CmsTabKey | 'contact';
 
 export interface AcademicJourneyItem {
   id?: number;
@@ -38,11 +39,21 @@ export interface SkillItem {
   order: number;
 }
 
+export interface ContactInfoItem {
+  id?: number;
+  email?: string | null;
+  phone?: string | null;
+  linkedin?: string | null;
+  github?: string | null;
+  lattes?: string | null;
+}
+
 export interface CmsDataBundle {
   academic: AcademicJourneyItem[];
   certifications: CertificationItem[];
   experiences: ProfessionalExperienceItem[];
   skills: SkillItem[];
+  contact: ContactInfoItem | null;
 }
 
 const buildCertificationFormData = (
@@ -63,13 +74,14 @@ const buildCertificationFormData = (
 
 export const cmsApi = {
   async fetchAll(): Promise<CmsDataBundle> {
-    const [academic, certifications, experiences, skills] = await Promise.all([
+    const [academic, certifications, experiences, skills, contact] = await Promise.all([
       api.get<AcademicJourneyItem[]>('/cms/academic/').then((r) => r.data),
       api.get<CertificationItem[]>('/cms/certifications/').then((r) => r.data),
       api.get<ProfessionalExperienceItem[]>('/cms/experiences/').then((r) => r.data),
       api.get<SkillItem[]>('/cms/skills/').then((r) => r.data),
+      api.get<ContactInfoItem>('/cms/contact/').then((r) => r.data).catch(() => null),
     ]);
-    return { academic, certifications, experiences, skills };
+    return { academic, certifications, experiences, skills, contact };
   },
 
   createAcademic: (payload: Omit<AcademicJourneyItem, 'id'>) =>
@@ -110,4 +122,8 @@ export const cmsApi = {
   updateSkill: (id: number, payload: Omit<SkillItem, 'id'>) =>
     api.put<SkillItem>(`/cms/skills/${id}`, payload).then((r) => r.data),
   deleteSkill: (id: number) => api.delete(`/cms/skills/${id}`),
+
+  getContact: () => api.get<ContactInfoItem>('/cms/contact/').then((r) => r.data),
+  updateContact: (payload: Omit<ContactInfoItem, 'id'>) =>
+    api.put<ContactInfoItem>('/cms/contact/', payload).then((r) => r.data),
 };

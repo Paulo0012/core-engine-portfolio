@@ -5,6 +5,7 @@ import type {
   CertificationItem,
   CmsDataBundle,
   CmsTabKey,
+  ContactInfoItem,
   ProfessionalExperienceItem,
   SkillItem,
 } from '../services/cms.api';
@@ -21,6 +22,7 @@ const EMPTY_DATA: CmsDataBundle = {
   certifications: [],
   experiences: [],
   skills: [],
+  contact: null,
 };
 
 const extractErrorMessage = (err: unknown): string => {
@@ -106,5 +108,20 @@ export function useCmsManager() {
     }
   };
 
-  return { data, loading, saving, error, setError, reload, saveItem, deleteItem };
+  const saveContact = async (payload: Omit<ContactInfoItem, 'id'>): Promise<boolean> => {
+    setSaving(true);
+    setError(null);
+    try {
+      await cmsApi.updateContact(payload);
+      await reload();
+      return true;
+    } catch (err) {
+      setError(extractErrorMessage(err));
+      return false;
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  return { data, loading, saving, error, setError, reload, saveItem, deleteItem, saveContact };
 }

@@ -14,12 +14,14 @@ import videoSrc from '../assets/transicao.mp4';
 
 export default function Dashboard() {
   const [projects, setProjects] = useState([]);
+  const [loadingProjects, setLoadingProjects] = useState(true);
   const [isVideoLoaded, setIsVideoLoaded] = useState(false);
 
   useEffect(() => {
     api.get('/cases/')
       .then(res => setProjects(res.data))
-      .catch(e => console.error("Erro na API ao carregar casos:", e));
+      .catch(e => console.error("Erro na API ao carregar casos:", e))
+      .finally(() => setLoadingProjects(false));
   }, []);
 
   return (
@@ -44,14 +46,14 @@ export default function Dashboard() {
 
       {/* CONTEÚDO PRINCIPAL (z-index maior para ficar acima do vídeo) */}
       <div className="relative z-10 space-y-20 pb-32 px-6 lg:px-20 max-w-6xl mx-auto text-gn-text">
-        <HeroSection />
+        <HeroSection projectsCount={projects.length} />
         <FadeUp><AboutSection /></FadeUp>
         <FadeUp><EducationSection /></FadeUp>
         <FadeUp><ExperienceSection /></FadeUp>
         <FadeUp><TechStackSection /></FadeUp>
         <FadeUp><SkillsSection /></FadeUp>
         <FadeUp><EngineeringPipeline /></FadeUp>
-        <FadeUp><ProjectsSection projects={projects} /></FadeUp>
+        <FadeUp><ProjectsSection projects={projects} loading={loadingProjects} /></FadeUp>
         <FadeUp><ContactSection /></FadeUp>
       </div>
     </div>

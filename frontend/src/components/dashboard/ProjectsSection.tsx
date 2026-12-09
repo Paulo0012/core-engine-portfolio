@@ -1,8 +1,8 @@
-import { useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { 
   ExternalLink, X, Code2, PlayCircle, 
-  FolderGit2, Cpu, Sparkles, ArrowUpRight, Activity 
+  FolderGit2, Cpu, Sparkles, ArrowUpRight, Activity, Share2, Check
 } from 'lucide-react';
 import GlowCard from '../ui/GlowCard';
 import FadeUp from '../ui/FadeUp';
@@ -16,6 +16,7 @@ interface ProjectGallery {
 
 interface Project {
   id: string | number;
+  slug?: string;
   title: string;
   category?: string;
   status?: string;
@@ -34,6 +35,7 @@ interface Project {
 
 interface ProjectsSectionProps {
   projects: Project[];
+  loading?: boolean;
 }
 
 interface ColumnDef {
@@ -110,8 +112,78 @@ const formatTechTag = (tag: string): string => {
   return clean || tag;
 };
 
-export default function ProjectsSection({ projects }: ProjectsSectionProps) {
-  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+export default function ProjectsSection({ projects, loading = false }: ProjectsSectionProps) {
+  const [manualProject, setManualProject] = useState<Project | null>(null);
+  const [dismissedInitialSlug, setDismissedInitialSlug] = useState(false);
+  const [copiedLink, setCopiedLink] = useState(false);
+  const [lightboxImg, setLightboxImg] = useState<{ src: string; caption?: string } | null>(null);
+
+  const initialCaseParam =
+    typeof window !== 'undefined'
+      ? new URLSearchParams(window.location.search).get('case')
+      : null;
+
+  const selectedProject =
+    manualProject ??
+    (!dismissedInitialSlug && initialCaseParam
+      ? projects.find(
+          (p) => p.slug === initialCaseParam || String(p.id) === initialCaseParam,
+        ) ?? null
+      : null);
+
+  const updateCaseQueryParam = (caseKey: string | null) => {
+    if (typeof window === 'undefined') return;
+    const url = new URL(window.location.href);
+    if (caseKey) url.searchParams.set('case', caseKey);
+    else url.searchParams.delete('case');
+    window.history.replaceState({}, '', url.toString());
+  };
+
+  const openProjectModal = (p: Project) => {
+    setManualProject(p);
+    setCopiedLink(false);
+    updateCaseQueryParam(p.slug || String(p.id));
+  };
+
+  const closeProjectModal = useCallback(() => {
+    setManualProject(null);
+    setDismissedInitialSlug(true);
+    setLightboxImg(null);
+    setCopiedLink(false);
+    updateCaseQueryParam(null);
+  }, []);
+
+  const handleCopyCaseLink = async () => {
+    if (!selectedProject || typeof window === 'undefined') return;
+    const url = new URL(window.location.href);
+    url.searchParams.set('case', selectedProject.slug || String(selectedProject.id));
+    try {
+      await navigator.clipboard.writeText(url.toString());
+      setCopiedLink(true);
+      setTimeout(() => setCopiedLink(false), 2500);
+    } catch {
+      // Clipboard indisponível
+    }
+  };
+
+  useEffect(() => {
+    if (!selectedProject && !lightboxImg) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        if (lightboxImg) setLightboxImg(null);
+        else closeProjectModal();
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [selectedProject, lightboxImg, closeProjectModal]);
 
   const getMediaUrl = (path?: string) => {
     if (!path) return '';
@@ -167,7 +239,14 @@ export default function ProjectsSection({ projects }: ProjectsSectionProps) {
 
               {/* LISTA DE CARDS DA COLUNA */}
               <div className="flex flex-col gap-6">
-                {colProjects.length === 0 ? (
+                {loading ? (
+                  <div className="bg-white/35 border border-black/10 rounded-3xl p-5 space-y-4 animate-pulse">
+                    <div className="aspect-video w-full rounded-2xl bg-gn-surface/25" />
+                    <div className="h-5 w-3/4 bg-gn-surface/30 rounded" />
+                    <div className="h-4 w-full bg-gn-surface/20 rounded" />
+                    <div className="h-8 w-full bg-gn-surface/20 rounded-xl" />
+                  </div>
+                ) : colProjects.length === 0 ? (
                   <div className="p-8 rounded-2xl border border-dashed border-gn-surface/30 bg-gn-surface/5 text-center flex flex-col items-center justify-center gap-2">
                     <span className="text-xs text-gn-text font-mono">
                       Nenhum projeto cadastrado nesta coluna ainda.
@@ -182,7 +261,7 @@ export default function ProjectsSection({ projects }: ProjectsSectionProps) {
                       <FadeUp key={p.id} delay={colIndex * 0.1 + pIndex * 0.05}>
                         <GlowCard className="rounded-3xl h-full flex flex-col">
                           <div 
-                            onClick={() => setSelectedProject(p)}
+                            onClick={() => openProjectModal(p)}
                             className="bg-gn-bg border border-gn-surface/30 rounded-3xl p-5 flex flex-col justify-between h-full hover:bg-gn-surface/5 transition-all group cursor-pointer hover:border-gn-surface/60 hover:shadow-xl hover:shadow-gn-surface/5"
                           >
                             {/* Mídia / Prévia no Topo */}
@@ -293,14 +372,24 @@ export default function ProjectsSection({ projects }: ProjectsSectionProps) {
 
       {/* MODAL DO PROJETO COM DETALHES COMPLETOS */}
       {selectedProject && createPortal(
-        <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-sm" onClick={() => setSelectedProject(null)}>
+        <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-sm" onClick={closeProjectModal}>
           <div 
             className="bg-gn-bg border border-gn-surface rounded-2xl w-full max-w-4xl max-h-[90vh] overflow-y-auto shadow-2xl relative"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Modal Header */}
-            <div className="sticky top-0 bg-gn-bg/95 backdrop-blur z-20 flex justify-between items-start p-6 border-b border-gn-surface">
+            <div className="sticky top-0 bg-gn-bg/95 backdrop-blur z-20 flex justify-between items-start gap-4 p-6 border-b border-gn-surface">
               <div>
+                <div className="flex flex-wrap items-center gap-2 mb-2">
+                  <span className="text-[10px] font-mono font-bold uppercase tracking-widest px-2.5 py-0.5 rounded-full border border-gn-surface/50 bg-gn-surface/15 text-gn-highlight">
+                    {COLUMNS.find((c) => c.key === normalizeCat(selectedProject.category))?.title || selectedProject.category}
+                  </span>
+                  {selectedProject.status && (
+                    <span className="text-[10px] font-mono uppercase tracking-widest text-gn-accent">
+                      • {selectedProject.status}
+                    </span>
+                  )}
+                </div>
                 <h3 className="text-2xl font-bold text-gn-highlight">{selectedProject.title}</h3>
                 <div className="flex flex-wrap gap-2 mt-3">
                   {selectedProject.technologies?.map(t => (
@@ -310,12 +399,24 @@ export default function ProjectsSection({ projects }: ProjectsSectionProps) {
                   ))}
                 </div>
               </div>
-              <button 
-                onClick={() => setSelectedProject(null)}
-                className="p-2 hover:bg-gn-surface rounded-full text-gn-text hover:text-gn-highlight transition-colors"
-              >
-                <X size={24} />
-              </button>
+              <div className="flex items-center gap-2 shrink-0">
+                <button
+                  type="button"
+                  onClick={handleCopyCaseLink}
+                  className="px-3 py-1.5 rounded-lg border border-gn-surface/50 bg-gn-surface/15 hover:bg-gn-surface/30 text-xs font-mono font-bold text-gn-highlight flex items-center gap-1.5 transition-colors"
+                  title="Copiar link direto deste estudo de caso"
+                >
+                  {copiedLink ? <Check size={14} /> : <Share2 size={14} />}
+                  <span className="hidden sm:inline">{copiedLink ? 'Copiado' : 'Compartilhar'}</span>
+                </button>
+                <button 
+                  type="button"
+                  onClick={closeProjectModal}
+                  className="p-2 hover:bg-gn-surface rounded-full text-gn-text hover:text-gn-highlight transition-colors"
+                >
+                  <X size={24} />
+                </button>
+              </div>
             </div>
 
             {/* Modal Body */}
@@ -414,23 +515,60 @@ export default function ProjectsSection({ projects }: ProjectsSectionProps) {
                 <div>
                   <h4 className="text-xs font-mono text-gn-accent tracking-widest uppercase mb-4 border-b border-gn-surface pb-2 font-bold">Galeria Técnica</h4>
                   <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-                    {selectedProject.gallery.map(img => (
-                      <div key={img.id} className="rounded-lg overflow-hidden border border-gn-surface group">
-                        <img 
-                          src={getMediaUrl(img.image)} 
-                          alt={img.caption || 'Project asset'} 
-                          className="w-full aspect-video object-cover group-hover:scale-105 transition-transform duration-500"
-                        />
-                        {img.caption && (
-                          <p className="p-2 text-xs text-gn-accent bg-gn-bg text-center">{img.caption}</p>
-                        )}
-                      </div>
-                    ))}
+                    {selectedProject.gallery.map(img => {
+                      const imgSrc = getMediaUrl(img.image);
+                      return (
+                        <button
+                          key={img.id}
+                          type="button"
+                          onClick={() => setLightboxImg({ src: imgSrc, caption: img.caption })}
+                          className="rounded-lg overflow-hidden border border-gn-surface group text-left cursor-pointer"
+                        >
+                          <img 
+                            src={imgSrc} 
+                            alt={img.caption || 'Project asset'} 
+                            className="w-full aspect-video object-cover group-hover:scale-105 transition-transform duration-500"
+                          />
+                          {img.caption && (
+                            <p className="p-2 text-xs text-gn-accent bg-gn-bg text-center">{img.caption}</p>
+                          )}
+                        </button>
+                      );
+                    })}
                   </div>
                 </div>
               )}
             </div>
           </div>
+        </div>,
+        document.body
+      )}
+
+      {/* LIGHTBOX DA GALERIA */}
+      {lightboxImg && createPortal(
+        <div
+          className="fixed inset-0 z-[10000] flex flex-col items-center justify-center p-4 sm:p-8 bg-black/90 backdrop-blur-md"
+          onClick={() => setLightboxImg(null)}
+        >
+          <button
+            type="button"
+            onClick={() => setLightboxImg(null)}
+            className="self-end mb-3 p-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors"
+            aria-label="Fechar imagem"
+          >
+            <X size={22} />
+          </button>
+          <img
+            src={lightboxImg.src}
+            alt={lightboxImg.caption || 'Imagem ampliada'}
+            className="max-w-full max-h-[82vh] rounded-xl object-contain shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          />
+          {lightboxImg.caption && (
+            <p className="mt-3 text-xs font-mono text-white/80 text-center max-w-2xl">
+              {lightboxImg.caption}
+            </p>
+          )}
         </div>,
         document.body
       )}

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import type { ComponentType } from 'react';
 import { motion } from 'framer-motion';
 import {
+  ArrowUpRight,
   CheckCircle2,
   ClipboardCheck,
   Compass,
@@ -297,6 +298,25 @@ export default function EngineeringPipeline() {
               </FadeUp>
             );
           })}
+        </div>
+
+        {/* CTA Discreto de Transição */}
+        <div className="p-6 rounded-2xl border border-black/10 bg-white/40 backdrop-blur-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div className="space-y-1">
+            <p className="text-sm font-bold text-gn-highlight">
+              Tem um gargalo operacional, sistema ou projeto de IA para tirar do papel?
+            </p>
+            <p className="text-xs text-gn-accent font-light">
+              Começamos com um Discovery objetivo para mapear escopo, arquitetura e prazo real.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => document.getElementById('contato')?.scrollIntoView({ behavior: 'smooth' })}
+            className="shrink-0 px-5 py-3 rounded-xl bg-gn-highlight text-gn-bg text-xs font-mono font-black uppercase tracking-wider hover:bg-gn-accent transition-all flex items-center gap-2"
+          >
+            Agendar Discovery <ArrowUpRight size={15} />
+          </button>
         </div>
       </div>
     </section>
