@@ -103,7 +103,7 @@ export default function Navbar() {
         }`}>
           <Server size={20} className="text-gn-highlight" />
         </div>
-        <h1 className="text-xl font-black text-gn-highlight tracking-tighter uppercase italic drop-shadow-sm hidden sm:block">
+        <h1 className="text-lg sm:text-xl font-black text-gn-highlight tracking-tighter uppercase italic drop-shadow-sm">
           Paulo<span className="text-gn-surface">Gomes</span>
         </h1>
       </div>

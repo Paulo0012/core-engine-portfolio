@@ -8,7 +8,6 @@ import {
   Cpu,
   Database,
   GitBranch,
-  Layers,
   Pause,
   Play,
 } from 'lucide-react';
@@ -49,9 +48,6 @@ export default function ArchitectureSection() {
     <section id="arquitetura" className="scroll-mt-32 pt-16 space-y-10">
       {/* Cabeçalho */}
       <div className="space-y-3 max-w-3xl">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/40 backdrop-blur-md border border-black/10 text-[10px] font-mono font-bold uppercase tracking-[0.2em] text-gn-highlight">
-          <Layers size={13} /> Central Interativa // 60fps SVG
-        </div>
         <h2 className="text-2xl sm:text-3xl font-black font-mono text-gn-highlight tracking-tight">
           {'{_ ARQUITETURA DE SISTEMAS & DADOS }'}
         </h2>
