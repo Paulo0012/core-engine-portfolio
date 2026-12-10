@@ -51,19 +51,23 @@ export default function ExperienceSection() {
             ))
           : experiences.map((exp, i) => (
               <FadeUp key={exp.id} delay={i * 0.05}>
-                <GlowCard className="rounded-2xl">
-                  <div className="flex flex-col md:flex-row gap-6 p-8 bg-gn-bg border border-gn-surface rounded-2xl hover:-translate-y-1 hover:shadow-lg hover:shadow-gn-surface/20 hover:bg-gn-surface/10 transition-all duration-300 group">
-                    <div className="md:w-1/4 shrink-0">
-                      <p className="text-xs font-mono tracking-widest text-gn-accent uppercase mt-1 group-hover:text-gn-highlight transition-colors duration-300">{exp.period}</p>
-                    </div>
-                    <div className="flex-1">
-                      <h3 className="text-xl font-medium text-gn-highlight">{exp.role} <span className="text-gn-accent font-light group-hover:text-gn-highlight transition-colors duration-300">@ {exp.company}</span></h3>
-                      <p className="text-sm text-gn-text mt-4 leading-relaxed font-light whitespace-pre-line group-hover:opacity-80 transition-opacity duration-300">
-                        {exp.description}
-                      </p>
-                    </div>
+                <div className="card-gn-beam rounded-2xl">
+                  <div className="card-gn-beam-inner rounded-[14.5px] overflow-hidden">
+                    <GlowCard className="rounded-[14.5px]" glowColor="rgba(92, 78, 78, 0.16)">
+                      <div className="flex flex-col md:flex-row gap-6 p-8 hover:bg-white/30 transition-colors duration-300 group">
+                        <div className="md:w-1/4 shrink-0">
+                          <p className="text-xs font-mono tracking-widest text-gn-accent uppercase mt-1 group-hover:text-gn-highlight transition-colors duration-300">{exp.period}</p>
+                        </div>
+                        <div className="flex-1">
+                          <h3 className="text-xl font-medium text-gn-highlight">{exp.role} <span className="text-gn-accent font-light group-hover:text-gn-highlight transition-colors duration-300">@ {exp.company}</span></h3>
+                          <p className="text-sm text-gn-text mt-4 leading-relaxed font-light whitespace-pre-line group-hover:opacity-80 transition-opacity duration-300">
+                            {exp.description}
+                          </p>
+                        </div>
+                      </div>
+                    </GlowCard>
                   </div>
-                </GlowCard>
+                </div>
               </FadeUp>
             ))}
       </div>
