@@ -71,10 +71,10 @@ export default function HeroSection({ projectsCount = 0 }: HeroSectionProps) {
             <button
               type="button"
               onClick={() => scrollToSection('projetos')}
-              className="px-6 py-3.5 rounded-full bg-gn-highlight text-gn-bg text-xs font-mono font-black uppercase tracking-wider hover:bg-gn-accent transition-all flex items-center gap-2 shadow-sm hover:-translate-y-0.5"
+              className="btn-gn-shimmer px-6 py-3.5 rounded-full bg-gn-highlight text-gn-bg text-xs font-mono font-black uppercase tracking-wider hover:bg-gn-accent transition-all flex items-center gap-2 hover:-translate-y-0.5"
             >
               <FolderGit2 size={15} />
-              Ver Estudos de Caso
+              <span>Ver Estudos de Caso</span>
               <ArrowDownRight size={15} />
             </button>
             <button

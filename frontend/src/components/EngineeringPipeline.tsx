@@ -313,9 +313,9 @@ export default function EngineeringPipeline() {
           <button
             type="button"
             onClick={() => document.getElementById('contato')?.scrollIntoView({ behavior: 'smooth' })}
-            className="shrink-0 px-5 py-3 rounded-xl bg-gn-highlight text-gn-bg text-xs font-mono font-black uppercase tracking-wider hover:bg-gn-accent transition-all flex items-center gap-2"
+            className="btn-gn-shimmer shrink-0 px-5 py-3 rounded-xl bg-gn-highlight text-gn-bg text-xs font-mono font-black uppercase tracking-wider hover:bg-gn-accent transition-all flex items-center gap-2"
           >
-            Agendar Discovery <ArrowUpRight size={15} />
+            <span>Agendar Discovery</span> <ArrowUpRight size={15} />
           </button>
         </div>
       </div>

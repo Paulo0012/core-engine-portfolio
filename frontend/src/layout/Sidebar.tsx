@@ -135,9 +135,9 @@ export default function Navbar() {
       <div className="flex items-center gap-3">
         <button 
           onClick={() => handleNavigation('contato')}
-          className="hidden md:inline-flex px-6 py-2 bg-gn-highlight text-gn-bg text-[10px] font-black uppercase rounded-full hover:bg-gn-surface transition-all hover:shadow-lg hover:shadow-gn-highlight/20"
+          className="btn-gn-shimmer hidden md:inline-flex px-6 py-2 bg-gn-highlight text-gn-bg text-[10px] font-black uppercase rounded-full hover:bg-gn-surface transition-all"
         >
-          Trabalhe Comigo
+          <span>Trabalhe Comigo</span>
         </button>
 
         <button
@@ -176,9 +176,9 @@ export default function Navbar() {
           <button
             type="button"
             onClick={() => handleNavigation('contato')}
-            className="w-full py-3 mt-2 rounded-xl bg-gn-highlight text-gn-bg text-xs font-mono font-black uppercase tracking-widest"
+            className="btn-gn-shimmer w-full py-3 mt-2 rounded-xl bg-gn-highlight text-gn-bg text-xs font-mono font-black uppercase tracking-widest"
           >
-            Trabalhe Comigo
+            <span>Trabalhe Comigo</span>
           </button>
         </div>
       )}

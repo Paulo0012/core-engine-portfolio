@@ -88,11 +88,10 @@ export default function ContactSection() {
                 key={item}
                 type="button"
                 onClick={() => setPillar(item)}
-                className={`px-3.5 py-1.5 rounded-full text-[11px] font-mono font-bold uppercase tracking-wider border transition-all ${
-                  pillar === item
+                className={`px-3.5 py-1.5 rounded-full text-[11px] font-mono font-bold uppercase tracking-wider border transition-all ${pillar === item
                     ? 'bg-gn-highlight text-gn-bg border-gn-highlight'
                     : 'bg-gn-bg/70 text-gn-highlight border-black/10 hover:border-gn-highlight/40'
-                }`}
+                  }`}
               >
                 {item}
               </button>
@@ -122,9 +121,9 @@ export default function ContactSection() {
             </span>
             <button
               type="submit"
-              className="w-full sm:w-auto px-6 py-3 rounded-xl bg-gn-highlight text-gn-bg text-xs font-mono font-black uppercase tracking-wider hover:bg-gn-accent transition-all flex items-center justify-center gap-2 shrink-0"
+              className="btn-gn-shimmer w-full sm:w-auto px-6 py-3 rounded-xl bg-gn-highlight text-gn-bg text-xs font-mono font-black uppercase tracking-wider hover:bg-gn-accent transition-all flex items-center justify-center gap-2 shrink-0"
             >
-              <Send size={14} /> Enviar Briefing
+              <Send size={14} /> <span>Enviar Briefing</span>
             </button>
           </div>
         </form>
@@ -189,9 +188,9 @@ export default function ContactSection() {
             href={`${waBase}?text=${encodeURIComponent('Olá Paulo! Vim pelo seu portfólio.')}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="relative flex items-center justify-center gap-3 w-full sm:w-auto px-12 py-5 bg-[#25D366] text-black text-sm font-black uppercase tracking-widest rounded-full hover:bg-[#20bd5a] hover:-translate-y-1 transition-all duration-300 shadow-lg shadow-[#25D366]/20"
+            className="btn-gn-shimmer relative flex items-center justify-center gap-3 w-full sm:w-auto px-12 py-5 bg-[#25D366] text-black text-sm font-black uppercase tracking-widest rounded-full hover:bg-[#20bd5a] hover:-translate-y-1 transition-all duration-300"
           >
-            Vamos Conversar <MessageCircle size={20} />
+            <span>Vamos Conversar</span> <MessageCircle size={20} />
           </a>
         </div>
       </div>
