@@ -219,7 +219,14 @@
       inset 0 1px 1px rgba(255, 255, 255, 0.35),
       inset 0 -3px 8px rgba(0, 0, 0, 0.25),
       0 6px 20px rgba(0, 0, 0, 0.16);
+    animation:
+      btn-ambient-pulse 3.2s ease-in-out infinite,
+      btn-micro-vibe 3.8s ease-in-out infinite;
+  }
+
+  .btn-gn-shimmer:hover {
     animation: btn-ambient-pulse 3.2s ease-in-out infinite;
+    transform: translateY(-2px) scale(1.02);
   }
 
   .btn-gn-shimmer::before {
@@ -254,6 +261,27 @@
     }
     45%, 100% {
       transform: translateX(340%) skewX(-20deg);
+    }
+  }
+
+  @keyframes btn-micro-vibe {
+    0%, 70%, 100% {
+      transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+    }
+    74% {
+      transform: translate3d(-1px, -1px, 0) scale(1.02) rotate(-0.5deg);
+    }
+    78% {
+      transform: translate3d(1.5px, -1px, 0) scale(1.025) rotate(0.5deg);
+    }
+    82% {
+      transform: translate3d(-1px, 0, 0) scale(1.02) rotate(-0.35deg);
+    }
+    86% {
+      transform: translate3d(1px, 0, 0) scale(1.01) rotate(0.25deg);
+    }
+    90% {
+      transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
     }
   }
 

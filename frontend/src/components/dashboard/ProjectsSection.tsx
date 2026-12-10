@@ -205,7 +205,7 @@ export default function ProjectsSection({ projects, loading = false }: ProjectsS
         <h2 className="text-3xl lg:text-4xl font-bold text-gn-highlight tracking-tight">
           Estudos de Caso
         </h2>
-        <p className="text-xs lg:text-sm text-gn-accent font-light leading-relaxed max-w-lg mx-auto">
+        <p className="text-xs lg:text-sm text-gn-highlight/85 font-normal leading-relaxed max-w-lg mx-auto">
           Projetos autorais categorizados em 3 pilares técnicos de especialidade, com prévias interativas e dossiês de arquitetura.
         </p>
       </div>

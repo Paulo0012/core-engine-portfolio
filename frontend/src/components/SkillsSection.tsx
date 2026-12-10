@@ -113,11 +113,11 @@ export default function SkillsSection() {
             <Cpu className="text-gn-highlight" size={28} />
             Habilidades Específicas
           </h2>
-          <p className="text-sm text-gn-accent font-light max-w-2xl">
+          <p className="text-sm text-gn-highlight/85 font-normal leading-relaxed max-w-2xl">
             Competências multidisciplinares aplicadas do levantamento de dados e software corporativo até sistemas embarcados em produção.
           </p>
         </div>
-        <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-gn-accent shrink-0">
+        <span className="self-start md:self-auto px-3 py-1 rounded-full bg-white/45 backdrop-blur-sm border border-black/10 text-[11px] font-mono font-bold uppercase tracking-[0.18em] text-gn-highlight shrink-0">
           07 Pilares Técnicos
         </span>
       </div>

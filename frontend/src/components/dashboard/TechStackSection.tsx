@@ -62,7 +62,7 @@ export default function TechStackSection() {
           <Code2 className="text-gn-highlight" size={28} />
           Stack & Tecnologias
         </h2>
-        <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-gn-accent">
+        <span className="self-start sm:self-auto px-3 py-1 rounded-full bg-white/45 backdrop-blur-sm border border-black/10 text-[11px] font-mono font-bold uppercase tracking-[0.18em] text-gn-highlight">
           {TOTAL_TECH_COUNT} tecnologias centrais
         </span>
       </div>

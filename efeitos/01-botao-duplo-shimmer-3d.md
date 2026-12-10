@@ -13,6 +13,8 @@ Inspirado em CTAs de alta conversão, este efeito combina **duas camadas animada
    - Gradiente vertical sutil cria sensação de superfície abaulada.
    - `inset 0 1px 1px` na borda superior e `inset 0 -3px 8px` na base dão profundidade tátil.
    - A sombra externa oscila suavemente em `3.2s` para dar vida ao CTA sem poluir a tela.
+3. **Micro-Vibração / Pulso de Atenção (`@keyframes btn-micro-vibe`)**:
+   - A cada ciclo de `3.8s`, após ficar estável na maior parte do tempo, o botão executa um leve pulso + micro-vibração (`scale(1.025)` + `rotate(±0.5deg)`), pausando no `:hover` para clique preciso.
 
 ---
 

@@ -51,7 +51,7 @@ export default function ArchitectureSection() {
         <h2 className="text-2xl sm:text-3xl font-black font-mono text-gn-highlight tracking-tight">
           {'{_ ARQUITETURA DE SISTEMAS & DADOS }'}
         </h2>
-        <p className="text-sm text-gn-accent font-light leading-relaxed">
+        <p className="text-sm text-gn-highlight/85 font-normal leading-relaxed">
           Infraestrutura e engenharia em movimento: modelagem relacional, automação de processos, esteiras CI/CD e pipelines de dados
         </p>
       </div>

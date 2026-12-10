@@ -79,11 +79,11 @@ export default function ContactSection() {
           <h2 className="text-2xl font-medium text-gn-highlight tracking-tight">
             Contato
           </h2>
-          <p className="text-sm text-gn-accent font-light">
+          <p className="text-sm text-gn-highlight/85 font-normal leading-relaxed">
             Envie um briefing rápido ou conecte-se pelos canais oficiais abaixo.
           </p>
         </div>
-        <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-gn-accent">
+        <span className="self-start sm:self-auto px-3 py-1 rounded-full bg-white/45 backdrop-blur-sm border border-black/10 text-[11px] font-mono font-bold uppercase tracking-[0.18em] text-gn-highlight">
           Canal Direto
         </span>
       </div>
