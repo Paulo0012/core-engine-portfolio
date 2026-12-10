@@ -117,6 +117,7 @@ export default function ProjectsSection({ projects, loading = false }: ProjectsS
   const [dismissedInitialSlug, setDismissedInitialSlug] = useState(false);
   const [copiedLink, setCopiedLink] = useState(false);
   const [lightboxImg, setLightboxImg] = useState<{ src: string; caption?: string } | null>(null);
+  const [mobileFilter, setMobileFilter] = useState<'ALL' | ColumnDef['key']>('ALL');
 
   const initialCaseParam =
     typeof window !== 'undefined'
@@ -207,6 +208,38 @@ export default function ProjectsSection({ projects, loading = false }: ProjectsS
           Projetos autorais categorizados em 3 pilares técnicos de especialidade, com prévias interativas e dossiês de arquitetura.
         </p>
       </div>
+
+      {/* FILTRO RÁPIDO MOBILE/TABLET */}
+      <div className="flex lg:hidden flex-wrap justify-center gap-2 mb-8">
+        <button
+          type="button"
+          onClick={() => setMobileFilter('ALL')}
+          className={`px-3.5 py-1.5 rounded-full text-[11px] font-mono font-bold uppercase tracking-wider border transition-all ${
+            mobileFilter === 'ALL'
+              ? 'bg-gn-highlight text-gn-bg border-gn-highlight'
+              : 'bg-white/40 text-gn-highlight border-black/10'
+          }`}
+        >
+          Todos ({projects.length})
+        </button>
+        {COLUMNS.map((col) => {
+          const count = projects.filter((p) => normalizeCat(p.category) === col.key).length;
+          return (
+            <button
+              key={col.key}
+              type="button"
+              onClick={() => setMobileFilter(col.key)}
+              className={`px-3.5 py-1.5 rounded-full text-[11px] font-mono font-bold uppercase tracking-wider border transition-all ${
+                mobileFilter === col.key
+                  ? 'bg-gn-highlight text-gn-bg border-gn-highlight'
+                  : 'bg-white/40 text-gn-highlight border-black/10'
+              }`}
+            >
+              {col.title} ({count})
+            </button>
+          );
+        })}
+      </div>
       
       {/* GRID DE 3 COLUNAS */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
@@ -214,9 +247,10 @@ export default function ProjectsSection({ projects, loading = false }: ProjectsS
           const colProjects = projects.filter(
             (p) => normalizeCat(p.category) === col.key
           );
+          const hiddenOnMobile = mobileFilter !== 'ALL' && mobileFilter !== col.key;
 
           return (
-            <div key={col.key} className="flex flex-col gap-6">
+            <div key={col.key} className={`${hiddenOnMobile ? 'hidden lg:flex' : 'flex'} flex-col gap-6`}>
               {/* CABEÇALHO FIXO TEMÁTICO DA COLUNA COM ALTURA PADRONIZADA */}
               <div className={`p-5 rounded-2xl border ${col.headerBorder} ${col.headerBg} backdrop-blur-md flex flex-col justify-between min-h-[135px] shadow-xs transition-all`}>
                 <div className="flex items-center justify-between w-full mb-3">
@@ -278,7 +312,9 @@ export default function ProjectsSection({ projects, loading = false }: ProjectsS
                               ) : coverUrl ? (
                                 <img 
                                   src={coverUrl} 
-                                  alt={p.title} 
+                                  alt={p.title}
+                                  loading="lazy"
+                                  decoding="async"
                                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" 
                                 />
                               ) : p.video_url ? (
@@ -526,7 +562,9 @@ export default function ProjectsSection({ projects, loading = false }: ProjectsS
                         >
                           <img 
                             src={imgSrc} 
-                            alt={img.caption || 'Project asset'} 
+                            alt={img.caption || 'Project asset'}
+                            loading="lazy"
+                            decoding="async"
                             className="w-full aspect-video object-cover group-hover:scale-105 transition-transform duration-500"
                           />
                           {img.caption && (

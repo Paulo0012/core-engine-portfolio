@@ -23,7 +23,7 @@ export default function TypewriterBio() {
     let i = 0;
     const speed = 15; // Velocidade de digitação rápida
     
-    let interval2: NodeJS.Timeout | undefined;
+    let interval2: ReturnType<typeof setInterval> | undefined;
     
     const interval1 = setInterval(() => {
       i++;

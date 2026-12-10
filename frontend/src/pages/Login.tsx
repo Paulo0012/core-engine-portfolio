@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import axios from 'axios';
 import { Lock, ShieldAlert, Terminal, ChevronRight } from 'lucide-react';
 import api from '../services/api';
 
@@ -29,9 +30,11 @@ export default function Login() {
         // Redireciona para o Dashboard de Administração
         navigate('/admin');
       }
-    } catch (err: any) {
+    } catch (err: unknown) {
       // Captura a mensagem de erro customizada do seu MessageSchema no Ninja
-      const msg = err.response?.data?.message || "ACESSO_NEGADO: Credenciais de engenheiro inválidas.";
+      const msg =
+        (axios.isAxiosError(err) ? err.response?.data?.message : undefined) ||
+        "ACESSO_NEGADO: Credenciais de engenheiro inválidas.";
       setError(msg);
       console.error("AUTH_FAILURE:", msg);
     } finally {

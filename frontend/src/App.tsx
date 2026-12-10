@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import type { ReactElement } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate, useNavigate } from 'react-router-dom';
 
 // Componentes de Estrutura
@@ -14,7 +15,7 @@ import Login from './pages/Login';
  * PROTOCOLO DE PROTEÇÃO DE NÓ (HOC)
  * Verifica a existência do Token JWT.
  */
-const PrivateRoute = ({ children }: { children: JSX.Element }) => {
+const PrivateRoute = ({ children }: { children: ReactElement }) => {
   const isAuthenticated = !!localStorage.getItem('token');
   return isAuthenticated ? children : <Navigate to="/login" replace />;
 };
@@ -79,7 +80,6 @@ function App() {
             
             <Route 
               path="/admin/new" 
-              className="mt-10"
               element={
                 <PrivateRoute>
                   <ProjectForm />

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Code2, GraduationCap, Mail, MessageCircle, Send, User } from 'lucide-react';
+import { Check, Code2, Copy, GraduationCap, Mail, MessageCircle, Send, User } from 'lucide-react';
 import api from '../../services/api';
 import type { ContactInfoItem } from '../../services/cms.api';
 
@@ -25,6 +25,7 @@ export default function ContactSection() {
   const [name, setName] = useState('');
   const [pillar, setPillar] = useState<string>(PILLARS[0]);
   const [message, setMessage] = useState('');
+  const [copiedEmail, setCopiedEmail] = useState(false);
 
   useEffect(() => {
     api
@@ -60,8 +61,19 @@ export default function ContactSection() {
     window.open(url, '_blank', 'noopener,noreferrer');
   };
 
+  const handleCopyEmail = async () => {
+    if (!contact.email) return;
+    try {
+      await navigator.clipboard.writeText(contact.email);
+      setCopiedEmail(true);
+      setTimeout(() => setCopiedEmail(false), 2500);
+    } catch {
+      // Clipboard indisponível
+    }
+  };
+
   return (
-    <section id="contato" className="scroll-mt-32 pt-16 pb-32">
+    <section id="contato" className="scroll-mt-32 pt-16 pb-16">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
         <div className="space-y-2">
           <h2 className="text-2xl font-medium text-gn-highlight tracking-tight">
@@ -170,12 +182,23 @@ export default function ContactSection() {
             {contact.email && (
               <>
                 <div className="hidden sm:block w-px h-4 bg-gn-surface" />
-                <a
-                  href={`mailto:${contact.email}`}
-                  className="flex items-center gap-2 hover:text-gn-highlight transition-colors"
-                >
-                  <Mail size={18} /> {contact.email}
-                </a>
+                <div className="flex items-center gap-2">
+                  <a
+                    href={`mailto:${contact.email}`}
+                    className="flex items-center gap-2 hover:text-gn-highlight transition-colors"
+                  >
+                    <Mail size={18} /> {contact.email}
+                  </a>
+                  <button
+                    type="button"
+                    onClick={handleCopyEmail}
+                    title="Copiar e-mail"
+                    className="px-2 py-1 rounded-md border border-black/10 bg-white/40 hover:bg-white/70 text-[10px] font-mono font-bold text-gn-highlight flex items-center gap-1 transition-colors"
+                  >
+                    {copiedEmail ? <Check size={12} /> : <Copy size={12} />}
+                    <span>{copiedEmail ? 'Copiado' : 'Copiar'}</span>
+                  </button>
+                </div>
               </>
             )}
           </div>

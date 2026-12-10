@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import type { ComponentType } from 'react';
 import {
   ArrowRightLeft,
@@ -8,6 +9,8 @@ import {
   ScanEye,
   Workflow,
 } from 'lucide-react';
+import api from '../services/api';
+import type { SkillItem } from '../services/cms.api';
 import FadeUp from './ui/FadeUp';
 import BeamCard from './ui/BeamCard';
 
@@ -81,6 +84,27 @@ const SKILL_PILLARS: SkillPillar[] = [
 ];
 
 export default function SkillsSection() {
+  const [cmsSkills, setCmsSkills] = useState<SkillItem[]>([]);
+
+  useEffect(() => {
+    api
+      .get<SkillItem[]>('/cms/skills/')
+      .then((res) => {
+        if (Array.isArray(res.data)) setCmsSkills(res.data);
+      })
+      .catch(() => {
+        // Falha silenciosa mantendo os 7 pilares visíveis
+      });
+  }, []);
+
+  const groupedCmsSkills = cmsSkills.reduce<Record<string, SkillItem[]>>((acc, item) => {
+    const key = item.category || 'Outras';
+    if (!acc[key]) acc[key] = [];
+    acc[key].push(item);
+    return acc;
+  }, {});
+  const cmsCategories = Object.entries(groupedCmsSkills);
+
   return (
     <section id="habilidades" className="scroll-mt-32 pt-16">
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
@@ -162,6 +186,45 @@ export default function SkillsSection() {
           );
         })}
       </div>
+
+      {/* Habilidades Dinâmicas cadastradas pelo Admin CMS */}
+      {cmsCategories.length > 0 && (
+        <div className="mt-10 space-y-4">
+          <div className="flex items-center justify-between">
+            <h3 className="text-xs font-mono font-bold uppercase tracking-[0.25em] text-gn-accent">
+              Competências Complementares
+            </h3>
+            <span className="text-[11px] font-mono text-gn-accent">
+              {cmsSkills.length} {cmsSkills.length === 1 ? 'registro' : 'registros'}
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {cmsCategories.map(([category, items]) => (
+              <BeamCard key={category} variant="hover" radius="2xl" className="h-full">
+                <div className="p-5 space-y-3 h-full">
+                  <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-gn-highlight">
+                    {category}
+                  </h4>
+                  <div className="flex flex-wrap gap-2">
+                    {items.map((skill) => (
+                      <span
+                        key={skill.id ?? `${category}-${skill.name}`}
+                        className="px-2.5 py-1 rounded-md text-[11px] font-mono bg-gn-surface/15 border border-black/10 text-gn-highlight"
+                      >
+                        {skill.name}
+                        {skill.level ? (
+                          <span className="text-gn-accent"> • {skill.level}</span>
+                        ) : null}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </BeamCard>
+            ))}
+          </div>
+        </div>
+      )}
     </section>
   );
 }

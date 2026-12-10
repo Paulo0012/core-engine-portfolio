@@ -1,4 +1,5 @@
-import { ReactNode, MouseEvent, useRef } from 'react';
+import { useRef } from 'react';
+import type { MouseEvent, ReactNode } from 'react';
 
 interface GlowCardProps {
   children: ReactNode;

@@ -9,6 +9,7 @@ import EngineeringPipeline from '../components/EngineeringPipeline';
 import ProjectsSection from '../components/dashboard/ProjectsSection';
 import AboutSection from '../components/dashboard/AboutSection';
 import ContactSection from '../components/dashboard/ContactSection';
+import Footer from '../components/dashboard/Footer';
 import FadeUp from '../components/ui/FadeUp';
 import videoSrc from '../assets/transicao.mp4';
 
@@ -45,7 +46,7 @@ export default function Dashboard() {
       </div>
 
       {/* CONTEÚDO PRINCIPAL (z-index maior para ficar acima do vídeo) */}
-      <div className="relative z-10 space-y-20 pb-32 px-6 lg:px-20 max-w-6xl mx-auto text-gn-text">
+      <div className="relative z-10 space-y-20 pb-16 px-6 lg:px-20 max-w-6xl mx-auto text-gn-text">
         <HeroSection projectsCount={projects.length} />
         <FadeUp><AboutSection /></FadeUp>
         <FadeUp><EducationSection /></FadeUp>
@@ -56,6 +57,8 @@ export default function Dashboard() {
         <FadeUp><ProjectsSection projects={projects} loading={loadingProjects} /></FadeUp>
         <FadeUp><ContactSection /></FadeUp>
       </div>
+
+      <Footer />
     </div>
   );
 }
