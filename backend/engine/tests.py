@@ -1,6 +1,8 @@
 from django.test import TestCase, Client
 from django.contrib.auth.models import User
+from django.core.files.uploadedfile import SimpleUploadedFile
 from core.auth import create_token
+from .models import Project, ProjectImage
 import json
 
 class ProjectIntegrationTest(TestCase):
@@ -77,6 +79,24 @@ class ProjectIntegrationTest(TestCase):
         clear_res = self.client.post(f'/api/v1/cases/{project_id}', clear_payload, **self.auth_headers)
         self.assertEqual(clear_res.status_code, 200)
         self.assertIsNone(clear_res.json()['video_url'])
+
+    def test_delete_gallery_image(self):
+        """Testa remoção de foto da galeria via DELETE /api/v1/cases/gallery/{image_id}."""
+        project = Project.objects.create(
+            title='Projeto Galeria',
+            category='HARDWARE',
+            status='Concluído',
+            technologies=['ESP32'],
+            problem_statement='Teste',
+            solution_architecture='Teste',
+            impact_metrics='Teste',
+        )
+        fake_img = SimpleUploadedFile('evidence.png', b'fake-png-bytes', content_type='image/png')
+        gallery_item = ProjectImage.objects.create(project=project, image=fake_img)
+
+        res = self.client.delete(f'/api/v1/cases/gallery/{gallery_item.id}', **self.auth_headers)
+        self.assertEqual(res.status_code, 204)
+        self.assertFalse(ProjectImage.objects.filter(id=gallery_item.id).exists())
 
     def test_list_projects(self):
         """

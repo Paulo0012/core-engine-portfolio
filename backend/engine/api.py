@@ -117,6 +117,15 @@ def create_project(
 
     return 201, project
 
+@router.delete("/gallery/{image_id}", response={204: None}, auth=auth_bearer)
+def delete_gallery_image(request, image_id: int):
+    """Remove uma imagem da galeria do banco e apaga o arquivo físico em disco."""
+    img = get_object_or_404(ProjectImage, id=image_id)
+    if img.image:
+        img.image.delete(save=False)
+    img.delete()
+    return 204, None
+
 @router.delete("/{project_id}", response={204: None}, auth=auth_bearer)
 def delete_project(request, project_id: int):
     """Remove o projeto e limpa os arquivos de mídia associados."""

@@ -24,7 +24,8 @@ export function useProjectSubmit(id?: string) {
   const submitForm = async (
     formData: ProjectFormData, 
     coverImage: File | null, 
-    galleryImages: File[]
+    galleryImages: File[],
+    removedGalleryIds: number[] = []
   ) => {
     setLoading(true);
     setErrorMsg(null); // Limpa erros antigos
@@ -59,6 +60,11 @@ export function useProjectSubmit(id?: string) {
 
       if (id) {
         await api.post(`/cases/${id}`, data, config);
+        if (removedGalleryIds.length > 0) {
+          await Promise.all(
+            removedGalleryIds.map((imgId) => api.delete(`/cases/gallery/${imgId}`)),
+          );
+        }
       } else {
         await api.post('/cases/', data, config);
       }

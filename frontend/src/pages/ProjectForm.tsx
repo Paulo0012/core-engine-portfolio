@@ -34,11 +34,20 @@ export default function ProjectForm() {
   // Estados para Armazenamento de Arquivos (Binários)
   const [coverImage, setCoverImage] = useState<File | null>(null);
   const [hasLegacyVideo, setHasLegacyVideo] = useState(false);
-  const [galleryImages, setGalleryImages] = useState<File[]>([]);
+  const [existingGallery, setExistingGallery] = useState<{ id: number; src: string }[]>([]);
+  const [removedGalleryIds, setRemovedGalleryIds] = useState<number[]>([]);
+  const [newGalleryItems, setNewGalleryItems] = useState<{ file: File; preview: string }[]>([]);
   
   // Estados para Visualização (Previews)
   const [preview, setPreview] = useState<string | null>(null);
-  const [galleryPreviews, setGalleryPreviews] = useState<string[]>([]);
+
+  const getMediaUrl = (path?: string | null): string => {
+    if (!path) return '';
+    const baseUrl = import.meta.env.VITE_API_URL
+      ? import.meta.env.VITE_API_URL.replace('/api/v1', '')
+      : 'http://localhost:8000';
+    return path.startsWith('http') ? path : `${baseUrl}${path}`;
+  };
 
   // Carregar dados existentes em caso de edição
   useEffect(() => {
@@ -69,8 +78,16 @@ export default function ProjectForm() {
           video_url: p.video_url || '',
         });
         setHasLegacyVideo(Boolean(p.video_demo && !p.video_url));
-        if (p.cover_image) setPreview(p.cover_image);
-        if (p.gallery) setGalleryPreviews(p.gallery.map((img: { image: string }) => img.image));
+        if (p.cover_image) setPreview(getMediaUrl(p.cover_image));
+        if (p.gallery) {
+          setExistingGallery(
+            p.gallery.map((img: { id: number; image: string }) => ({
+              id: img.id,
+              src: getMediaUrl(img.image),
+            })),
+          );
+          setRemovedGalleryIds([]);
+        }
       });
     }
   }, [id]);
@@ -79,21 +96,31 @@ export default function ProjectForm() {
   const handleGalleryChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files) {
       const filesArray = Array.from(e.target.files);
-      setGalleryImages(prev => [...prev, ...filesArray]);
-      
-      const newPreviews = filesArray.map(file => URL.createObjectURL(file));
-      setGalleryPreviews(prev => [...prev, ...newPreviews]);
+      const items = filesArray.map((file) => ({
+        file,
+        preview: URL.createObjectURL(file),
+      }));
+      setNewGalleryItems((prev) => [...prev, ...items]);
     }
   };
 
-  const removeGalleryImage = (index: number) => {
-    setGalleryImages(prev => prev.filter((_, i) => i !== index));
-    setGalleryPreviews(prev => prev.filter((_, i) => i !== index));
+  const removeExistingGalleryImage = (imageId: number) => {
+    setExistingGallery((prev) => prev.filter((item) => item.id !== imageId));
+    setRemovedGalleryIds((prev) => (prev.includes(imageId) ? prev : [...prev, imageId]));
+  };
+
+  const removeNewGalleryImage = (index: number) => {
+    setNewGalleryItems((prev) => prev.filter((_, i) => i !== index));
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    await submitForm(formData, coverImage, galleryImages);
+    await submitForm(
+      formData,
+      coverImage,
+      newGalleryItems.map((item) => item.file),
+      removedGalleryIds,
+    );
   };
 
   const trimmedVideoUrl = formData.video_url.trim();
@@ -311,10 +338,28 @@ export default function ProjectForm() {
         <section className="space-y-6 p-8 border border-gn-surface/50 rounded-2xl bg-white/50 shadow-sm">
           <label className="text-xs font-bold text-gn-text uppercase tracking-[0.3em] block">Inspection_Gallery (Evidências de Projeto)</label>
           <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-6">
-            {galleryPreviews.map((src, index) => (
-              <div key={index} className="relative aspect-square rounded-xl overflow-hidden border border-gn-surface/30 group shadow-sm">
-                <img src={src} className="w-full h-full object-cover transition-all duration-500" />
-                <button type="button" onClick={() => removeGalleryImage(index)} className="absolute top-2 right-2 p-1.5 bg-red-500 rounded-full opacity-0 group-hover:opacity-100 transition-opacity shadow-lg">
+            {existingGallery.map((img) => (
+              <div key={`existing-${img.id}`} className="relative aspect-square rounded-xl overflow-hidden border border-gn-surface/30 group shadow-sm">
+                <img src={img.src} alt="Evidência salva" className="w-full h-full object-cover transition-all duration-500" />
+                <button
+                  type="button"
+                  onClick={() => removeExistingGalleryImage(img.id)}
+                  title="Remover foto ao salvar"
+                  className="absolute top-2 right-2 p-1.5 bg-red-500 rounded-full opacity-0 group-hover:opacity-100 transition-opacity shadow-lg"
+                >
+                  <X size={14} className="text-white" />
+                </button>
+              </div>
+            ))}
+            {newGalleryItems.map((item, index) => (
+              <div key={`new-${index}`} className="relative aspect-square rounded-xl overflow-hidden border border-gn-surface/30 group shadow-sm">
+                <img src={item.preview} alt="Nova evidência" className="w-full h-full object-cover transition-all duration-500" />
+                <button
+                  type="button"
+                  onClick={() => removeNewGalleryImage(index)}
+                  title="Remover foto"
+                  className="absolute top-2 right-2 p-1.5 bg-red-500 rounded-full opacity-0 group-hover:opacity-100 transition-opacity shadow-lg"
+                >
                   <X size={14} className="text-white" />
                 </button>
               </div>
