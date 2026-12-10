@@ -7,6 +7,7 @@ import TechStackSection from '../components/dashboard/TechStackSection';
 import SkillsSection from '../components/SkillsSection';
 import EngineeringPipeline from '../components/EngineeringPipeline';
 import ArchitectureSection from '../components/ArchitectureSection';
+import BusinessImpactSection from '../components/BusinessImpactSection';
 import ProjectsSection from '../components/dashboard/ProjectsSection';
 import AboutSection from '../components/dashboard/AboutSection';
 import ContactSection from '../components/dashboard/ContactSection';
@@ -57,6 +58,7 @@ export default function Dashboard() {
         <FadeUp><EngineeringPipeline /></FadeUp>
         <FadeUp><ArchitectureSection /></FadeUp>
         <FadeUp><ProjectsSection projects={projects} loading={loadingProjects} /></FadeUp>
+        <FadeUp><BusinessImpactSection /></FadeUp>
         <FadeUp><ContactSection /></FadeUp>
       </div>
 
