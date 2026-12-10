@@ -9,7 +9,7 @@ import {
   Workflow,
 } from 'lucide-react';
 import FadeUp from './ui/FadeUp';
-import GlowCard from './ui/GlowCard';
+import BeamCard from './ui/BeamCard';
 
 interface SkillPillar {
   code: string;
@@ -107,9 +107,9 @@ export default function SkillsSection() {
               delay={index * 0.05}
               className={pillar.wide ? 'md:col-span-2 lg:col-span-3' : ''}
             >
-              <GlowCard className="rounded-2xl h-full" glowColor="rgba(92, 78, 78, 0.16)">
+              <BeamCard variant="hover" radius="2xl" className="h-full">
                 <article
-                  className={`group h-full p-6 rounded-2xl border border-black/10 bg-white/40 backdrop-blur-md hover:-translate-y-1 hover:border-gn-highlight/40 hover:bg-white/60 hover:shadow-xl hover:shadow-gn-surface/15 transition-all duration-300 flex flex-col justify-between gap-5 ${
+                  className={`group h-full p-6 hover:bg-white/30 transition-colors duration-300 flex flex-col justify-between gap-5 ${
                     pillar.wide ? 'lg:flex-row lg:items-center lg:gap-8' : ''
                   }`}
                 >
@@ -157,7 +157,7 @@ export default function SkillsSection() {
                     ))}
                   </div>
                 </article>
-              </GlowCard>
+              </BeamCard>
             </FadeUp>
           );
         })}

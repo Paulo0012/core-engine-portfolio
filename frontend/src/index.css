@@ -124,6 +124,18 @@
     animation: card-aura-pulse 3.6s ease-in-out infinite;
   }
 
+  /* Modo Híbrido (Hover-Reveal): sem giro em repouso, acende suavemente ao passar o mouse */
+  .card-gn-beam--hover::before {
+    opacity: 0;
+    animation-play-state: paused;
+  }
+
+  .card-gn-beam--hover:hover::before,
+  .card-gn-beam--hover.card-gn-beam--active::before {
+    opacity: 0.95;
+    animation-play-state: running;
+  }
+
   .card-gn-beam-inner {
     position: relative;
     z-index: 1;

@@ -16,7 +16,7 @@ import {
   Zap,
 } from 'lucide-react';
 import FadeUp from './ui/FadeUp';
-import GlowCard from './ui/GlowCard';
+import BeamCard from './ui/BeamCard';
 
 interface PipelineStep {
   phase: string;
@@ -198,14 +198,17 @@ export default function EngineeringPipeline() {
                     </button>
 
                     {/* Card da Etapa */}
-                    <GlowCard className="rounded-2xl w-full flex-1" glowColor="rgba(92, 78, 78, 0.16)">
+                    <BeamCard
+                      variant="hover"
+                      active={isActive}
+                      radius="2xl"
+                      className="w-full flex-1"
+                    >
                       <div
                         onClick={() => setActiveStep(index)}
                         onMouseEnter={() => setActiveStep(index)}
-                        className={`group h-full p-5 rounded-2xl border backdrop-blur-md transition-all duration-300 flex flex-col justify-between gap-4 cursor-pointer hover:-translate-y-1 ${
-                          isActive
-                            ? 'bg-white/65 border-gn-highlight/40 shadow-xl shadow-gn-surface/15'
-                            : 'bg-white/40 border-black/10 hover:border-gn-highlight/30 hover:bg-white/55'
+                        className={`group h-full p-5 transition-colors duration-300 flex flex-col justify-between gap-4 cursor-pointer ${
+                          isActive ? 'bg-white/35' : 'hover:bg-white/25'
                         }`}
                       >
                         <div className="space-y-3">
@@ -243,7 +246,7 @@ export default function EngineeringPipeline() {
                           </span>
                         </div>
                       </div>
-                    </GlowCard>
+                    </BeamCard>
                   </div>
                 </FadeUp>
               );
@@ -268,8 +271,8 @@ export default function EngineeringPipeline() {
             const Icon = item.icon;
             return (
               <FadeUp key={item.title} delay={index * 0.05}>
-                <GlowCard className="rounded-2xl h-full" glowColor="rgba(92, 78, 78, 0.16)">
-                  <div className="group h-full p-5 rounded-2xl border border-black/10 bg-white/40 backdrop-blur-md hover:-translate-y-1 hover:border-gn-highlight/40 hover:bg-white/60 hover:shadow-xl hover:shadow-gn-surface/15 transition-all duration-300 flex flex-col justify-between gap-4">
+                <BeamCard variant="hover" radius="2xl" className="h-full">
+                  <div className="group h-full p-5 hover:bg-white/30 transition-colors duration-300 flex flex-col justify-between gap-4">
                     <div className="space-y-3">
                       <div className="flex items-center justify-between gap-2">
                         <div className="p-2.5 rounded-xl bg-gn-surface/15 border border-black/10 text-gn-highlight group-hover:bg-gn-highlight group-hover:text-gn-bg transition-colors duration-300">
@@ -294,7 +297,7 @@ export default function EngineeringPipeline() {
                       <span>Garantia contratual</span>
                     </div>
                   </div>
-                </GlowCard>
+                </BeamCard>
               </FadeUp>
             );
           })}

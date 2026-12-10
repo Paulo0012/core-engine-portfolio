@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Award, ExternalLink, GraduationCap, X } from 'lucide-react';
 import api from '../../services/api';
-import GlowCard from '../ui/GlowCard';
+import BeamCard from '../ui/BeamCard';
 import FadeUp from '../ui/FadeUp';
 import { getGoogleDriveEmbedUrl } from '../../utils/videoUrl';
 
@@ -92,40 +92,32 @@ export default function EducationSection() {
                 ))
               : academics.map((acad, i) => (
                   <FadeUp key={acad.id} delay={i * 0.05}>
-                    <div
-                      className={`card-gn-beam rounded-xl ${
-                        acad.status === 'Cursando' ? 'card-gn-beam--active' : ''
-                      }`}
-                    >
-                      <div className="card-gn-beam-inner rounded-[11px] overflow-hidden">
-                        <GlowCard className="rounded-[11px]" glowColor="rgba(92, 78, 78, 0.16)">
-                          <div className="group p-6 hover:bg-white/30 flex flex-col justify-between relative overflow-hidden h-44 transition-colors duration-300">
-                            {acad.status === 'Cursando' && (
-                              <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-gn-text to-transparent opacity-25" />
-                            )}
+                    <BeamCard variant="ambient" active={acad.status === 'Cursando'} radius="xl">
+                      <div className="group p-6 hover:bg-white/30 flex flex-col justify-between relative overflow-hidden h-44 transition-colors duration-300">
+                        {acad.status === 'Cursando' && (
+                          <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-gn-text to-transparent opacity-25" />
+                        )}
 
-                            <div>
-                              <div className="flex items-center justify-between mb-2">
-                                <h4 className="text-[10px] font-mono tracking-widest text-gn-accent uppercase group-hover:text-gn-highlight transition-colors duration-300">
-                                  {acad.period} / {acad.status}
-                                </h4>
-                                <div
-                                  className={`w-2 h-2 rounded-full ${
-                                    acad.status === 'Cursando'
-                                      ? 'bg-gn-highlight animate-pulse'
-                                      : 'bg-gn-accent group-hover:bg-gn-highlight transition-colors duration-300'
-                                  }`}
-                                />
-                              </div>
-                              <h3 className="text-lg font-medium text-gn-highlight line-clamp-2">{acad.course}</h3>
-                            </div>
-                            <p className="text-xs text-gn-text truncate opacity-80 group-hover:opacity-100 transition-opacity duration-300">
-                              {acad.institution}
-                            </p>
+                        <div>
+                          <div className="flex items-center justify-between mb-2">
+                            <h4 className="text-[10px] font-mono tracking-widest text-gn-accent uppercase group-hover:text-gn-highlight transition-colors duration-300">
+                              {acad.period} / {acad.status}
+                            </h4>
+                            <div
+                              className={`w-2 h-2 rounded-full ${
+                                acad.status === 'Cursando'
+                                  ? 'bg-gn-highlight animate-pulse'
+                                  : 'bg-gn-accent group-hover:bg-gn-highlight transition-colors duration-300'
+                              }`}
+                            />
                           </div>
-                        </GlowCard>
+                          <h3 className="text-lg font-medium text-gn-highlight line-clamp-2">{acad.course}</h3>
+                        </div>
+                        <p className="text-xs text-gn-text truncate opacity-80 group-hover:opacity-100 transition-opacity duration-300">
+                          {acad.institution}
+                        </p>
                       </div>
-                    </div>
+                    </BeamCard>
                   </FadeUp>
                 ))}
           </div>
@@ -152,35 +144,31 @@ export default function EducationSection() {
                   const hasEvidence = Boolean(cert.link || cert.certificate_file);
                   return (
                     <FadeUp key={cert.id} delay={i * 0.05}>
-                      <div className="card-gn-beam rounded-xl">
-                        <div className="card-gn-beam-inner rounded-[11px] overflow-hidden">
-                          <GlowCard className="rounded-[11px]" glowColor="rgba(92, 78, 78, 0.16)">
-                            <div
-                              onClick={hasEvidence ? () => setSelectedCert(cert) : undefined}
-                              className={`group p-6 hover:bg-white/30 flex flex-col justify-between h-44 transition-colors duration-300 ${
-                                hasEvidence ? 'cursor-pointer' : ''
-                              }`}
-                            >
-                              <div>
-                                <div className="flex items-center justify-between gap-2 mb-2">
-                                  <h4 className="text-[10px] font-mono tracking-widest text-gn-accent uppercase group-hover:text-gn-highlight transition-colors duration-300">
-                                    {cert.date_info}
-                                  </h4>
-                                  {hasEvidence && (
-                                    <span className="inline-flex items-center gap-1 text-[10px] font-mono font-bold text-gn-accent group-hover:text-gn-highlight transition-colors">
-                                      Ver Certificado <ExternalLink size={11} />
-                                    </span>
-                                  )}
-                                </div>
-                                <h3 className="text-lg font-medium text-gn-highlight line-clamp-2">{cert.name}</h3>
-                              </div>
-                              <p className="text-xs text-gn-text truncate opacity-80 group-hover:opacity-100 transition-opacity duration-300">
-                                {cert.issuer}
-                              </p>
+                      <BeamCard variant="ambient" radius="xl">
+                        <div
+                          onClick={hasEvidence ? () => setSelectedCert(cert) : undefined}
+                          className={`group p-6 hover:bg-white/30 flex flex-col justify-between h-44 transition-colors duration-300 ${
+                            hasEvidence ? 'cursor-pointer' : ''
+                          }`}
+                        >
+                          <div>
+                            <div className="flex items-center justify-between gap-2 mb-2">
+                              <h4 className="text-[10px] font-mono tracking-widest text-gn-accent uppercase group-hover:text-gn-highlight transition-colors duration-300">
+                                {cert.date_info}
+                              </h4>
+                              {hasEvidence && (
+                                <span className="inline-flex items-center gap-1 text-[10px] font-mono font-bold text-gn-accent group-hover:text-gn-highlight transition-colors">
+                                  Ver Certificado <ExternalLink size={11} />
+                                </span>
+                              )}
                             </div>
-                          </GlowCard>
+                            <h3 className="text-lg font-medium text-gn-highlight line-clamp-2">{cert.name}</h3>
+                          </div>
+                          <p className="text-xs text-gn-text truncate opacity-80 group-hover:opacity-100 transition-opacity duration-300">
+                            {cert.issuer}
+                          </p>
                         </div>
-                      </div>
+                      </BeamCard>
                     </FadeUp>
                   );
                 })}

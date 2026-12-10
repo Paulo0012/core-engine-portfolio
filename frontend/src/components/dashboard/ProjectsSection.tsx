@@ -4,7 +4,7 @@ import {
   ExternalLink, X, Code2, PlayCircle, 
   FolderGit2, Cpu, Sparkles, ArrowUpRight, Activity, Share2, Check
 } from 'lucide-react';
-import GlowCard from '../ui/GlowCard';
+import BeamCard from '../ui/BeamCard';
 import FadeUp from '../ui/FadeUp';
 import { getGoogleDriveEmbedUrl } from '../../utils/videoUrl';
 
@@ -259,10 +259,10 @@ export default function ProjectsSection({ projects, loading = false }: ProjectsS
 
                     return (
                       <FadeUp key={p.id} delay={colIndex * 0.1 + pIndex * 0.05}>
-                        <GlowCard className="rounded-3xl h-full flex flex-col">
+                        <BeamCard variant="hover" radius="3xl" className="h-full flex flex-col">
                           <div 
                             onClick={() => openProjectModal(p)}
-                            className="bg-gn-bg border border-gn-surface/30 rounded-3xl p-5 flex flex-col justify-between h-full hover:bg-gn-surface/5 transition-all group cursor-pointer hover:border-gn-surface/60 hover:shadow-xl hover:shadow-gn-surface/5"
+                            className="p-5 flex flex-col justify-between h-full hover:bg-white/30 transition-colors group cursor-pointer"
                           >
                             {/* Mídia / Prévia no Topo */}
                             <div className="relative rounded-2xl overflow-hidden border border-gn-surface/30 bg-[#050505] aspect-video w-full shrink-0">
@@ -359,7 +359,7 @@ export default function ProjectsSection({ projects, loading = false }: ProjectsS
                               </div>
                             </div>
                           </div>
-                        </GlowCard>
+                        </BeamCard>
                       </FadeUp>
                     );
                   })

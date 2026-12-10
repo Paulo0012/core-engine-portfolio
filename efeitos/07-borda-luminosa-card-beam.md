@@ -12,17 +12,18 @@ Inspirado em cards de destaque de alta conversão, este efeito cria uma borda vi
    - Funciona sem depender de `@property` ou `mask-composite`, garantindo compatibilidade ampla entre navegadores.
 2. **Superfície Interna com Gloss (`.card-gn-beam-inner`)**:
    - Cobre o miolo do container com gradiente claro translúcido (`backdrop-filter: blur(12px)`) e brilho superior interno (`inset 0 1px 1px rgba(255, 255, 255, 0.7)`).
-3. **Variante Ativa (`.card-gn-beam--active`)**:
-   - Aplicada ao card com status `Cursando` em Formação Acadêmica, adicionando pulso suave na aura externa (`card-aura-pulse`) e maior intensidade no feixe.
+3. **Modos de Operação (`BeamCard.tsx`)**:
+   - **Modo Contínuo (`variant="ambient"`)**: usado em **Formações**, **Certificações** e **Experiências**; o feixe gira continuamente em baixa opacidade e intensifica no hover. O card com status `Cursando` recebe `active` (`.card-gn-beam--active`) com pulso suave na aura externa (`card-aura-pulse`).
+   - **Modo Híbrido Hover-Reveal (`variant="hover"`)**: usado em **Sobre/Hobbies**, **Habilidades**, **Pipeline & Garantias** e **Estudos de Caso**; em repouso fica com `animation-play-state: paused` e `opacity: 0` (zero peso extra na GPU) e acende ao passar o mouse (ou quando a etapa do Pipeline está selecionada), somando-se ao `GlowCard`.
 
 ---
 
 ## Onde Está Aplicado
 
-- CSS: `frontend/src/index.css` (`.card-gn-beam`, `.card-gn-beam-inner`, `.card-gn-beam--active`)
-- Seções:
-  - `frontend/src/components/dashboard/EducationSection.tsx` (Jornada Acadêmica & Certificações)
-  - `frontend/src/components/dashboard/ExperienceSection.tsx` (Experiência Profissional)
+- CSS: `frontend/src/index.css` (`.card-gn-beam`, `.card-gn-beam--hover`, `.card-gn-beam-inner`, `.card-gn-beam--active`)
+- Componente reutilizável: `frontend/src/components/ui/BeamCard.tsx`
+- Seções (`ambient`): `EducationSection.tsx`, `ExperienceSection.tsx`
+- Seções (`hover`): `AboutSection.tsx`, `SkillsSection.tsx`, `EngineeringPipeline.tsx`, `ProjectsSection.tsx`
 
 ---
 
@@ -66,6 +67,17 @@ Inspirado em cards de destaque de alta conversão, este efeito cria uma borda vi
   opacity: 0.65;
   transform: translate(-50%, -50%) rotate(0deg);
   animation: card-beam-spin 8s linear infinite;
+}
+
+.card-gn-beam--hover::before {
+  opacity: 0;
+  animation-play-state: paused;
+}
+
+.card-gn-beam--hover:hover::before,
+.card-gn-beam--hover.card-gn-beam--active::before {
+  opacity: 0.95;
+  animation-play-state: running;
 }
 
 .card-gn-beam-inner {
