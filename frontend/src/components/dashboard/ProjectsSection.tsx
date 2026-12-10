@@ -6,7 +6,7 @@ import {
 } from 'lucide-react';
 import BeamCard from '../ui/BeamCard';
 import FadeUp from '../ui/FadeUp';
-import { getGoogleDriveEmbedUrl } from '../../utils/videoUrl';
+import { getDirectVideoUrl, getGoogleDriveEmbedUrl } from '../../utils/videoUrl';
 
 interface ProjectGallery {
   id: number;
@@ -118,6 +118,7 @@ export default function ProjectsSection({ projects, loading = false }: ProjectsS
   const [copiedLink, setCopiedLink] = useState(false);
   const [lightboxImg, setLightboxImg] = useState<{ src: string; caption?: string } | null>(null);
   const [mobileFilter, setMobileFilter] = useState<'ALL' | ColumnDef['key']>('ALL');
+  const [failedCardVideos, setFailedCardVideos] = useState<Record<string, boolean>>({});
 
   const initialCaseParam =
     typeof window !== 'undefined'
@@ -290,6 +291,12 @@ export default function ProjectsSection({ projects, loading = false }: ProjectsS
                   colProjects.map((p, pIndex) => {
                     const coverUrl = getMediaUrl(p.cover_image);
                     const hasVideo = Boolean(p.video_url || p.video_demo);
+                    const projectKey = String(p.id);
+                    const externalStreamUrl = !failedCardVideos[projectKey]
+                      ? getDirectVideoUrl(p.video_url)
+                      : null;
+                    const cardVideoSrc = externalStreamUrl || getMediaUrl(p.video_demo);
+                    const isVideoFailed = Boolean(failedCardVideos[projectKey] && !p.video_demo);
 
                     return (
                       <FadeUp key={p.id} delay={colIndex * 0.1 + pIndex * 0.05}>
@@ -300,13 +307,19 @@ export default function ProjectsSection({ projects, loading = false }: ProjectsS
                           >
                             {/* Mídia / Prévia no Topo */}
                             <div className="relative rounded-2xl overflow-hidden border border-gn-surface/30 bg-[#050505] aspect-video w-full shrink-0">
-                              {!p.video_url && p.video_demo ? (
+                              {cardVideoSrc && !isVideoFailed ? (
                                 <video
-                                  src={getMediaUrl(p.video_demo)}
+                                  key={cardVideoSrc}
+                                  src={cardVideoSrc}
+                                  poster={coverUrl || undefined}
                                   autoPlay
                                   muted
                                   loop
                                   playsInline
+                                  preload="metadata"
+                                  onError={() =>
+                                    setFailedCardVideos((prev) => ({ ...prev, [projectKey]: true }))
+                                  }
                                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                                 />
                               ) : coverUrl ? (

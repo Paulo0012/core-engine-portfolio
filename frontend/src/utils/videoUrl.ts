@@ -44,3 +44,18 @@ export function getGoogleDriveEmbedUrl(url?: string | null): string | null {
   const fileId = extractGoogleDriveFileId(url);
   return fileId ? `https://drive.google.com/file/d/${fileId}/preview` : null;
 }
+
+export function getGoogleDriveStreamUrl(url?: string | null): string | null {
+  const fileId = extractGoogleDriveFileId(url);
+  return fileId ? `https://drive.google.com/uc?export=download&id=${fileId}` : null;
+}
+
+export function getDirectVideoUrl(url?: string | null): string | null {
+  if (!url) return null;
+  const trimmed = url.trim();
+  if (!trimmed) return null;
+  if (isGoogleDriveUrl(trimmed)) {
+    return getGoogleDriveStreamUrl(trimmed);
+  }
+  return trimmed;
+}

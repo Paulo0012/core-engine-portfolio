@@ -98,6 +98,21 @@ class ProjectIntegrationTest(TestCase):
         self.assertEqual(res.status_code, 204)
         self.assertFalse(ProjectImage.objects.filter(id=gallery_item.id).exists())
 
+    def test_delete_project(self):
+        """Testa remoção de projeto via DELETE /api/v1/cases/{project_id} (sem barra final)."""
+        project = Project.objects.create(
+            title='Projeto Deletável',
+            category='FULLSTACK',
+            status='Em construção',
+            technologies=['React'],
+            problem_statement='Teste',
+            solution_architecture='Teste',
+            impact_metrics='Teste',
+        )
+        res = self.client.delete(f'/api/v1/cases/{project.id}', **self.auth_headers)
+        self.assertEqual(res.status_code, 204)
+        self.assertFalse(Project.objects.filter(id=project.id).exists())
+
     def test_list_projects(self):
         """
         Testa se os projetos criados são listados corretamente no formato exigido

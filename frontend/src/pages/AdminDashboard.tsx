@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import axios from 'axios';
 import {
   Plus, Edit, Trash2, RefreshCw,
   Database, ShieldCheck,
@@ -71,10 +72,15 @@ export default function AdminDashboard() {
   const handleDelete = async (id: number, title: string) => {
     if (window.confirm(`SISTEMA: Confirmar deleção permanente do nó [${title}]?`)) {
       try {
-        await api.delete(`/cases/${id}/`);
+        await api.delete(`/cases/${id}`);
         loadProjects();
-      } catch {
-        alert("ERRO: O sistema impediu a exclusão. Verifique o token JWT.");
+      } catch (err: unknown) {
+        const status = axios.isAxiosError(err) ? err.response?.status : undefined;
+        alert(
+          status === 401
+            ? "ERRO: Sessão expirada. Faça login novamente."
+            : `ERRO: Não foi possível excluir o projeto (HTTP ${status ?? 'desconhecido'}).`,
+        );
       }
     }
   };

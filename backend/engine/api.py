@@ -130,6 +130,13 @@ def delete_gallery_image(request, image_id: int):
 def delete_project(request, project_id: int):
     """Remove o projeto e limpa os arquivos de mídia associados."""
     project = get_object_or_404(Project, id=project_id)
+    if project.cover_image:
+        project.cover_image.delete(save=False)
+    if project.video_demo:
+        project.video_demo.delete(save=False)
+    for gallery_item in project.gallery.all():
+        if gallery_item.image:
+            gallery_item.image.delete(save=False)
     project.delete()
     return 204, None
 
