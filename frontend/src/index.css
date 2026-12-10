@@ -64,8 +64,40 @@
     .btn-gn-shimmer,
     .btn-gn-shimmer::before,
     .card-gn-beam,
-    .card-gn-beam::before {
+    .card-gn-beam::before,
+    .arch-animate {
       animation: none !important;
+    }
+  }
+
+  /* Animações 60fps para diagramas da Central de Arquitetura */
+  .animate-spin-slow {
+    animation: rotate-full 9s linear infinite;
+  }
+
+  .arch-dash-flow {
+    stroke-dasharray: 8 6;
+    animation: arch-dash-move 1.4s linear infinite;
+  }
+
+  .arch-dash-flow-reverse {
+    stroke-dasharray: 8 6;
+    animation: arch-dash-move 1.4s linear infinite reverse;
+  }
+
+  .arch-paused .arch-animate,
+  .arch-paused .animate-spin-slow,
+  .arch-paused .arch-dash-flow,
+  .arch-paused .arch-dash-flow-reverse {
+    animation-play-state: paused !important;
+  }
+
+  @keyframes arch-dash-move {
+    0% {
+      stroke-dashoffset: 28;
+    }
+    100% {
+      stroke-dashoffset: 0;
     }
   }
 

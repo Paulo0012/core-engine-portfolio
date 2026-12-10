@@ -5,6 +5,7 @@ const QUICK_LINKS = [
   { label: 'Formações', id: 'formacoes' },
   { label: 'Habilidades', id: 'habilidades' },
   { label: 'Engenharia', id: 'engenharia' },
+  { label: 'Arquitetura', id: 'arquitetura' },
   { label: 'Projetos', id: 'projetos' },
   { label: 'Contato', id: 'contato' },
 ] as const;

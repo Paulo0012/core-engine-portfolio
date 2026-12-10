@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { Server, Home, User, GraduationCap, Code, Briefcase, Globe, Cpu, Workflow, Menu, X } from 'lucide-react';
+import { Server, Home, User, GraduationCap, Code, Briefcase, Globe, Cpu, Workflow, Layers, Menu, X } from 'lucide-react';
 
 const MENU_ITEMS = [
   { label: 'Início', id: 'inicio', icon: Home },
@@ -9,6 +9,7 @@ const MENU_ITEMS = [
   { label: 'Linguagens', id: 'linguagens', icon: Code },
   { label: 'Habilidades', id: 'habilidades', icon: Cpu },
   { label: 'Engenharia', id: 'engenharia', icon: Workflow },
+  { label: 'Arquitetura', id: 'arquitetura', icon: Layers },
   { label: 'Projetos', id: 'projetos', icon: Briefcase },
   { label: 'Contato', id: 'contato', icon: Globe },
 ] as const;
@@ -108,18 +109,18 @@ export default function Navbar() {
       </div>
 
       {/* Links de Navegação (Desktop) */}
-      <div className="hidden lg:flex items-center gap-4 xl:gap-6">
+      <div className="hidden lg:flex items-center gap-3 xl:gap-5">
         {MENU_ITEMS.map(({ label, id, icon: Icon }) => {
           const isActive = location.pathname === '/' && activeSection === id;
           return (
             <button
               key={id}
               onClick={() => handleNavigation(id)}
-              className={`flex items-center gap-1.5 text-[11px] font-bold transition-all uppercase tracking-[0.08em] relative group whitespace-nowrap ${
+              className={`flex items-center gap-1.5 text-[10px] xl:text-[11px] font-bold transition-all uppercase tracking-[0.06em] relative group whitespace-nowrap ${
                 isActive ? 'text-gn-highlight' : 'text-gn-surface hover:text-gn-highlight'
               }`}
             >
-              <Icon size={15} className="transition-transform group-hover:scale-110 shrink-0" />
+              <Icon size={14} className="transition-transform group-hover:scale-110 shrink-0" />
               <span>{label}</span>
               <span
                 className={`absolute -bottom-1.5 left-0 h-[1.5px] bg-gn-highlight transition-all duration-300 ${
