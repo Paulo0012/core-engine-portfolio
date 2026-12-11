@@ -8,6 +8,7 @@ import SkillsSection from '../components/SkillsSection';
 import EngineeringPipeline from '../components/EngineeringPipeline';
 import ArchitectureSection from '../components/ArchitectureSection';
 import BusinessImpactSection from '../components/BusinessImpactSection';
+import type { DiagnosticPreset } from '../components/BusinessImpactSection';
 import ProjectsSection from '../components/dashboard/ProjectsSection';
 import AboutSection from '../components/dashboard/AboutSection';
 import ContactSection from '../components/dashboard/ContactSection';
@@ -19,6 +20,14 @@ export default function Dashboard() {
   const [projects, setProjects] = useState([]);
   const [loadingProjects, setLoadingProjects] = useState(true);
   const [isVideoLoaded, setIsVideoLoaded] = useState(false);
+  const [diagnosticPreset, setDiagnosticPreset] = useState<DiagnosticPreset | null>(null);
+
+  const handleSelectDiagnostic = (preset: Omit<DiagnosticPreset, 'revision'>) => {
+    setDiagnosticPreset((prev) => ({
+      ...preset,
+      revision: (prev?.revision ?? 0) + 1,
+    }));
+  };
 
   useEffect(() => {
     api.get('/cases/')
@@ -58,8 +67,8 @@ export default function Dashboard() {
         <FadeUp><EngineeringPipeline /></FadeUp>
         <FadeUp><ArchitectureSection /></FadeUp>
         <FadeUp><ProjectsSection projects={projects} loading={loadingProjects} /></FadeUp>
-        <FadeUp><BusinessImpactSection /></FadeUp>
-        <FadeUp><ContactSection /></FadeUp>
+        <FadeUp><BusinessImpactSection onSelectDiagnostic={handleSelectDiagnostic} /></FadeUp>
+        <FadeUp><ContactSection diagnosticPreset={diagnosticPreset} /></FadeUp>
       </div>
 
       <Footer />

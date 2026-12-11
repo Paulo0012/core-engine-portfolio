@@ -2,6 +2,11 @@ import { useEffect, useState } from 'react';
 import { Check, Code2, Copy, GraduationCap, Mail, MessageCircle, Send, User } from 'lucide-react';
 import api from '../../services/api';
 import type { ContactInfoItem } from '../../services/cms.api';
+import type { DiagnosticPreset } from '../BusinessImpactSection';
+
+interface ContactSectionProps {
+  diagnosticPreset?: DiagnosticPreset | null;
+}
 
 const FALLBACK_CONTACT: ContactInfoItem = {
   email: 'paulo.gabriel1019@gmail.com',
@@ -20,11 +25,96 @@ const buildWhatsAppBaseUrl = (phone?: string | null): string => {
   return `https://wa.me/${normalized}`;
 };
 
-export default function ContactSection() {
-  const [contact, setContact] = useState<ContactInfoItem>(FALLBACK_CONTACT);
+function ContactBriefingForm({
+  initialPillar,
+  initialMessage,
+  waBase,
+}: {
+  initialPillar: string;
+  initialMessage: string;
+  waBase: string;
+}) {
   const [name, setName] = useState('');
-  const [pillar, setPillar] = useState<string>(PILLARS[0]);
-  const [message, setMessage] = useState('');
+  const [pillar, setPillar] = useState<string>(initialPillar);
+  const [message, setMessage] = useState<string>(initialMessage);
+
+  const handleBriefingSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const lines = [
+      `Olá Paulo! Vim pelo seu portfólio.`,
+      name.trim() ? `Nome: ${name.trim()}` : null,
+      `Área de interesse: ${pillar}`,
+      message.trim() ? `Desafio/Objetivo: ${message.trim()}` : null,
+    ].filter(Boolean);
+
+    const url = `${waBase}?text=${encodeURIComponent(lines.join('\n'))}`;
+    window.open(url, '_blank', 'noopener,noreferrer');
+  };
+
+  return (
+    <form
+      onSubmit={handleBriefingSubmit}
+      className="w-full p-6 sm:p-8 rounded-3xl border border-black/10 bg-white/40 backdrop-blur-md space-y-5 shadow-sm"
+    >
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex flex-wrap gap-2">
+          {PILLARS.map((item) => (
+            <button
+              key={item}
+              type="button"
+              onClick={() => setPillar(item)}
+              className={`px-3.5 py-1.5 rounded-full text-[11px] font-mono font-bold uppercase tracking-wider border transition-all ${
+                pillar === item
+                  ? 'bg-gn-highlight text-gn-bg border-gn-highlight'
+                  : 'bg-gn-bg/70 text-gn-highlight border-black/10 hover:border-gn-highlight/40'
+              }`}
+            >
+              {item}
+            </button>
+          ))}
+        </div>
+
+        {initialMessage && (
+          <span className="text-[10px] font-mono font-bold text-gn-highlight bg-white/70 border border-black/10 px-2.5 py-1 rounded-full">
+            Cenário do simulador carregado ✅
+          </span>
+        )}
+      </div>
+
+      <div className="grid grid-cols-1 gap-4">
+        <input
+          type="text"
+          placeholder="Seu nome ou empresa"
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          className="w-full bg-gn-bg/80 border border-black/10 rounded-xl px-4 py-3 text-sm text-gn-highlight placeholder:text-gn-accent/60 focus:border-gn-highlight outline-none transition-colors"
+        />
+        <textarea
+          rows={2}
+          placeholder="Descreva rapidamente sua demanda..."
+          value={message}
+          onChange={(e) => setMessage(e.target.value)}
+          className="w-full bg-gn-bg/80 border border-black/10 rounded-xl px-4 py-3 text-sm text-gn-highlight placeholder:text-gn-accent/60 focus:border-gn-highlight outline-none transition-colors resize-none"
+        />
+      </div>
+
+      <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-1">
+        <span className="text-[11px] font-mono text-gn-accent">
+          Abre o WhatsApp já com o contexto preenchido para agilizarmos o atendimento.
+        </span>
+        <button
+          type="submit"
+          className="btn-gn-shimmer w-full sm:w-auto px-6 py-3 rounded-xl bg-gn-highlight text-gn-bg text-xs font-mono font-black uppercase tracking-wider hover:bg-gn-accent transition-all flex items-center justify-center gap-2 shrink-0"
+        >
+          <Send size={14} /> <span>Enviar Briefing</span>
+        </button>
+      </div>
+    </form>
+  );
+}
+
+export default function ContactSection({ diagnosticPreset }: ContactSectionProps) {
+  const [contact, setContact] = useState<ContactInfoItem>(FALLBACK_CONTACT);
   const [copiedEmail, setCopiedEmail] = useState(false);
 
   useEffect(() => {
@@ -47,19 +137,6 @@ export default function ContactSection() {
   }, []);
 
   const waBase = buildWhatsAppBaseUrl(contact.phone);
-
-  const handleBriefingSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    const lines = [
-      `Olá Paulo! Vim pelo seu portfólio.`,
-      name.trim() ? `Nome: ${name.trim()}` : null,
-      `Área de interesse: ${pillar}`,
-      message.trim() ? `Desafio/Objetivo: ${message.trim()}` : null,
-    ].filter(Boolean);
-
-    const url = `${waBase}?text=${encodeURIComponent(lines.join('\n'))}`;
-    window.open(url, '_blank', 'noopener,noreferrer');
-  };
 
   const handleCopyEmail = async () => {
     if (!contact.email) return;
@@ -90,55 +167,12 @@ export default function ContactSection() {
 
       <div className="max-w-3xl mx-auto flex flex-col items-center gap-10">
         {/* Mini-Briefing Rápido */}
-        <form
-          onSubmit={handleBriefingSubmit}
-          className="w-full p-6 sm:p-8 rounded-3xl border border-black/10 bg-white/40 backdrop-blur-md space-y-5 shadow-sm"
-        >
-          <div className="flex flex-wrap gap-2">
-            {PILLARS.map((item) => (
-              <button
-                key={item}
-                type="button"
-                onClick={() => setPillar(item)}
-                className={`px-3.5 py-1.5 rounded-full text-[11px] font-mono font-bold uppercase tracking-wider border transition-all ${pillar === item
-                    ? 'bg-gn-highlight text-gn-bg border-gn-highlight'
-                    : 'bg-gn-bg/70 text-gn-highlight border-black/10 hover:border-gn-highlight/40'
-                  }`}
-              >
-                {item}
-              </button>
-            ))}
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <input
-              type="text"
-              placeholder="Seu nome ou empresa"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              className="w-full bg-gn-bg/80 border border-black/10 rounded-xl px-4 py-3 text-sm text-gn-highlight placeholder:text-gn-accent/60 focus:border-gn-highlight outline-none transition-colors"
-            />
-            <input
-              type="text"
-              placeholder="Descreva rapidamente sua demanda..."
-              value={message}
-              onChange={(e) => setMessage(e.target.value)}
-              className="w-full bg-gn-bg/80 border border-black/10 rounded-xl px-4 py-3 text-sm text-gn-highlight placeholder:text-gn-accent/60 focus:border-gn-highlight outline-none transition-colors"
-            />
-          </div>
-
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-1">
-            <span className="text-[11px] font-mono text-gn-accent">
-              Abre o WhatsApp já com o contexto preenchido para agilizarmos o atendimento.
-            </span>
-            <button
-              type="submit"
-              className="btn-gn-shimmer w-full sm:w-auto px-6 py-3 rounded-xl bg-gn-highlight text-gn-bg text-xs font-mono font-black uppercase tracking-wider hover:bg-gn-accent transition-all flex items-center justify-center gap-2 shrink-0"
-            >
-              <Send size={14} /> <span>Enviar Briefing</span>
-            </button>
-          </div>
-        </form>
+        <ContactBriefingForm
+          key={diagnosticPreset?.revision ?? 0}
+          initialPillar={diagnosticPreset?.pillar || PILLARS[0]}
+          initialMessage={diagnosticPreset?.message || ''}
+          waBase={waBase}
+        />
 
         {/* Links Oficiais Dinâmicos do CMS */}
         <div className="w-full flex flex-col items-center gap-6">

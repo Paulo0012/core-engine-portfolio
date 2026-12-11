@@ -1,15 +1,39 @@
+import { useState } from 'react';
 import type { ComponentType } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
-  ArrowDownRight,
+  AlertTriangle,
+  ArrowRight,
   BarChart3,
   CheckCircle2,
   Clock,
   ShieldCheck,
+  Sliders,
+  Sparkles,
   TrendingUp,
-  XCircle,
 } from 'lucide-react';
 import BeamCard from './ui/BeamCard';
 import FadeUp from './ui/FadeUp';
+
+export interface DiagnosticPreset {
+  revision: number;
+  pillar: string;
+  message: string;
+}
+
+interface BusinessImpactSectionProps {
+  onSelectDiagnostic?: (preset: Omit<DiagnosticPreset, 'revision'>) => void;
+}
+
+interface ScenarioItem {
+  id: string;
+  code: string;
+  title: string;
+  hiddenCost: string;
+  appliedEngineering: string;
+  deliverable: string;
+  pillarHint: string;
+}
 
 interface ImpactPillar {
   code: string;
@@ -18,18 +42,51 @@ interface ImpactPillar {
   icon: ComponentType<{ size?: number; className?: string }>;
 }
 
-const IMPROVISED_POINTS: string[] = [
-  'Foco apenas em telas, sem arquitetura de dados sustentável.',
-  'Planilhas paralelas, retrabalho manual e processos desconectados.',
-  'Lentidão e falhas críticas conforme o volume de clientes cresce.',
-  'Código difícil de manter que prende o negócio a soluções temporárias.',
-];
-
-const ENGINEERING_POINTS: string[] = [
-  'Arquitetura planejada para escalar com segurança e alta disponibilidade.',
-  'Automação inteligente que elimina gargalos e trabalho repetitivo.',
-  'Dados centralizados e auditáveis para decisões rápidas e precisas.',
-  'Código limpo, documentado e 100% pertencente à sua empresa.',
+const SCENARIOS: ScenarioItem[] = [
+  {
+    id: 'manual',
+    code: '01',
+    title: 'Processos Manuais & Planilhas',
+    hiddenCost:
+      'Retrabalho diário preenchendo planilhas paralelas, risco alto de erro humano, dados desencontrados entre setores e perda de horas da equipe.',
+    appliedEngineering:
+      'Centralização em sistema web único, automação de rotinas repetitivas, regras de validação automáticas e histórico auditável.',
+    deliverable: 'Plataforma Web Sob Medida + Scripts de Automação',
+    pillarHint: 'Fullstack & APIs',
+  },
+  {
+    id: 'slow',
+    code: '02',
+    title: 'Sistema Lento ou Travando',
+    hiddenCost:
+      'Lentidão em horários de pico, arquitetura acoplada difícil de manter, falhas de segurança e dependência de correções paliativas.',
+    appliedEngineering:
+      'Refatoração com APIs desacopladas, otimização de queries e índices no banco de dados, containers isolados e alta disponibilidade.',
+    deliverable: 'Arquitetura Escalável + Esteira CI/CD',
+    pillarHint: 'Fullstack & APIs',
+  },
+  {
+    id: 'visibility',
+    code: '03',
+    title: 'Falta de Visibilidade & Dados',
+    hiddenCost:
+      'Decisões tomadas no "achismo", relatórios demorados para fechar o mês e ausência de indicadores claros de margem ou gargalos.',
+    appliedEngineering:
+      'Pipelines ETL/ELT automatizados, modelagem relacional limpa e painéis executivos com indicadores atualizados em tempo real.',
+    deliverable: 'Data Warehouse + Dashboards Executivos',
+    pillarHint: 'Machine Learning & Dados',
+  },
+  {
+    id: 'saas',
+    code: '04',
+    title: 'Lançar Novo Produto / SaaS',
+    hiddenCost:
+      'Medo de investir em um projeto que atrasa, estoura o orçamento ou entrega um código descartável que não aguenta os primeiros clientes.',
+    appliedEngineering:
+      'Discovery técnico com protótipo validado, entregas semanais em Sprints transparentes, multi-tenancy e código proprietário documentado.',
+    deliverable: 'MVP Pronto para Escala + 100% da Propriedade Intelectual',
+    pillarHint: 'Fullstack & APIs',
+  },
 ];
 
 const IMPACT_PILLARS: ImpactPillar[] = [
@@ -63,8 +120,31 @@ const IMPACT_PILLARS: ImpactPillar[] = [
   },
 ];
 
-export default function BusinessImpactSection() {
-  const scrollToContact = () => {
+export default function BusinessImpactSection({
+  onSelectDiagnostic,
+}: BusinessImpactSectionProps) {
+  const [selectedScenarioId, setSelectedScenarioId] = useState<string>(SCENARIOS[0].id);
+  const [hoursPerWeek, setHoursPerWeek] = useState<number>(15);
+  const [peopleCount, setPeopleCount] = useState<number>(3);
+
+  const activeScenario =
+    SCENARIOS.find((item) => item.id === selectedScenarioId) || SCENARIOS[0];
+
+  const recoveredHoursPerYear = Math.round(hoursPerWeek * peopleCount * 52 * 0.75);
+  const weeklyLoad = hoursPerWeek * peopleCount;
+  const scaleFactor =
+    weeklyLoad >= 60 ? 'Até 3x' : weeklyLoad >= 25 ? 'Até 2,5x' : 'Até 2x';
+
+  const handleCarryToDiagnostic = () => {
+    const message = `Cenário atual: ${activeScenario.title}. Estimativa atual de ${hoursPerWeek}h/semana com ${peopleCount} ${
+      peopleCount === 1 ? 'pessoa' : 'pessoas'
+    } (~${recoveredHoursPerYear.toLocaleString('pt-BR')}h/ano recuperáveis). Quero avaliar uma solução de engenharia.`;
+
+    onSelectDiagnostic?.({
+      pillar: activeScenario.pillarHint,
+      message,
+    });
+
     document.getElementById('contato')?.scrollIntoView({ behavior: 'smooth' });
   };
 
@@ -83,70 +163,266 @@ export default function BusinessImpactSection() {
         </p>
       </div>
 
-      {/* 2. BLOCO A — COMPARATIVO ESTRATÉGICO */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
-        {/* Coluna 1 — Desenvolvimento Improvisado */}
-        <FadeUp delay={0.04} className="h-full">
-          <div className="h-full p-6 sm:p-8 rounded-2xl border border-black/10 bg-white/30 backdrop-blur-md flex flex-col justify-between gap-6">
-            <div className="space-y-2">
-              <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-gn-accent block">
-                Abordagem Reativa
-              </span>
-              <h3 className="text-lg sm:text-xl font-bold text-gn-highlight/85">
-                Desenvolvimento Improvisado (Custo Oculto)
-              </h3>
-            </div>
-
-            <ul className="space-y-4 flex-1">
-              {IMPROVISED_POINTS.map((point) => (
-                <li key={point} className="flex items-start gap-3 text-xs sm:text-sm text-gn-text/80 leading-relaxed">
-                  <XCircle size={17} className="text-gn-accent shrink-0 mt-0.5" />
-                  <span>{point}</span>
-                </li>
-              ))}
-            </ul>
+      {/* 2. MÓDULO INTERATIVO A — SELETOR DE GARGALO */}
+      <div className="space-y-6">
+        <div className="space-y-3">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <h3 className="text-xs font-mono font-bold uppercase tracking-[0.22em] text-gn-highlight">
+              Qual é o cenário atual da sua operação?
+            </h3>
+            <span className="text-[11px] font-mono text-gn-accent">
+              Selecione um gargalo para comparar
+            </span>
           </div>
-        </FadeUp>
 
-        {/* Coluna 2 — Engenharia de Software Aplicada [Card Destacado] */}
-        <FadeUp delay={0.08} className="h-full">
-          <BeamCard variant="ambient" active radius="2xl" className="h-full">
-            <div className="h-full p-6 sm:p-8 flex flex-col justify-between gap-6">
-              <div className="flex flex-wrap items-start justify-between gap-3">
-                <div className="space-y-2">
-                  <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-gn-accent block">
-                    Abordagem Estruturada
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            {SCENARIOS.map((scenario) => {
+              const isSelected = scenario.id === activeScenario.id;
+              return (
+                <button
+                  key={scenario.id}
+                  type="button"
+                  onClick={() => setSelectedScenarioId(scenario.id)}
+                  className={`px-4 py-3 rounded-xl border text-left font-mono transition-all duration-200 flex items-center gap-2.5 ${
+                    isSelected
+                      ? 'bg-gn-highlight text-gn-bg border-gn-highlight shadow-md -translate-y-0.5'
+                      : 'bg-white/60 backdrop-blur-md text-gn-highlight border-black/10 hover:bg-white/80 hover:border-gn-highlight/30'
+                  }`}
+                >
+                  <span
+                    className={`text-[10px] font-black px-2 py-0.5 rounded ${
+                      isSelected ? 'bg-white/15 text-gn-bg' : 'bg-gn-surface/20 text-gn-accent'
+                    }`}
+                  >
+                    {scenario.code}
                   </span>
-                  <h3 className="text-lg sm:text-xl font-black text-gn-highlight">
-                    Engenharia de Software Aplicada (Ativo de Negócio)
-                  </h3>
+                  <span className="text-xs font-bold leading-snug">{scenario.title}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Comparativo Dinâmico */}
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={activeScenario.id}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.25 }}
+            className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch"
+          >
+            {/* Situação Atual / Custo Oculto */}
+            <div className="h-full p-6 sm:p-8 rounded-2xl border border-black/10 bg-white/70 backdrop-blur-md flex flex-col justify-between gap-5 shadow-sm">
+              <div className="space-y-3">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-1.5 text-[10px] font-mono font-bold uppercase tracking-widest text-gn-accent">
+                    <AlertTriangle size={14} /> Situação Atual // Custo Oculto
+                  </span>
+                  <span className="text-[10px] font-mono uppercase px-2.5 py-0.5 rounded-full border border-black/10 bg-gn-bg/70 text-gn-accent">
+                    Sem Engenharia
+                  </span>
                 </div>
-                <span className="px-3 py-1 rounded-full bg-gn-highlight text-gn-bg text-[10px] font-mono font-bold uppercase tracking-wider shrink-0">
-                  Valor Real
-                </span>
+                <h4 className="text-lg font-bold text-gn-highlight">
+                  {activeScenario.title}
+                </h4>
+                <p className="text-sm text-gn-text/85 font-normal leading-relaxed">
+                  {activeScenario.hiddenCost}
+                </p>
               </div>
 
-              <ul className="space-y-4 flex-1">
-                {ENGINEERING_POINTS.map((point) => (
-                  <li key={point} className="flex items-start gap-3 text-xs sm:text-sm text-gn-highlight font-medium leading-relaxed">
-                    <CheckCircle2 size={17} className="text-gn-highlight shrink-0 mt-0.5" />
-                    <span>{point}</span>
-                  </li>
-                ))}
-              </ul>
+              <div className="pt-4 border-t border-black/10 text-[11px] font-mono text-gn-accent">
+                Impacto: gargalo recorrente e perda de previsibilidade.
+              </div>
             </div>
-          </BeamCard>
-        </FadeUp>
+
+            {/* Engenharia Aplicada / Valor Real */}
+            <BeamCard variant="ambient" active radius="2xl" className="h-full">
+              <div className="h-full p-6 sm:p-8 flex flex-col justify-between gap-5">
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-1.5 text-[10px] font-mono font-bold uppercase tracking-widest text-gn-highlight">
+                      <CheckCircle2 size={14} /> Engenharia Aplicada // Valor Real
+                    </span>
+                    <span className="px-2.5 py-0.5 rounded-full bg-gn-highlight text-gn-bg text-[10px] font-mono font-bold uppercase tracking-wider">
+                      Solução Estruturada
+                    </span>
+                  </div>
+                  <h4 className="text-lg font-black text-gn-highlight">
+                    Como resolvemos na prática
+                  </h4>
+                  <p className="text-sm text-gn-highlight/90 font-normal leading-relaxed">
+                    {activeScenario.appliedEngineering}
+                  </p>
+                </div>
+
+                <div className="pt-4 border-t border-black/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <span className="text-[10px] font-mono uppercase tracking-widest text-gn-accent font-bold">
+                    Entregável Principal
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/70 border border-black/10 text-xs font-mono font-bold text-gn-highlight">
+                    <Sparkles size={13} className="text-gn-accent shrink-0" />
+                    <span>{activeScenario.deliverable}</span>
+                  </span>
+                </div>
+              </div>
+            </BeamCard>
+          </motion.div>
+        </AnimatePresence>
       </div>
 
-      {/* 3. BLOCO B — OS 4 PILARES DE IMPACTO NO CRESCIMENTO */}
+      {/* 3. MÓDULO INTERATIVO B — SIMULADOR DE IMPACTO OPERACIONAL (ROI) */}
+      <FadeUp delay={0.05}>
+        <BeamCard variant="hover" radius="2xl">
+          <div className="p-6 sm:p-8 bg-white/55 backdrop-blur-md space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-black/10 pb-4">
+              <div className="flex items-center gap-3">
+                <div className="p-2.5 rounded-xl bg-gn-highlight text-gn-bg">
+                  <Sliders size={18} />
+                </div>
+                <div>
+                  <h3 className="text-base sm:text-lg font-black text-gn-highlight">
+                    Simulador de Impacto Operacional
+                  </h3>
+                  <p className="text-xs text-gn-accent font-mono">
+                    Ajuste os controles para estimar o ganho anual na sua operação
+                  </p>
+                </div>
+              </div>
+
+              <span className="self-start sm:self-auto px-3 py-1 rounded-full bg-white/70 border border-black/10 text-[10px] font-mono font-bold uppercase tracking-wider text-gn-highlight">
+                Cenário: {activeScenario.code}
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+              {/* Sliders */}
+              <div className="lg:col-span-5 space-y-6">
+                <div className="space-y-2.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <label
+                      htmlFor="roi-hours-slider"
+                      className="text-xs font-bold text-gn-highlight"
+                    >
+                      Horas gastas por semana com tarefas manuais / planilhas:
+                    </label>
+                    <span className="px-2.5 py-1 rounded-lg bg-gn-highlight text-gn-bg text-xs font-mono font-black shrink-0">
+                      {hoursPerWeek}h/sem
+                    </span>
+                  </div>
+                  <input
+                    id="roi-hours-slider"
+                    type="range"
+                    min={2}
+                    max={40}
+                    step={1}
+                    value={hoursPerWeek}
+                    onChange={(e) => setHoursPerWeek(Number(e.target.value))}
+                    className="w-full h-2 rounded-lg appearance-none cursor-pointer bg-black/15 accent-[#000000]"
+                  />
+                  <div className="flex justify-between text-[10px] font-mono text-gn-accent">
+                    <span>2h</span>
+                    <span>20h</span>
+                    <span>40h</span>
+                  </div>
+                </div>
+
+                <div className="space-y-2.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <label
+                      htmlFor="roi-people-slider"
+                      className="text-xs font-bold text-gn-highlight"
+                    >
+                      Pessoas envolvidas nesses processos:
+                    </label>
+                    <span className="px-2.5 py-1 rounded-lg bg-gn-highlight text-gn-bg text-xs font-mono font-black shrink-0">
+                      {peopleCount} {peopleCount === 1 ? 'pessoa' : 'pessoas'}
+                    </span>
+                  </div>
+                  <input
+                    id="roi-people-slider"
+                    type="range"
+                    min={1}
+                    max={15}
+                    step={1}
+                    value={peopleCount}
+                    onChange={(e) => setPeopleCount(Number(e.target.value))}
+                    className="w-full h-2 rounded-lg appearance-none cursor-pointer bg-black/15 accent-[#000000]"
+                  />
+                  <div className="flex justify-between text-[10px] font-mono text-gn-accent">
+                    <span>1 pessoa</span>
+                    <span>8 pessoas</span>
+                    <span>15 pessoas</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Resultados Calculados + CTA */}
+              <div className="lg:col-span-7 space-y-5">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  <div className="p-4 rounded-xl border border-black/10 bg-white/75 space-y-1.5">
+                    <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-gn-accent block">
+                      Horas Recuperadas / Ano
+                    </span>
+                    <p className="text-2xl sm:text-3xl font-black text-gn-highlight font-mono tracking-tight">
+                      {recoveredHoursPerYear.toLocaleString('pt-BR')}h
+                    </p>
+                    <p className="text-[10px] text-gn-text/75 leading-snug">
+                      Estimativa baseada na automação de fluxos repetitivos
+                    </p>
+                  </div>
+
+                  <div className="p-4 rounded-xl border border-black/10 bg-white/75 space-y-1.5">
+                    <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-gn-accent block">
+                      Capacidade de Escala
+                    </span>
+                    <p className="text-2xl sm:text-3xl font-black text-gn-highlight font-mono tracking-tight">
+                      {scaleFactor}
+                    </p>
+                    <p className="text-[10px] text-gn-text/75 leading-snug">
+                      mais volume operacional sem ampliar a equipe administrativa
+                    </p>
+                  </div>
+
+                  <div className="p-4 rounded-xl border border-black/10 bg-white/75 space-y-1.5 flex flex-col justify-between">
+                    <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-gn-accent block">
+                      Redução de Retrabalho
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-gn-surface/15 border border-black/10 text-[11px] font-mono font-bold text-gn-highlight leading-snug">
+                      <CheckCircle2 size={13} className="shrink-0" />
+                      <span>Validação automatizada na origem dos dados</span>
+                    </span>
+                  </div>
+                </div>
+
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-1">
+                  <p className="text-xs text-gn-highlight/80 font-light">
+                    Leve este diagnóstico pré-preenchido direto para analisarmos sua arquitetura.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={handleCarryToDiagnostic}
+                    className="btn-gn-shimmer shrink-0 px-6 py-3.5 rounded-xl bg-gn-highlight text-gn-bg text-xs font-mono font-black uppercase tracking-wider hover:bg-gn-accent transition-all flex items-center justify-center gap-2"
+                  >
+                    <span>Levar este cenário para diagnóstico</span>
+                    <ArrowRight size={15} />
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </BeamCard>
+      </FadeUp>
+
+      {/* 4. OS 4 PILARES DE IMPACTO NO CRESCIMENTO */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
         {IMPACT_PILLARS.map((pillar, index) => {
           const Icon = pillar.icon;
           return (
             <FadeUp key={pillar.code} delay={index * 0.05} className="h-full">
               <BeamCard variant="hover" radius="2xl" className="h-full">
-                <article className="group h-full p-6 hover:bg-white/30 transition-colors duration-300 flex flex-col justify-between gap-4">
+                <article className="group h-full p-5 hover:bg-white/30 transition-colors duration-300 flex flex-col justify-between gap-4">
                   <div className="space-y-3">
                     <div className="flex items-center justify-between gap-2">
                       <div className="p-2.5 rounded-xl bg-gn-surface/15 border border-black/10 text-gn-highlight group-hover:bg-gn-highlight group-hover:text-gn-bg transition-colors duration-300">
@@ -157,7 +433,7 @@ export default function BusinessImpactSection() {
                       </span>
                     </div>
 
-                    <h3 className="text-sm sm:text-base font-bold text-gn-highlight leading-snug">
+                    <h3 className="text-sm font-bold text-gn-highlight leading-snug">
                       {pillar.title}
                     </h3>
 
@@ -171,31 +447,6 @@ export default function BusinessImpactSection() {
           );
         })}
       </div>
-
-      {/* 4. BLOCO C — FAIXA DE CONVERSÃO FINAL */}
-      <FadeUp delay={0.1}>
-        <BeamCard variant="hover" radius="2xl">
-          <div className="p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-            <div className="space-y-1.5 max-w-2xl">
-              <span className="text-[10px] font-mono font-bold uppercase tracking-[0.2em] text-gn-accent block">
-                Próximo Passo // Diagnóstico
-              </span>
-              <p className="text-sm sm:text-base font-bold text-gn-highlight leading-relaxed">
-                Tem um gargalo operacional ou uma ideia de produto digital? Vamos desenhar a arquitetura ideal para o seu cenário.
-              </p>
-            </div>
-
-            <button
-              type="button"
-              onClick={scrollToContact}
-              className="btn-gn-shimmer shrink-0 w-full md:w-auto px-6 py-3.5 rounded-xl bg-gn-highlight text-gn-bg text-xs font-mono font-black uppercase tracking-wider hover:bg-gn-accent transition-all flex items-center justify-center gap-2"
-            >
-              <span>Agendar Diagnóstico Técnico</span>
-              <ArrowDownRight size={15} />
-            </button>
-          </div>
-        </BeamCard>
-      </FadeUp>
     </section>
   );
 }
