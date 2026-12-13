@@ -14,7 +14,8 @@ Esta pasta documenta **todos os efeitos visuais, micro-interações e animaçõe
 | **04** | **Typewriter Zero-CLS (Máquina de Escrever sem Pulo)** | `AboutSection` (`TypewriterBio.tsx`) | [04-typewriter-zero-cls.md](./04-typewriter-zero-cls.md) |
 | **05** | **Levitação 3D, FadeUp, Glassmorphism & Cursores Customizados** | `AboutSection`, `Dashboard`, `Sidebar`, `index.css` | [05-levitacao-fade-e-glassmorphism.md](./05-levitacao-fade-e-glassmorphism.md) |
 | **06** | **Stepper Animado, Status Ativo no Hover, ScrollSpy & Barra de Leitura** | `EngineeringPipeline`, `SkillsSection`, `Sidebar` | [06-pipeline-stepper-scrollspy-e-status.md](./06-pipeline-stepper-scrollspy-e-status.md) |
-| **07** | **Borda Luminosa Rotativa (Border Beam) — Contínuo & Hover** | `BeamCard` (`Education`, `Experience`, `About`, `Skills`, `Pipeline`, `Projects`) | [07-borda-luminosa-card-beam.md](./07-borda-luminosa-card-beam.md) |
+| **07** | **Borda Luminosa Rotativa (Border Beam) — Contínuo & Hover** | `BeamCard` (`Education`, `About`, `Skills`, `Pipeline`, `Projects`) | [07-borda-luminosa-card-beam.md](./07-borda-luminosa-card-beam.md) |
+| **08** | **Crachá Interativo 3D (Flip Frente/Verso + Reflexo Acrílico)** | `ExperienceSection` (`.id-badge-scene` / `.id-badge-card`) | [08-cracha-3d-flip-acrilico.md](./08-cracha-3d-flip-acrilico.md) |
 
 ---
 

@@ -299,4 +299,68 @@
         0 10px 28px rgba(92, 78, 78, 0.34);
     }
   }
+
+  /* Crachás Interativos 3D (Flip Frente/Verso + Reflexo Acrílico) */
+  .id-badge-scene {
+    perspective: 1200px;
+  }
+
+  .id-badge-card {
+    position: relative;
+    width: 100%;
+    height: 430px;
+    transform-style: preserve-3d;
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .id-badge-scene:hover .id-badge-card:not(.is-flipped) {
+    transform: translateY(-8px) rotateX(2.5deg) rotateY(-3deg);
+  }
+
+  .id-badge-card.is-flipped {
+    transform: rotateY(180deg);
+  }
+
+  .id-badge-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    overflow: hidden;
+  }
+
+  .id-badge-back {
+    transform: rotateY(180deg);
+  }
+
+  .id-badge-sheen::after {
+    content: "";
+    position: absolute;
+    inset: -30%;
+    pointer-events: none;
+    background: linear-gradient(
+      115deg,
+      transparent 35%,
+      rgba(255, 255, 255, 0.44) 50%,
+      transparent 65%
+    );
+    transform: translateX(-110%);
+    transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .id-badge-scene:hover .id-badge-sheen::after {
+    transform: translateX(110%);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .id-badge-card {
+      transition: transform 0.2s ease;
+    }
+    .id-badge-scene:hover .id-badge-card:not(.is-flipped) {
+      transform: translateY(-4px);
+    }
+    .id-badge-sheen::after {
+      display: none;
+    }
+  }
 }
