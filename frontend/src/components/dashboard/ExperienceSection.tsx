@@ -24,7 +24,6 @@ interface Experience {
 
 interface BadgeMeta {
   areaLabel: string;
-  stripClass: string;
   icon: ComponentType<{ size?: number; className?: string }>;
   defaultDeliverables: string[];
   defaultStack: string[];
@@ -68,7 +67,6 @@ const resolveBadgeMeta = (exp: Experience): BadgeMeta => {
   if (haystack.includes('fapema') || haystack.includes('deep tech')) {
     return {
       areaLabel: 'INOVAÇÃO & DEEP TECH',
-      stripClass: 'bg-gn-highlight text-gn-bg',
       icon: Sparkles,
       defaultDeliverables: [
         'Prospecção e validação técnica de soluções de alto impacto.',
@@ -81,7 +79,6 @@ const resolveBadgeMeta = (exp: Experience): BadgeMeta => {
   if (haystack.includes('equatorial') || haystack.includes('visão computacional') || haystack.includes('p&d')) {
     return {
       areaLabel: 'P&D & VISÃO COMPUTACIONAL',
-      stripClass: 'bg-gn-accent text-gn-bg',
       icon: ScanEye,
       defaultDeliverables: [
         'Modelos de detecção visual aplicados à inspeção em campo.',
@@ -94,7 +91,6 @@ const resolveBadgeMeta = (exp: Experience): BadgeMeta => {
   if (haystack.includes('seap') || haystack.includes('dados') || haystack.includes('sgv') || haystack.includes('gte')) {
     return {
       areaLabel: 'DADOS & AUTOMAÇÃO',
-      stripClass: 'bg-gn-surface/35 text-gn-highlight border-t border-black/10',
       icon: Database,
       defaultDeliverables: [
         'Automação de fluxos operacionais e relatórios estratégicos.',
@@ -107,7 +103,6 @@ const resolveBadgeMeta = (exp: Experience): BadgeMeta => {
   if (haystack.includes('ufma') || haystack.includes('circuitos') || haystack.includes('eletrônica') || haystack.includes('laboratório')) {
     return {
       areaLabel: 'HARDWARE & DOCÊNCIA',
-      stripClass: 'bg-gn-surface/25 text-gn-highlight border-t border-black/10',
       icon: Cpu,
       defaultDeliverables: [
         'Suporte técnico a experimentos práticos em bancada digital.',
@@ -120,7 +115,6 @@ const resolveBadgeMeta = (exp: Experience): BadgeMeta => {
   if (haystack.includes('infogames') || haystack.includes('manutenção') || haystack.includes('suporte')) {
     return {
       areaLabel: 'INFRAESTRUTURA & HARDWARE',
-      stripClass: 'bg-gn-bg text-gn-highlight border-t border-black/15',
       icon: Wrench,
       defaultDeliverables: [
         'Diagnóstico avançado de falhas físicas e lógicas em equipamentos.',
@@ -132,7 +126,6 @@ const resolveBadgeMeta = (exp: Experience): BadgeMeta => {
 
   return {
     areaLabel: 'ENGENHARIA APLICADA',
-    stripClass: 'bg-gn-surface/25 text-gn-highlight border-t border-black/10',
     icon: Briefcase,
     defaultDeliverables: [
       'Execução técnica orientada a confiabilidade e escala.',
@@ -326,7 +319,7 @@ export default function ExperienceSection() {
                         </div>
 
                         {/* Faixa de Identificação de Área na Base */}
-                        <div className={`px-6 py-3 flex items-center justify-between ${meta.stripClass}`}>
+                        <div className="px-6 py-3 flex items-center justify-between bg-gn-highlight text-gn-bg">
                           <span className="text-[10px] font-mono font-black uppercase tracking-[0.2em] truncate">
                             {meta.areaLabel}
                           </span>
