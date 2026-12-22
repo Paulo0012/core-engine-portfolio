@@ -319,7 +319,7 @@ export default function TechStackSection({ projects = [] }: TechStackSectionProp
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.2 }}
-                className="fixed inset-0 z-[9999] flex items-center justify-center p-4 sm:p-6 bg-black/75 backdrop-blur-sm"
+                className="fixed inset-0 z-[9999] flex items-center justify-center p-3 sm:p-6 bg-black/50 backdrop-blur-sm overflow-y-auto"
                 onClick={() => setSelectedTech(null)}
               >
                 <motion.div
@@ -331,19 +331,19 @@ export default function TechStackSection({ projects = [] }: TechStackSectionProp
                   role="dialog"
                   aria-modal="true"
                   aria-label={`Detalhes técnicos de ${selectedTech.name}`}
-                  className="w-full max-w-2xl rounded-3xl bg-white/95 backdrop-blur-xl border border-black/15 shadow-2xl overflow-hidden text-gn-text"
+                  className="w-full max-w-lg max-h-[90vh] flex flex-col overflow-hidden rounded-2xl bg-white/95 backdrop-blur-xl border border-black/15 shadow-2xl text-gn-text my-auto"
                 >
-                  {/* Cabeçalho do Modal */}
-                  <div className="p-6 pb-5 border-b border-black/10 flex items-start justify-between gap-4 bg-gn-bg/50">
-                    <div className="flex items-center gap-4 min-w-0">
-                      <div className="p-3.5 rounded-2xl bg-gn-highlight text-gn-bg shadow-sm shrink-0">
-                        <SelectedIcon className="text-3xl" />
+                  {/* Cabeçalho Fixo do Modal */}
+                  <div className="shrink-0 p-4 sm:p-6 border-b border-black/10 flex items-center justify-between gap-4 bg-gn-bg/60">
+                    <div className="flex items-center gap-3.5 min-w-0">
+                      <div className="p-3 rounded-2xl bg-gn-highlight text-gn-bg shadow-sm shrink-0">
+                        <SelectedIcon className="text-2xl sm:text-3xl" />
                       </div>
                       <div className="space-y-1 min-w-0">
                         <span className="inline-block text-[10px] font-mono font-bold uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-white border border-black/15 text-gn-highlight">
                           {selectedTech.role}
                         </span>
-                        <h3 className="text-2xl font-black text-gn-highlight tracking-tight">
+                        <h3 className="text-xl sm:text-2xl font-black text-gn-highlight tracking-tight truncate">
                           {selectedTech.name}
                         </h3>
                       </div>
@@ -353,23 +353,23 @@ export default function TechStackSection({ projects = [] }: TechStackSectionProp
                       type="button"
                       onClick={() => setSelectedTech(null)}
                       aria-label="Fechar modal"
-                      className="p-2 rounded-full border border-black/15 bg-white hover:bg-gn-highlight hover:text-gn-bg text-gn-highlight transition-colors shrink-0"
+                      className="p-2.5 rounded-full border border-black/15 bg-white hover:bg-gn-highlight hover:text-gn-bg text-gn-highlight transition-colors shrink-0 cursor-pointer"
                     >
                       <X size={18} />
                     </button>
                   </div>
 
-                  {/* Corpo do Modal */}
-                  <div className="p-6 space-y-6">
-                    <p className="text-sm text-slate-700 leading-relaxed">
+                  {/* Corpo Rolável do Modal */}
+                  <div className="overflow-y-auto flex-1 overscroll-contain p-4 sm:p-6 space-y-5">
+                    <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
                       {selectedTech.summary}
                     </p>
 
-                    <div className="space-y-3">
+                    <div className="space-y-2.5">
                       <h4 className="text-[11px] font-mono font-black uppercase tracking-[0.2em] text-gn-highlight flex items-center gap-2">
                         <Layers size={14} /> O que eu construo com isso:
                       </h4>
-                      <ul className="grid grid-cols-1 gap-2.5">
+                      <ul className="grid grid-cols-1 gap-2">
                         {selectedTech.builds.map((item) => (
                           <li
                             key={item}
@@ -411,16 +411,23 @@ export default function TechStackSection({ projects = [] }: TechStackSectionProp
                     </div>
                   </div>
 
-                  {/* Rodapé do Modal */}
-                  <div className="px-6 py-4 bg-gn-bg/60 border-t border-black/10 flex flex-wrap items-center justify-between gap-3">
-                    <span className="text-[10px] font-mono text-slate-600 uppercase tracking-wider">
+                  {/* Rodapé Fixo do Modal */}
+                  <div className="shrink-0 px-4 py-3.5 sm:px-6 sm:py-4 bg-gn-bg/60 border-t border-black/10 flex flex-wrap items-center justify-between gap-2.5">
+                    <span className="hidden sm:inline text-[10px] font-mono text-slate-600 uppercase tracking-wider">
                       Pressione ESC ou clique fora para fechar
                     </span>
+                    <button
+                      type="button"
+                      onClick={() => setSelectedTech(null)}
+                      className="sm:hidden px-3.5 py-2 rounded-xl border border-black/15 bg-white text-gn-highlight text-xs font-mono font-bold uppercase tracking-wider"
+                    >
+                      Fechar
+                    </button>
 
                     <button
                       type="button"
                       onClick={scrollToCases}
-                      className="btn-gn-shimmer px-4 py-2 rounded-xl bg-gn-highlight text-gn-bg text-xs font-mono font-black uppercase tracking-wider hover:bg-gn-accent transition-all inline-flex items-center gap-1.5"
+                      className="btn-gn-shimmer px-4 py-2 rounded-xl bg-gn-highlight text-gn-bg text-xs font-mono font-black uppercase tracking-wider hover:bg-gn-accent transition-all inline-flex items-center gap-1.5 ml-auto"
                     >
                       <span>Ver em Estudos de Caso</span>
                       <ArrowDownRight size={14} />

@@ -37,7 +37,7 @@ export default function Dashboard() {
   }, []);
 
   return (
-    <div className="relative min-h-screen font-sans">
+    <div className="relative min-h-screen font-sans overflow-x-clip">
       
       {/* VÍDEO DE FUNDO DA TELA INTEIRA */}
       <div className="fixed inset-0 z-0 pointer-events-none will-change-transform" style={{ transform: 'translateZ(0)' }}>

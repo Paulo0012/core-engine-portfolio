@@ -404,16 +404,16 @@ export default function SkillsSection() {
   return (
     <section id="habilidades" className="scroll-mt-32 pt-16 space-y-8">
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-        <div className="space-y-2">
-          <h2 className="text-2xl font-medium text-gn-highlight tracking-tight flex items-center gap-3">
-            <Cpu className="text-gn-highlight" size={28} />
+        <div className="space-y-3">
+          <h2 className="inline-flex items-center gap-3 px-4 py-2 rounded-xl bg-white/80 backdrop-blur-md border border-black/10 shadow-sm text-2xl font-medium text-slate-900 tracking-tight">
+            <Cpu className="text-slate-900" size={28} />
             Habilidades Específicas
           </h2>
-          <p className="text-sm text-gn-highlight/85 font-normal leading-relaxed max-w-2xl">
+          <p className="block px-4 py-2.5 rounded-2xl bg-white/80 backdrop-blur-md border border-black/10 shadow-sm text-sm text-slate-700 font-normal leading-relaxed max-w-2xl">
             Módulos de especialidade com telemetria visual e evidência prática de aplicação — do levantamento de dados e software corporativo até sistemas embarcados em produção.
           </p>
         </div>
-        <span className="self-start md:self-auto px-3 py-1 rounded-full bg-white/45 backdrop-blur-sm border border-black/10 text-[11px] font-mono font-bold uppercase tracking-[0.18em] text-gn-highlight shrink-0">
+        <span className="self-start md:self-auto px-3 py-1 rounded-full bg-white/80 backdrop-blur-md border border-black/15 text-[11px] font-mono font-bold uppercase tracking-[0.18em] text-slate-900 shrink-0 shadow-xs">
           {String(filteredPillars.length).padStart(2, '0')} Módulos Ativos
         </span>
       </div>

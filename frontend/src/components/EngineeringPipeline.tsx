@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { ComponentType } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
@@ -309,6 +309,7 @@ function DeliverablePreviewBadge({ phase }: { phase: string }) {
 }
 
 export default function EngineeringPipeline() {
+  const previewRef = useRef<HTMLDivElement | null>(null);
   const [activeStep, setActiveStep] = useState(0);
   const [isAutoPlaying, setIsAutoPlaying] = useState(false);
   const [hoveredGuarantee, setHoveredGuarantee] = useState<string | null>(null);
@@ -327,6 +328,11 @@ export default function EngineeringPipeline() {
   const handleManualStepSelect = (index: number) => {
     setIsAutoPlaying(false);
     setActiveStep(index);
+    if (typeof window !== 'undefined' && window.innerWidth < 768) {
+      window.setTimeout(() => {
+        previewRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }, 120);
+    }
   };
 
   const toggleGuarantee = (id: string) => {
@@ -341,16 +347,16 @@ export default function EngineeringPipeline() {
     <section id="engenharia" className="scroll-mt-32 pt-16 space-y-14">
       {/* Cabeçalho da Seção */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-        <div className="space-y-2">
-          <h2 className="text-2xl font-medium text-gn-highlight tracking-tight flex items-center gap-3">
-            <FileCheck2 className="text-gn-highlight" size={28} />
+        <div className="space-y-3">
+          <h2 className="inline-flex items-center gap-3 px-4 py-2 rounded-xl bg-white/80 backdrop-blur-md border border-black/10 shadow-sm text-xl sm:text-2xl font-medium text-slate-900 tracking-tight">
+            <FileCheck2 className="text-slate-900 shrink-0" size={26} />
             Processo de Engenharia & Garantias
           </h2>
-          <p className="text-sm text-gn-highlight/85 font-normal leading-relaxed max-w-2xl">
+          <p className="block px-4 py-2.5 rounded-2xl bg-white/80 backdrop-blur-md border border-black/10 shadow-sm text-sm text-slate-700 font-normal leading-relaxed max-w-2xl">
             Console interativo de execução: do diagnóstico inicial à operação em produção, com entregáveis reais e protocolos de proteção transparentes.
           </p>
         </div>
-        <span className="self-start md:self-auto px-3 py-1 rounded-full bg-white/45 backdrop-blur-sm border border-black/10 text-[11px] font-mono font-bold uppercase tracking-[0.18em] text-gn-highlight shrink-0">
+        <span className="self-start md:self-auto px-3 py-1 rounded-full bg-white/80 backdrop-blur-md border border-black/15 text-[11px] font-mono font-bold uppercase tracking-[0.18em] text-slate-900 shrink-0 shadow-xs">
           Pipeline de Entrega // 05 Fases
         </span>
       </div>
@@ -358,11 +364,11 @@ export default function EngineeringPipeline() {
       {/* BLOCO A — ESTEIRA DE EXECUÇÃO INTERATIVA */}
       <div className="space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h3 className="text-xs font-mono font-bold uppercase tracking-[0.25em] text-gn-accent">
+          <h3 className="inline-block px-3.5 py-1.5 rounded-full bg-white/80 backdrop-blur-md border border-black/10 shadow-xs text-xs font-mono font-bold uppercase tracking-[0.2em] text-slate-900">
             Bloco A // Esteira de Execução
           </h3>
 
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-2.5">
             <button
               type="button"
               onClick={() => setIsAutoPlaying((prev) => !prev)}
@@ -370,15 +376,15 @@ export default function EngineeringPipeline() {
               className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-full border text-[11px] font-mono font-bold uppercase tracking-wider transition-all ${
                 isAutoPlaying
                   ? 'bg-gn-highlight text-gn-bg border-gn-highlight shadow-sm'
-                  : 'bg-white/75 backdrop-blur-md text-gn-highlight border-black/15 hover:border-gn-highlight'
+                  : 'bg-white/80 backdrop-blur-md text-slate-900 border-black/15 hover:border-gn-highlight'
               }`}
             >
               {isAutoPlaying ? <Pause size={12} /> : <Play size={12} />}
               <span>{isAutoPlaying ? 'Pausar Fluxo' : 'Simular Fluxo'}</span>
             </button>
 
-            <span className="hidden sm:inline text-[11px] font-mono text-gn-accent">
-              Etapa ativa: <strong className="text-gn-highlight">{currentStep.phase}</strong> / 05
+            <span className="px-2.5 py-1 rounded-full bg-white/80 backdrop-blur-md border border-black/10 text-[11px] font-mono text-slate-700">
+              Etapa ativa: <strong className="text-slate-900">{currentStep.phase}</strong> / 05
             </span>
           </div>
         </div>
@@ -512,11 +518,14 @@ export default function EngineeringPipeline() {
         </div>
 
         {/* Visor de Artefato Real (Painel Dinâmico Abaixo dos 5 Cards) */}
-        <div className="rounded-2xl bg-white/75 backdrop-blur-md border border-black/15 overflow-hidden shadow-sm">
-          <div className="px-5 py-3 border-b border-black/10 bg-gn-surface/10 flex flex-wrap items-center justify-between gap-3">
+        <div
+          ref={previewRef}
+          className="rounded-2xl bg-white/85 backdrop-blur-md border border-black/15 shadow-sm scroll-mt-24"
+        >
+          <div className="px-4 sm:px-5 py-3 border-b border-black/10 bg-gn-surface/10 rounded-t-2xl flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2.5">
-              <span className="w-2 h-2 rounded-full bg-gn-highlight animate-pulse" />
-              <span className="text-[11px] font-mono font-black uppercase tracking-[0.18em] text-gn-highlight">
+              <span className="w-2 h-2 rounded-full bg-gn-highlight animate-pulse shrink-0" />
+              <span className="text-[11px] font-mono font-black uppercase tracking-[0.16em] text-slate-900">
                 PREVIEW DO ENTREGÁVEL // ETAPA {currentStep.phase}
               </span>
             </div>
@@ -530,7 +539,7 @@ export default function EngineeringPipeline() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-              className="p-5 sm:p-6 space-y-5"
+              className="p-4 sm:p-6 space-y-5"
             >
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div className="flex items-start gap-3">
@@ -541,7 +550,7 @@ export default function EngineeringPipeline() {
                     <h4 className="text-base font-bold text-gn-highlight tracking-tight">
                       {currentStep.artifactTitle}
                     </h4>
-                    <p className="text-xs text-gn-text/80 font-light">
+                    <p className="text-xs text-slate-700 font-normal">
                       {currentStep.artifactSubtitle}
                     </p>
                   </div>
@@ -551,33 +560,33 @@ export default function EngineeringPipeline() {
                 </span>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 {currentStep.artifactItems.map((item, idx) => (
                   <div
                     key={item.label}
-                    className="p-4 rounded-xl bg-white/80 border border-black/10 space-y-2"
+                    className="p-4 rounded-xl bg-white/90 border border-black/10 space-y-2"
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-[10px] font-mono font-bold text-gn-accent">
+                      <span className="text-[10px] font-mono font-bold text-slate-600">
                         0{idx + 1}
                       </span>
                       <span className="text-[9px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-gn-highlight text-gn-bg">
                         {item.status}
                       </span>
                     </div>
-                    <h5 className="text-xs font-bold text-gn-highlight">
+                    <h5 className="text-xs font-bold text-slate-900">
                       {item.label}
                     </h5>
-                    <p className="text-[11px] text-gn-text/80 font-light leading-relaxed">
+                    <p className="text-[11px] text-slate-700 font-normal leading-relaxed">
                       {item.detail}
                     </p>
                   </div>
                 ))}
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-black/10 text-[10px] font-mono text-gn-accent">
+              <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-black/10 text-[10px] font-mono text-slate-700">
                 <span>{currentStep.artifactFooter}</span>
-                <span className="text-gn-highlight font-semibold">
+                <span className="text-slate-900 font-semibold">
                   Navegue pelas etapas 01–05 para inspecionar cada artefato
                 </span>
               </div>
@@ -588,11 +597,11 @@ export default function EngineeringPipeline() {
 
       {/* BLOCO B — PROTOCOLOS DE GARANTIA INTERATIVOS */}
       <div className="space-y-6">
-        <div className="flex items-center justify-between gap-4">
-          <h3 className="text-xs font-mono font-bold uppercase tracking-[0.25em] text-gn-accent">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h3 className="inline-block px-3.5 py-1.5 rounded-full bg-white/80 backdrop-blur-md border border-black/10 shadow-xs text-xs font-mono font-bold uppercase tracking-[0.2em] text-slate-900">
             Bloco B // Protocolos de Governança Ativos
           </h3>
-          <span className="text-[11px] font-mono text-gn-accent hidden sm:inline">
+          <span className="px-3 py-1 rounded-full bg-white/75 backdrop-blur-md border border-black/10 text-[11px] font-mono text-slate-700 hidden sm:inline">
             Passe o mouse ou clique para abrir a cláusula prática
           </span>
         </div>

@@ -241,24 +241,24 @@ export default function EducationSection() {
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
         {/* COLUNA ESQUERDA — JORNADA ACADÊMICA (PLACAS SELADAS + ACCORDION) */}
-        <div className="space-y-5">
-          <div className="flex items-center justify-between gap-2">
-            <h3 className="text-base font-mono font-bold text-gn-highlight uppercase tracking-widest">
+        <div>
+          <div className="min-h-[44px] flex items-center justify-between gap-2 mb-6">
+            <h3 className="px-3 py-1 rounded-xl bg-white/80 backdrop-blur-md border border-black/10 text-base font-mono font-bold text-slate-900 uppercase tracking-widest shadow-xs">
               Jornada Acadêmica
             </h3>
             {!loading && (
-              <span className="text-[10px] font-mono font-bold uppercase tracking-widest px-2.5 py-1 rounded-full bg-white/50 border border-black/10 text-gn-accent">
+              <span className="text-[10px] font-mono font-bold uppercase tracking-widest px-2.5 py-1 rounded-full bg-white/80 backdrop-blur-md border border-black/10 text-gn-highlight shrink-0">
                 {academics.length} {academics.length === 1 ? 'Placa' : 'Placas'}
               </span>
             )}
           </div>
 
-          <div className="space-y-4">
+          <div className="space-y-5">
             {loading
               ? [0, 1].map((idx) => (
                   <div
                     key={idx}
-                    className="p-6 border border-black/10 bg-white/40 rounded-2xl h-44 animate-pulse flex flex-col justify-between"
+                    className="p-6 border border-black/10 bg-white/40 rounded-2xl h-48 animate-pulse flex flex-col justify-between"
                   >
                     <div className="space-y-3">
                       <div className="h-3 w-36 bg-gn-surface/30 rounded" />
@@ -276,8 +276,8 @@ export default function EducationSection() {
                   return (
                     <FadeUp key={acad.id} delay={i * 0.05}>
                       {/* Moldura Externa Dupla */}
-                      <div className="group p-1 rounded-2xl border border-black/15 bg-white/50 backdrop-blur-md shadow-sm hover:border-gn-highlight/40 hover:shadow-lg transition-all duration-300">
-                        <div className="rounded-[13px] border border-black/10 bg-white/75 backdrop-blur-md overflow-hidden">
+                      <div className="group p-1 rounded-2xl border border-black/15 bg-white/55 backdrop-blur-md shadow-sm hover:border-gn-highlight/40 hover:shadow-lg transition-all duration-300 flex flex-col">
+                        <div className="rounded-[13px] border border-black/10 bg-white/80 backdrop-blur-md overflow-hidden lg:min-h-[215px] flex flex-col justify-between">
                           {/* Faixa de Status Superior */}
                           <div className="px-5 py-2.5 bg-gn-bg/75 border-b border-black/10 flex items-center justify-between gap-3">
                             <div className="flex items-center gap-2">
@@ -315,7 +315,7 @@ export default function EducationSection() {
                             type="button"
                             onClick={() => toggleAcademicDrawer(acad.id)}
                             aria-expanded={isExpanded}
-                            className="w-full text-left p-5 sm:p-6 relative flex flex-col gap-4 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gn-highlight"
+                            className="w-full flex-1 text-left p-5 sm:p-6 relative flex flex-col justify-between gap-4 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gn-highlight"
                           >
                             <div className="flex items-start justify-between gap-4">
                               <div className="flex items-start gap-3.5 min-w-0">
@@ -411,24 +411,24 @@ export default function EducationSection() {
         </div>
 
         {/* COLUNA DIREITA — CERTIFICAÇÕES (SMART CARDS TÉCNICOS) */}
-        <div className="space-y-5">
-          <div className="flex items-center justify-between gap-2">
-            <h3 className="text-base font-mono font-bold text-gn-highlight uppercase tracking-widest">
+        <div>
+          <div className="min-h-[44px] flex items-center justify-between gap-2 mb-6">
+            <h3 className="px-3 py-1 rounded-xl bg-white/80 backdrop-blur-md border border-black/10 text-base font-mono font-bold text-slate-900 uppercase tracking-widest shadow-xs">
               Certificações
             </h3>
             {!loading && (
-              <span className="text-[10px] font-mono font-bold uppercase tracking-widest px-2.5 py-1 rounded-full bg-white/50 border border-black/10 text-gn-accent">
+              <span className="text-[10px] font-mono font-bold uppercase tracking-widest px-2.5 py-1 rounded-full bg-white/80 backdrop-blur-md border border-black/10 text-gn-highlight shrink-0">
                 {certs.length} {certs.length === 1 ? 'Smart Card' : 'Smart Cards'}
               </span>
             )}
           </div>
 
-          <div className="space-y-4">
+          <div className="space-y-5">
             {loading
               ? [0, 1].map((idx) => (
                   <div
                     key={idx}
-                    className="p-6 border border-black/10 bg-white/40 rounded-2xl h-44 animate-pulse flex flex-col justify-between"
+                    className="p-6 border border-black/10 bg-white/40 rounded-2xl h-48 animate-pulse flex flex-col justify-between"
                   >
                     <div className="space-y-3">
                       <div className="h-3 w-28 bg-gn-surface/30 rounded" />
@@ -444,7 +444,7 @@ export default function EducationSection() {
                   return (
                     <FadeUp key={cert.id} delay={i * 0.05}>
                       <div className="id-badge-scene">
-                        <article className="id-badge-sheen group relative overflow-hidden rounded-2xl border border-black/15 bg-white/75 backdrop-blur-md p-5 sm:p-6 shadow-[inset_0_1px_1px_rgba(255,255,255,0.85),0_8px_22px_rgba(0,0,0,0.06)] hover:translate-x-1 hover:-translate-y-1 hover:border-gn-highlight/45 hover:shadow-xl transition-all duration-300 flex flex-col justify-between gap-4">
+                        <article className="id-badge-sheen group relative overflow-hidden rounded-2xl border border-black/15 bg-white/80 backdrop-blur-md p-5 sm:p-6 lg:min-h-[225px] shadow-[inset_0_1px_1px_rgba(255,255,255,0.85),0_8px_22px_rgba(0,0,0,0.06)] hover:translate-x-1 hover:-translate-y-1 hover:border-gn-highlight/45 hover:shadow-xl transition-all duration-300 flex flex-col justify-between gap-4">
                           {/* Topo do Smart Card: Chip + Badges de Carga/Hash */}
                           <div className="flex items-center justify-between gap-3">
                             <div className="flex items-center gap-3">

@@ -152,15 +152,17 @@ export default function BusinessImpactSection({
     <section id="impacto" className="scroll-mt-32 pt-16 space-y-12">
       {/* 1. CABEÇALHO & MANIFESTO CENTRAL */}
       <div className="max-w-3xl space-y-4">
-        <span className="inline-flex items-center px-3.5 py-1.5 rounded-full bg-white/50 backdrop-blur-sm border border-black/10 text-[10px] font-mono font-bold uppercase tracking-[0.2em] text-gn-highlight">
+        <span className="inline-flex items-center px-3.5 py-1.5 rounded-full bg-white/80 backdrop-blur-md border border-black/10 text-[10px] font-mono font-bold uppercase tracking-[0.2em] text-slate-900 shadow-xs">
           IMPACTO NO NEGÓCIO // PROPOSTA DE VALOR
         </span>
-        <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-gn-highlight tracking-tight leading-tight">
-          Não entrego apenas código — entrego valor real para o crescimento do seu negócio.
-        </h2>
-        <p className="text-sm sm:text-base text-gn-highlight/85 font-normal leading-relaxed">
-          Software não é custo operacional; quando projetado com rigor de engenharia, torna-se o principal ativo para escalar sua operação, reduzir falhas manuais e transformar dados em lucro.
-        </p>
+        <div className="rounded-2xl p-4 sm:p-5 bg-white/80 backdrop-blur-md border border-black/10 shadow-sm space-y-3">
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-900 tracking-tight leading-tight">
+            Não entrego apenas código — entrego valor real para o crescimento do seu negócio.
+          </h2>
+          <p className="text-sm sm:text-base text-slate-700 font-normal leading-relaxed">
+            Software não é custo operacional; quando projetado com rigor de engenharia, torna-se o principal ativo para escalar sua operação, reduzir falhas manuais e transformar dados em lucro.
+          </p>
+        </div>
       </div>
 
       {/* 2. MÓDULO INTERATIVO A — SELETOR DE GARGALO */}
