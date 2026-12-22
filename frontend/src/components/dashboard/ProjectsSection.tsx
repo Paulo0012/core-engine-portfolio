@@ -495,7 +495,6 @@ export default function ProjectsSection({ projects, loading = false }: ProjectsS
                         title={`Demo - ${selectedProject.title}`}
                         className="w-full h-full border-0"
                         allow="autoplay; fullscreen; picture-in-picture"
-                        allowFullScreen
                       />
                     </div>
                   );

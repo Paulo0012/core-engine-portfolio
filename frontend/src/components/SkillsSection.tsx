@@ -160,11 +160,12 @@ function SkillTelemetrySvg({
           <line x1="39" y1="9" x2="47" y2="16" stroke={strokeMain} strokeWidth="1.2" />
           <line x1="39" y1="23" x2="47" y2="16" stroke={strokeMain} strokeWidth="1.2" />
           <motion.circle
-            cx="21"
-            cy="12.5"
+            cx={0}
+            cy={0}
             r="2"
             fill={strokeMain}
-            animate={{ cx: [17, 25, 39, 47], cy: [16, 9, 9, 16], opacity: [0.3, 1, 1, 0.3] }}
+            initial={{ x: 17, y: 16, opacity: 0.3 }}
+            animate={{ x: [17, 25, 39, 47], y: [16, 9, 9, 16], opacity: [0.3, 1, 1, 0.3] }}
             transition={{ duration: pulseDuration, repeat: Infinity, ease: 'linear' }}
           />
         </svg>
@@ -197,11 +198,12 @@ function SkillTelemetrySvg({
           </motion.g>
           <line x1="41" y1="16" x2="58" y2="16" stroke={strokeMain} strokeWidth="1.3" strokeDasharray="2 2" />
           <motion.circle
-            cx="44"
-            cy="16"
+            cx={0}
+            cy={16}
             r="2.2"
             fill={strokeMain}
-            animate={{ cx: [42, 58], opacity: [0.3, 1, 0.3] }}
+            initial={{ x: 42, opacity: 0.3 }}
+            animate={{ x: [42, 58], opacity: [0.3, 1, 0.3] }}
             transition={{ duration: pulseDuration, repeat: Infinity, ease: 'easeInOut' }}
           />
         </svg>
@@ -227,12 +229,15 @@ function SkillTelemetrySvg({
             <motion.rect
               key={bar.x}
               x={bar.x}
+              y={bar.base}
               width="5"
+              height={26 - bar.base}
               rx="1.2"
               fill={strokeMain}
+              style={{ originX: `${bar.x + 2.5}px`, originY: '26px' }}
+              initial={{ scaleY: 1 }}
               animate={{
-                y: [bar.base, bar.peak, bar.base],
-                height: [26 - bar.base, 26 - bar.peak, 26 - bar.base],
+                scaleY: [1, (26 - bar.peak) / (26 - bar.base), 1],
               }}
               transition={{
                 duration: pulseDuration + 0.4,
@@ -260,11 +265,12 @@ function SkillTelemetrySvg({
           <line x1="16" y1="16" x2="27" y2="16" stroke={strokeMain} strokeWidth="1.2" />
           <line x1="37" y1="16" x2="48" y2="16" stroke={strokeMain} strokeWidth="1.2" />
           <motion.circle
-            cx="10"
-            cy="16"
+            cx={0}
+            cy={16}
             r="2.2"
             fill={strokeMain}
-            animate={{ cx: [10, 32, 54], opacity: [0.35, 1, 0.35] }}
+            initial={{ x: 10, opacity: 0.35 }}
+            animate={{ x: [10, 32, 54], opacity: [0.35, 1, 0.35] }}
             transition={{ duration: pulseDuration, repeat: Infinity, ease: 'linear' }}
           />
         </svg>
@@ -287,12 +293,13 @@ function SkillTelemetrySvg({
           <line x1="22" y1="21" x2="42" y2="16" stroke={strokeMain} strokeWidth="1.2" opacity="0.7" />
           <motion.line
             x1="14"
-            y1="8"
+            y1="0"
             x2="50"
-            y2="8"
+            y2="0"
             stroke={strokeMain}
             strokeWidth="1.3"
-            animate={{ y1: [7, 25, 7], y2: [7, 25, 7], opacity: [0.25, 0.95, 0.25] }}
+            initial={{ y: 7, opacity: 0.25 }}
+            animate={{ y: [7, 25, 7], opacity: [0.25, 0.95, 0.25] }}
             transition={{ duration: pulseDuration + 0.3, repeat: Infinity, ease: 'easeInOut' }}
           />
         </svg>
@@ -351,6 +358,7 @@ function SkillTelemetrySvg({
             cy="16"
             r="2.4"
             fill={strokeMain}
+            style={{ originX: '41px', originY: '16px' }}
             animate={{ scale: [1, 1.45, 1], opacity: [0.6, 1, 0.6] }}
             transition={{ duration: pulseDuration, repeat: Infinity, ease: 'easeInOut' }}
           />
