@@ -10,6 +10,7 @@ import ArchitectureSection from '../components/ArchitectureSection';
 import BusinessImpactSection from '../components/BusinessImpactSection';
 import type { DiagnosticPreset } from '../components/BusinessImpactSection';
 import ProjectsSection from '../components/dashboard/ProjectsSection';
+import DeliverablesFolder from '../components/DeliverablesFolder';
 import AboutSection from '../components/dashboard/AboutSection';
 import ContactSection from '../components/dashboard/ContactSection';
 import Footer from '../components/dashboard/Footer';
@@ -67,6 +68,7 @@ export default function Dashboard() {
         <FadeUp><EngineeringPipeline /></FadeUp>
         <FadeUp><ArchitectureSection /></FadeUp>
         <FadeUp><ProjectsSection projects={projects} loading={loadingProjects} /></FadeUp>
+        <FadeUp><DeliverablesFolder /></FadeUp>
         <FadeUp><BusinessImpactSection onSelectDiagnostic={handleSelectDiagnostic} /></FadeUp>
         <FadeUp><ContactSection diagnosticPreset={diagnosticPreset} /></FadeUp>
       </div>
