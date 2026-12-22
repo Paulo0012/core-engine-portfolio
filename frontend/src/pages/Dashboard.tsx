@@ -62,7 +62,7 @@ export default function Dashboard() {
         <FadeUp><AboutSection /></FadeUp>
         <FadeUp><EducationSection /></FadeUp>
         <FadeUp><ExperienceSection /></FadeUp>
-        <FadeUp><TechStackSection /></FadeUp>
+        <FadeUp><TechStackSection projects={projects} /></FadeUp>
         <FadeUp><SkillsSection /></FadeUp>
         <FadeUp><EngineeringPipeline /></FadeUp>
         <FadeUp><ArchitectureSection /></FadeUp>

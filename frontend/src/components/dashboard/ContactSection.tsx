@@ -54,7 +54,7 @@ function ContactBriefingForm({
   return (
     <form
       onSubmit={handleBriefingSubmit}
-      className="w-full p-6 sm:p-8 rounded-3xl border border-black/10 bg-white/40 backdrop-blur-md space-y-5 shadow-sm"
+      className="w-full p-6 sm:p-8 rounded-3xl border border-black/15 bg-white/80 hover:bg-white/95 backdrop-blur-md space-y-5 shadow-sm transition-colors duration-300"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap gap-2">
@@ -156,11 +156,11 @@ export default function ContactSection({ diagnosticPreset }: ContactSectionProps
           <h2 className="text-2xl font-medium text-gn-highlight tracking-tight">
             Contato
           </h2>
-          <p className="text-sm text-gn-highlight/85 font-normal leading-relaxed">
+          <p className="inline-block px-3.5 py-1.5 rounded-xl bg-white/75 backdrop-blur-md border border-black/10 text-sm text-slate-800 font-normal leading-relaxed">
             Envie um briefing rápido ou conecte-se pelos canais oficiais abaixo.
           </p>
         </div>
-        <span className="self-start sm:self-auto px-3 py-1 rounded-full bg-white/45 backdrop-blur-sm border border-black/10 text-[11px] font-mono font-bold uppercase tracking-[0.18em] text-gn-highlight">
+        <span className="self-start sm:self-auto px-3 py-1 rounded-full bg-white/75 backdrop-blur-md border border-black/15 text-[11px] font-mono font-bold uppercase tracking-[0.18em] text-gn-highlight">
           Canal Direto
         </span>
       </div>
@@ -176,64 +176,55 @@ export default function ContactSection({ diagnosticPreset }: ContactSectionProps
 
         {/* Links Oficiais Dinâmicos do CMS */}
         <div className="w-full flex flex-col items-center gap-6">
-          <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-8 text-sm font-mono text-gn-text w-full">
+          <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 text-sm font-mono text-gn-highlight w-full">
             {contact.linkedin && (
               <a
                 href={contact.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 hover:text-gn-highlight transition-colors"
+                className="flex items-center gap-2 px-4 py-2 rounded-full bg-white/80 hover:bg-white/95 backdrop-blur-md border border-black/10 hover:border-black/25 transition-all shadow-xs"
               >
-                <User size={18} /> LinkedIn
+                <User size={16} /> LinkedIn
               </a>
             )}
             {contact.github && (
-              <>
-                <div className="hidden sm:block w-px h-4 bg-gn-surface" />
-                <a
-                  href={contact.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-2 hover:text-gn-highlight transition-colors"
-                >
-                  <Code2 size={18} /> GitHub
-                </a>
-              </>
+              <a
+                href={contact.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 px-4 py-2 rounded-full bg-white/80 hover:bg-white/95 backdrop-blur-md border border-black/10 hover:border-black/25 transition-all shadow-xs"
+              >
+                <Code2 size={16} /> GitHub
+              </a>
             )}
             {contact.lattes && (
-              <>
-                <div className="hidden sm:block w-px h-4 bg-gn-surface" />
-                <a
-                  href={contact.lattes}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-2 hover:text-gn-highlight transition-colors"
-                >
-                  <GraduationCap size={18} /> Lattes
-                </a>
-              </>
+              <a
+                href={contact.lattes}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 px-4 py-2 rounded-full bg-white/80 hover:bg-white/95 backdrop-blur-md border border-black/10 hover:border-black/25 transition-all shadow-xs"
+              >
+                <GraduationCap size={16} /> Lattes
+              </a>
             )}
             {contact.email && (
-              <>
-                <div className="hidden sm:block w-px h-4 bg-gn-surface" />
-                <div className="flex items-center gap-2">
-                  <a
-                    href={`mailto:${contact.email}`}
-                    className="flex items-center gap-2 hover:text-gn-highlight transition-colors"
-                  >
-                    <Mail size={18} /> {contact.email}
-                  </a>
-                  <button
-                    type="button"
-                    onClick={handleCopyEmail}
-                    title="Copiar e-mail"
-                    className="px-2 py-1 rounded-md border border-black/10 bg-white/40 hover:bg-white/70 text-[10px] font-mono font-bold text-gn-highlight flex items-center gap-1 transition-colors"
-                  >
-                    {copiedEmail ? <Check size={12} /> : <Copy size={12} />}
-                    <span>{copiedEmail ? 'Copiado' : 'Copiar'}</span>
-                  </button>
-                </div>
-              </>
+              <div className="flex flex-wrap items-center justify-center gap-2 px-4 py-2 rounded-full bg-white/80 backdrop-blur-md border border-black/10 shadow-xs">
+                <a
+                  href={`mailto:${contact.email}`}
+                  className="flex items-center gap-2 hover:text-gn-accent transition-colors"
+                >
+                  <Mail size={16} /> {contact.email}
+                </a>
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  title="Copiar e-mail"
+                  className="px-2 py-0.5 rounded-full border border-black/15 bg-gn-bg/80 hover:bg-gn-highlight hover:text-gn-bg text-[10px] font-mono font-bold text-gn-highlight flex items-center gap-1 transition-colors"
+                >
+                  {copiedEmail ? <Check size={11} /> : <Copy size={11} />}
+                  <span>{copiedEmail ? 'Copiado' : 'Copiar'}</span>
+                </button>
+              </div>
             )}
           </div>
         </div>

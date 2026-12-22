@@ -190,12 +190,12 @@ export default function ExperienceSection() {
             <Briefcase className="text-gn-highlight" size={28} />
             Experiência Profissional
           </h2>
-          <p className="text-sm text-gn-highlight/85 font-normal leading-relaxed max-w-2xl">
+          <p className="inline-block px-3.5 py-1.5 rounded-xl bg-white/75 backdrop-blur-md border border-black/10 text-sm text-slate-800 font-normal leading-relaxed max-w-2xl">
             Credenciais técnicas e atuação prática. Clique em qualquer crachá para revelar entregas e tecnologias aplicadas.
           </p>
         </div>
         {!loading && (
-          <span className="self-start sm:self-auto px-3 py-1 rounded-full bg-white/45 backdrop-blur-sm border border-black/10 text-[11px] font-mono font-bold uppercase tracking-[0.18em] text-gn-highlight">
+          <span className="self-start sm:self-auto px-3 py-1 rounded-full bg-white/75 backdrop-blur-md border border-black/15 text-[11px] font-mono font-bold uppercase tracking-[0.18em] text-gn-highlight">
             {experiences.length} {experiences.length === 1 ? 'Credencial' : 'Credenciais'}
           </span>
         )}

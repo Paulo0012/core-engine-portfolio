@@ -35,6 +35,7 @@ interface TrajectoryMilestone {
 
 interface HobbyCardItem {
   title: string;
+  badge: string;
   description: string;
   image: string;
   animateProps: {
@@ -107,33 +108,37 @@ const TRAJECTORY_MILESTONES: TrajectoryMilestone[] = [
 const HOBBY_ITEMS: HobbyCardItem[] = [
   {
     title: 'Música',
+    badge: 'CONTRABAIXO & VIOLÃO',
     description:
       'Tocar contrabaixo e violão é meu jeito favorito de desacelerar e criar.',
     image: hobbyMusic,
-    animateProps: { y: [-8, 8, -8], rotate: [-2, 2, -2] },
+    animateProps: { y: [-6, 6, -6], rotate: [-1.5, 1.5, -1.5] },
     duration: 4,
   },
   {
     title: 'Musculação',
+    badge: 'DISCIPLINA DIÁRIA',
     description: 'Treino diário para manter o corpo ativo e a mente focada.',
     image: hobbyGym,
-    animateProps: { y: [8, -8, 8], rotate: [2, -2, 2] },
+    animateProps: { y: [6, -6, 6], rotate: [1.5, -1.5, 1.5] },
     duration: 4.5,
   },
   {
     title: 'Fé Cristã',
+    badge: 'BASE & PROPÓSITO',
     description:
       'Base dos meus valores, propósitos e da forma como busco ajudar o próximo.',
     image: hobbyFaith,
-    animateProps: { y: [-5, 5, -5], scale: [1, 1.05, 1] },
+    animateProps: { y: [-4, 4, -4], scale: [1, 1.04, 1] },
     duration: 3.5,
   },
   {
     title: 'Ensinar',
+    badge: 'IMPACTO SOCIAL',
     description:
       'Incentivar e compartilhar conhecimento com jovens da minha comunidade.',
     image: hobbyTeaching,
-    animateProps: { y: [6, -6, 6], rotateY: [-10, 10, -10] },
+    animateProps: { y: [5, -5, 5], rotateY: [-8, 8, -8] },
     duration: 5,
   },
 ];
@@ -390,37 +395,64 @@ export default function AboutSection() {
 
       {/* Seção de hobbies / Quando não estou programando */}
       <div className="mt-16">
-        <h4 className="text-[10px] font-black uppercase text-gn-surface tracking-widest mb-6">
-          Quando não estou programando
-        </h4>
+        <div className="mb-6">
+          <h4 className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/80 backdrop-blur-md border border-black/15 text-[11px] font-mono font-black uppercase tracking-[0.2em] text-slate-900 shadow-xs">
+            <span className="w-1.5 h-1.5 rounded-full bg-gn-highlight" />
+            Quando não estou programando
+          </h4>
+        </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {HOBBY_ITEMS.map((hobby) => (
-            <BeamCard key={hobby.title} variant="hover" radius="2xl" className="h-full">
-              <div className="p-5 hover:bg-white/30 transition-colors h-full group/hobby">
-                <motion.div
-                  className="mb-6 w-full h-40 flex items-center justify-center mix-blend-multiply pointer-events-none"
-                  animate={hobby.animateProps}
-                  transition={{
-                    duration: hobby.duration,
-                    repeat: Infinity,
-                    ease: 'easeInOut',
-                  }}
-                >
-                  <img
-                    src={hobby.image}
-                    alt={hobby.title}
-                    loading="lazy"
-                    decoding="async"
-                    className="w-full h-full object-contain drop-shadow-2xl group-hover/hobby:scale-110 transition-transform duration-500"
-                  />
-                </motion.div>
-                <h5 className="text-gn-highlight font-bold text-sm mb-1">
-                  {hobby.title}
-                </h5>
-                <p className="text-gn-text text-xs font-light">{hobby.description}</p>
-              </div>
-            </BeamCard>
+            <div
+              key={hobby.title}
+              className="h-full transition-all duration-300 hover:-translate-y-2"
+            >
+              <BeamCard
+                variant="hover"
+                radius="2xl"
+                className="h-full shadow-xs hover:shadow-xl transition-shadow duration-300"
+              >
+                <div className="p-5 bg-white/80 hover:bg-white/95 backdrop-blur-md transition-colors duration-300 h-full group/hobby flex flex-col justify-between gap-4">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[9px] font-mono font-bold uppercase tracking-widest px-2.5 py-1 rounded-full bg-gn-surface/15 border border-black/10 text-gn-highlight group-hover/hobby:bg-gn-highlight group-hover/hobby:text-gn-bg transition-colors duration-300">
+                      {hobby.badge}
+                    </span>
+                    <span className="w-1.5 h-1.5 rounded-full bg-gn-accent/40 group-hover/hobby:bg-gn-highlight group-hover/hobby:animate-pulse transition-colors" />
+                  </div>
+
+                  {/* Moldura Polaroid / Mini-Figure Padronizada */}
+                  <div className="aspect-square w-full max-w-[168px] mx-auto rounded-xl bg-white/65 border border-black/10 shadow-sm p-3 flex items-center justify-center overflow-hidden group-hover/hobby:border-black/25 group-hover/hobby:shadow-md transition-all duration-300">
+                    <motion.div
+                      className="w-full h-full flex items-center justify-center mix-blend-multiply pointer-events-none"
+                      animate={hobby.animateProps}
+                      transition={{
+                        duration: hobby.duration,
+                        repeat: Infinity,
+                        ease: 'easeInOut',
+                      }}
+                    >
+                      <img
+                        src={hobby.image}
+                        alt={hobby.title}
+                        loading="lazy"
+                        decoding="async"
+                        className="w-full h-full object-contain drop-shadow-2xl -rotate-2 group-hover/hobby:rotate-0 group-hover/hobby:scale-105 transition-transform duration-500"
+                      />
+                    </motion.div>
+                  </div>
+
+                  <div className="space-y-1">
+                    <h5 className="text-gn-highlight font-bold text-sm">
+                      {hobby.title}
+                    </h5>
+                    <p className="text-slate-700 text-xs font-normal leading-relaxed">
+                      {hobby.description}
+                    </p>
+                  </div>
+                </div>
+              </BeamCard>
+            </div>
           ))}
         </div>
       </div>

@@ -233,7 +233,7 @@ export default function EducationSection() {
             <GraduationCap className="text-gn-highlight" size={28} />
             Formação Acadêmica & Certificações
           </h2>
-          <p className="text-sm text-gn-highlight/85 font-normal leading-relaxed max-w-2xl">
+          <p className="inline-block px-3.5 py-1.5 rounded-xl bg-white/75 backdrop-blur-md border border-black/10 text-sm text-slate-800 font-normal leading-relaxed max-w-2xl">
             Placas acadêmicas com pilares desenvolvidos e credenciais técnicas verificáveis.
           </p>
         </div>

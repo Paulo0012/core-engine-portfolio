@@ -43,6 +43,8 @@ interface ColumnDef {
   title: string;
   tagline: string;
   icon: React.ReactNode;
+  topStrip: string;
+  ledDot: string;
   headerBorder: string;
   headerBg: string;
   iconContainer: string;
@@ -56,33 +58,39 @@ const COLUMNS: ColumnDef[] = [
     title: 'Fullstack',
     tagline: 'Sistemas distribuídos, APIs escaláveis e interfaces modernas',
     icon: <Code2 size={20} className="text-gn-highlight" />,
-    headerBorder: 'border-gn-surface/40 hover:border-gn-surface/80',
-    headerBg: 'bg-gradient-to-b from-gn-surface/20 via-gn-surface/10 to-transparent',
-    iconContainer: 'bg-gn-surface/25 border-gn-surface/50 text-gn-highlight',
+    topStrip: 'bg-gn-highlight',
+    ledDot: 'bg-gn-highlight',
+    headerBorder: 'border-black/15 hover:border-black/35',
+    headerBg: 'bg-white/80 hover:bg-white/95',
+    iconContainer: 'bg-gn-surface/15 border-black/15 text-gn-highlight group-hover/col:bg-gn-highlight group-hover/col:text-gn-bg transition-colors duration-300',
     titleColor: 'text-gn-highlight',
-    badgeClass: 'bg-gn-surface/25 text-gn-highlight border-gn-surface/40',
+    badgeClass: 'bg-gn-surface/15 text-gn-highlight border-black/15 group-hover/col:bg-gn-highlight group-hover/col:text-gn-bg transition-colors duration-300',
   },
   {
     key: 'MACHINE_LEARNING',
     title: 'Machine Learning',
     tagline: 'Visão computacional, redes neurais e inteligência aplicada',
     icon: <Sparkles size={20} className="text-gn-highlight" />,
-    headerBorder: 'border-gn-surface/40 hover:border-gn-surface/80',
-    headerBg: 'bg-gradient-to-b from-gn-surface/20 via-gn-surface/10 to-transparent',
-    iconContainer: 'bg-gn-surface/25 border-gn-surface/50 text-gn-highlight',
+    topStrip: 'bg-gn-accent',
+    ledDot: 'bg-gn-accent',
+    headerBorder: 'border-black/15 hover:border-black/35',
+    headerBg: 'bg-white/80 hover:bg-white/95',
+    iconContainer: 'bg-gn-surface/15 border-black/15 text-gn-highlight group-hover/col:bg-gn-highlight group-hover/col:text-gn-bg transition-colors duration-300',
     titleColor: 'text-gn-highlight',
-    badgeClass: 'bg-gn-surface/25 text-gn-highlight border-gn-surface/40',
+    badgeClass: 'bg-gn-surface/15 text-gn-highlight border-black/15 group-hover/col:bg-gn-highlight group-hover/col:text-gn-bg transition-colors duration-300',
   },
   {
     key: 'HARDWARE',
     title: 'Hardware',
     tagline: 'IoT, sistemas embarcados, sensores e telemetria',
     icon: <Cpu size={20} className="text-gn-highlight" />,
-    headerBorder: 'border-gn-surface/40 hover:border-gn-surface/80',
-    headerBg: 'bg-gradient-to-b from-gn-surface/20 via-gn-surface/10 to-transparent',
-    iconContainer: 'bg-gn-surface/25 border-gn-surface/50 text-gn-highlight',
+    topStrip: 'bg-gn-surface',
+    ledDot: 'bg-gn-surface',
+    headerBorder: 'border-black/15 hover:border-black/35',
+    headerBg: 'bg-white/80 hover:bg-white/95',
+    iconContainer: 'bg-gn-surface/15 border-black/15 text-gn-highlight group-hover/col:bg-gn-highlight group-hover/col:text-gn-bg transition-colors duration-300',
     titleColor: 'text-gn-highlight',
-    badgeClass: 'bg-gn-surface/25 text-gn-highlight border-gn-surface/40',
+    badgeClass: 'bg-gn-surface/15 text-gn-highlight border-black/15 group-hover/col:bg-gn-highlight group-hover/col:text-gn-bg transition-colors duration-300',
   },
 ];
 
@@ -199,13 +207,13 @@ export default function ProjectsSection({ projects, loading = false }: ProjectsS
     <section id="projetos" className="scroll-mt-32 pt-16">
       {/* CABEÇALHO CENTRALIZADO DA SEÇÃO */}
       <div className="text-center max-w-2xl mx-auto mb-16 space-y-3">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gn-surface/20 border border-gn-surface/40 text-[11px] font-mono uppercase tracking-[0.25em] text-gn-highlight shadow-xs">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/80 backdrop-blur-md border border-black/15 text-[11px] font-mono uppercase tracking-[0.25em] text-gn-highlight shadow-xs">
           <FolderGit2 size={14} className="text-gn-highlight" /> Engenharia Aplicada & Cases
         </div>
         <h2 className="text-3xl lg:text-4xl font-bold text-gn-highlight tracking-tight">
           Estudos de Caso
         </h2>
-        <p className="text-xs lg:text-sm text-gn-highlight/85 font-normal leading-relaxed max-w-lg mx-auto">
+        <p className="text-xs lg:text-sm text-slate-800 bg-white/75 backdrop-blur-md border border-black/10 px-4 py-2 rounded-2xl font-normal leading-relaxed max-w-lg mx-auto shadow-xs">
           Projetos autorais categorizados em 3 pilares técnicos de especialidade, com prévias interativas e dossiês de arquitetura.
         </p>
       </div>
@@ -251,23 +259,27 @@ export default function ProjectsSection({ projects, loading = false }: ProjectsS
           const hiddenOnMobile = mobileFilter !== 'ALL' && mobileFilter !== col.key;
 
           return (
-            <div key={col.key} className={`${hiddenOnMobile ? 'hidden lg:flex' : 'flex'} flex-col gap-6`}>
-              {/* CABEÇALHO FIXO TEMÁTICO DA COLUNA COM ALTURA PADRONIZADA */}
-              <div className={`p-5 rounded-2xl border ${col.headerBorder} ${col.headerBg} backdrop-blur-md flex flex-col justify-between min-h-[135px] shadow-xs transition-all`}>
-                <div className="flex items-center justify-between w-full mb-3">
+            <div key={col.key} className={`${hiddenOnMobile ? 'hidden lg:flex' : 'flex'} flex-col gap-6 group/col`}>
+              {/* CABEÇALHO FIXO TEMÁTICO DA COLUNA COM FAIXA LED E CONTRASTE REFORÇADO */}
+              <div className={`relative overflow-hidden p-5 rounded-2xl border ${col.headerBorder} ${col.headerBg} backdrop-blur-md flex flex-col justify-between min-h-[140px] shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-300`}>
+                <div aria-hidden="true" className={`absolute top-0 inset-x-0 h-1 ${col.topStrip}`} />
+                <div className="flex items-center justify-between w-full mb-3 pt-1">
                   <div className="flex items-center gap-3">
                     <div className={`p-2 rounded-xl border ${col.iconContainer}`}>
                       {col.icon}
                     </div>
-                    <h3 className={`text-lg font-bold tracking-tight ${col.titleColor}`}>
-                      {col.title}
-                    </h3>
+                    <div className="flex items-center gap-2">
+                      <span className={`w-2 h-2 rounded-full ${col.ledDot} group-hover/col:animate-pulse`} />
+                      <h3 className={`text-lg font-bold tracking-tight ${col.titleColor}`}>
+                        {col.title}
+                      </h3>
+                    </div>
                   </div>
                   <span className={`text-[11px] font-mono font-bold px-3 py-1 rounded-full border ${col.badgeClass}`}>
                     {colProjects.length} {colProjects.length === 1 ? 'case' : 'cases'}
                   </span>
                 </div>
-                <p className="text-xs text-gn-accent font-light leading-relaxed">
+                <p className="text-xs text-slate-700 font-normal leading-relaxed">
                   {col.tagline}
                 </p>
               </div>
@@ -300,11 +312,12 @@ export default function ProjectsSection({ projects, loading = false }: ProjectsS
 
                     return (
                       <FadeUp key={p.id} delay={colIndex * 0.1 + pIndex * 0.05}>
-                        <BeamCard variant="hover" radius="3xl" className="h-full flex flex-col">
-                          <div 
-                            onClick={() => openProjectModal(p)}
-                            className="p-5 flex flex-col justify-between h-full hover:bg-white/30 transition-colors group cursor-pointer"
-                          >
+                        <div className="h-full transition-all duration-300 hover:-translate-y-1.5">
+                          <BeamCard variant="hover" radius="3xl" className="h-full flex flex-col shadow-xs hover:shadow-xl transition-shadow duration-300">
+                            <div 
+                              onClick={() => openProjectModal(p)}
+                              className="p-5 flex flex-col justify-between h-full bg-white/80 hover:bg-white/95 backdrop-blur-md border border-transparent hover:border-slate-400/60 rounded-[22.5px] transition-all duration-300 group cursor-pointer"
+                            >
                             {/* Mídia / Prévia no Topo */}
                             <div className="relative rounded-2xl overflow-hidden border border-gn-surface/30 bg-[#050505] aspect-video w-full shrink-0">
                               {cardVideoSrc && !isVideoFailed ? (
@@ -368,7 +381,7 @@ export default function ProjectsSection({ projects, loading = false }: ProjectsS
                                 </h4>
 
                                 {/* Descrição com altura padronizada */}
-                                <p className="text-xs text-gn-accent font-light leading-relaxed line-clamp-2 h-10">
+                                <p className="text-xs text-slate-700 font-normal leading-relaxed line-clamp-2 h-10">
                                   {p.description || p.problem_statement}
                                 </p>
                               </div>
@@ -400,15 +413,16 @@ export default function ProjectsSection({ projects, loading = false }: ProjectsS
                               </div>
 
                               {/* Rodapé de Ação */}
-                              <div className="pt-3 border-t border-gn-surface/20 flex items-center justify-between text-[11px] font-mono text-gn-accent group-hover:text-gn-highlight transition-colors">
-                                <span className="uppercase tracking-wider text-[10px]">Dossiê Técnico</span>
-                                <span className="flex items-center gap-1 font-bold group-hover:translate-x-0.5 transition-transform text-gn-highlight">
-                                  Explorar <ArrowUpRight size={13} />
+                              <div className="pt-3 border-t border-black/10 flex items-center justify-between text-[11px] font-mono text-gn-accent group-hover:text-gn-highlight transition-colors">
+                                <span className="uppercase tracking-wider text-[10px] font-semibold">Dossiê Técnico</span>
+                                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-gn-surface/15 group-hover:bg-gn-highlight group-hover:text-gn-bg font-bold transition-all text-gn-highlight">
+                                  Ver detalhes / Arquitetura <ArrowUpRight size={13} className="group-hover:translate-x-0.5 transition-transform" />
                                 </span>
                               </div>
                             </div>
                           </div>
                         </BeamCard>
+                        </div>
                       </FadeUp>
                     );
                   })
