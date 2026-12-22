@@ -183,8 +183,8 @@ export default function ExperienceSection() {
   };
 
   return (
-    <section id="experiencia" className="scroll-mt-32 pt-16">
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+    <section id="experiencia" className="scroll-mt-24 pt-9 md:pt-11">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
         <div className="space-y-2">
           <h2 className="text-2xl font-medium text-gn-highlight tracking-tight flex items-center gap-3">
             <Briefcase className="text-gn-highlight" size={28} />

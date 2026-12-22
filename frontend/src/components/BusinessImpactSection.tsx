@@ -149,7 +149,7 @@ export default function BusinessImpactSection({
   };
 
   return (
-    <section id="impacto" className="scroll-mt-32 pt-16 space-y-12">
+    <section id="impacto" className="scroll-mt-24 pt-9 md:pt-11 space-y-9">
       {/* 1. CABEÇALHO & MANIFESTO CENTRAL */}
       <div className="max-w-3xl space-y-4">
         <span className="inline-flex items-center px-3.5 py-1.5 rounded-full bg-white/80 backdrop-blur-md border border-black/10 text-[10px] font-mono font-bold uppercase tracking-[0.2em] text-slate-900 shadow-xs">

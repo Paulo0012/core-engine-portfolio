@@ -11,8 +11,8 @@ export default function HeroSection({ projectsCount = 0 }: HeroSectionProps) {
   };
 
   return (
-    <section id="sobre" className="min-h-[90vh] flex items-center pt-20 border-b border-gn-surface">
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center w-full">
+    <section id="sobre" className="min-h-[76vh] lg:min-h-[80vh] flex items-center pt-16 pb-10 border-b border-gn-surface">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-center w-full">
 
         {/* TEXT CONTENT - Text Ticker */}
         <div className="w-full flex flex-col gap-4 py-4 z-10">
@@ -52,7 +52,7 @@ export default function HeroSection({ projectsCount = 0 }: HeroSectionProps) {
           </div> {/* FIM DO WRAPPER DO CARROSSEL */}
 
           {/* Info Cards Extras + CTAs */}
-          <div className="flex flex-wrap items-center gap-4 mt-8">
+          <div className="flex flex-wrap items-center gap-4 mt-5">
             <div className="flex flex-col p-5 bg-white/35 backdrop-blur-md rounded-xl border border-black/10 w-32 hover:bg-gn-surface/20 transition-colors">
               <span className="text-3xl font-light text-gn-highlight tracking-tighter">2+</span>
               <span className="text-[10px] text-gn-accent uppercase tracking-widest mt-1">Anos Exp.</span>

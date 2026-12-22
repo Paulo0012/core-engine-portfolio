@@ -58,7 +58,7 @@ export default function Dashboard() {
       </div>
 
       {/* CONTEÚDO PRINCIPAL (z-index maior para ficar acima do vídeo) */}
-      <div className="relative z-10 space-y-20 pb-16 px-6 lg:px-20 max-w-6xl mx-auto text-gn-text">
+      <div className="relative z-10 space-y-10 md:space-y-12 pb-12 px-6 lg:px-20 max-w-6xl mx-auto text-gn-text">
         <HeroSection projectsCount={projects.length} />
         <FadeUp><AboutSection /></FadeUp>
         <FadeUp><EducationSection /></FadeUp>

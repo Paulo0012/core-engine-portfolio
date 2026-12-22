@@ -5,6 +5,17 @@ import react from '@vitejs/plugin-react'
 export default defineConfig({
   plugins: [react()],
   build: {
-    sourcemap: false // REMOVE SOURCE MAPS EM PRODUCAO
-  }
+    sourcemap: false,
+    rolldownOptions: {
+      output: {
+        codeSplitting: {
+          groups: [
+            { name: 'vendor-react', test: /node_modules[\\/](react|react-dom|react-router-dom)/ },
+            { name: 'vendor-motion', test: /node_modules[\\/]framer-motion/ },
+            { name: 'vendor-icons', test: /node_modules[\\/](lucide-react|react-icons)/ },
+          ],
+        },
+      },
+    },
+  },
 })

@@ -165,8 +165,8 @@ export default function AboutSection() {
   };
 
   return (
-    <section ref={sectionRef} id="sobre-detalhe" className="scroll-mt-32 pt-16">
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+    <section ref={sectionRef} id="sobre-detalhe" className="scroll-mt-24 pt-9 md:pt-11">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
         <div className="space-y-2">
           <h2 className="text-2xl font-medium text-gn-highlight tracking-tight flex items-center gap-3">
             <User className="text-gn-highlight" size={28} />
@@ -394,7 +394,7 @@ export default function AboutSection() {
       </div>
 
       {/* Seção de hobbies / Quando não estou programando */}
-      <div className="mt-16">
+      <div className="mt-10 md:mt-12">
         <div className="mb-6">
           <h4 className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/80 backdrop-blur-md border border-black/15 text-[11px] font-mono font-black uppercase tracking-[0.2em] text-slate-900 shadow-xs">
             <span className="w-1.5 h-1.5 rounded-full bg-gn-highlight" />

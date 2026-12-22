@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { ComponentType } from 'react';
 import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -42,7 +42,7 @@ const DEFAULT_DELIVERABLES: DeliverableItem[] = [
       'Padronização visual e redução drástica de erros operacionais manuais.',
     ],
     impactBadge: 'Pronto para uso executivo',
-    imageUrl: '/deliverables/01_excel.png',
+    imageUrl: '/deliverables/01_excel.webp',
     topStripClass: 'bg-emerald-600/85',
     accentDotClass: 'bg-emerald-600',
     icon: FileSpreadsheet,
@@ -59,7 +59,7 @@ const DEFAULT_DELIVERABLES: DeliverableItem[] = [
       'Tratamento, limpeza e consolidação automatizada via Power Query (ETL).',
     ],
     impactBadge: 'Decisão baseada em dados',
-    imageUrl: '/deliverables/02_power_bi.png',
+    imageUrl: '/deliverables/02_power_bi.webp',
     topStripClass: 'bg-amber-500/85',
     accentDotClass: 'bg-amber-500',
     icon: BarChart3,
@@ -76,7 +76,7 @@ const DEFAULT_DELIVERABLES: DeliverableItem[] = [
       'Organização clara de fluxos, regras de negócio e guias de implantação.',
     ],
     impactBadge: 'Pronto para uso executivo',
-    imageUrl: '/deliverables/03_word.png',
+    imageUrl: '/deliverables/03_word.webp',
     topStripClass: 'bg-blue-600/85',
     accentDotClass: 'bg-blue-600',
     icon: FileText,
@@ -93,7 +93,7 @@ const DEFAULT_DELIVERABLES: DeliverableItem[] = [
       'Material executivo enxuto pronto para envio a diretoria, clientes ou editais.',
     ],
     impactBadge: 'Automação & Consolidação',
-    imageUrl: '/deliverables/04_pdf_relatorios.png',
+    imageUrl: '/deliverables/04_pdf_relatorios.webp',
     topStripClass: 'bg-purple-700/80',
     accentDotClass: 'bg-purple-700',
     icon: FileCheck2,
@@ -110,6 +110,17 @@ export default function DeliverablesFolder({
   const [isOpen, setIsOpen] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
   const [lightboxItem, setLightboxItem] = useState<DeliverableItem | null>(null);
+  const hasPreloaded = useRef(false);
+
+  const preloadDeliverableImages = () => {
+    if (hasPreloaded.current || typeof window === 'undefined') return;
+    hasPreloaded.current = true;
+    deliverables.forEach((item) => {
+      const img = new window.Image();
+      img.decoding = 'async';
+      img.src = item.imageUrl;
+    });
+  };
 
   useEffect(() => {
     if (!lightboxItem) return undefined;
@@ -130,7 +141,7 @@ export default function DeliverablesFolder({
   }, [lightboxItem]);
 
   return (
-    <section id="entregaveis" className="scroll-mt-32 pt-16 space-y-10">
+    <section id="entregaveis" className="scroll-mt-24 pt-9 md:pt-11 space-y-7">
       {/* Cabeçalho da Seção */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div className="space-y-3">
@@ -157,17 +168,21 @@ export default function DeliverablesFolder({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96 }}
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className="flex justify-center pt-10 pb-4"
+            className="flex justify-center pt-6 pb-2"
           >
             <div
               className="w-full max-w-lg relative"
               style={{ perspective: '1200px' }}
-              onMouseEnter={() => setIsHovered(true)}
+              onMouseEnter={() => {
+                setIsHovered(true);
+                preloadDeliverableImages();
+              }}
               onMouseLeave={() => setIsHovered(false)}
             >
               <button
                 type="button"
                 onClick={() => {
+                  preloadDeliverableImages();
                   setIsHovered(false);
                   setIsOpen(true);
                 }}
@@ -464,6 +479,8 @@ export default function DeliverablesFolder({
                       <img
                         src={lightboxItem.imageUrl}
                         alt={lightboxItem.title}
+                        loading="lazy"
+                        decoding="async"
                         className="w-full max-h-[62vh] object-contain mx-auto"
                       />
                     </div>

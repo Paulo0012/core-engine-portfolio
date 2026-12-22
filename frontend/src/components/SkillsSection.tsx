@@ -410,7 +410,7 @@ export default function SkillsSection() {
   };
 
   return (
-    <section id="habilidades" className="scroll-mt-32 pt-16 space-y-8">
+    <section id="habilidades" className="scroll-mt-24 pt-9 md:pt-11 space-y-6">
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div className="space-y-3">
           <h2 className="inline-flex items-center gap-3 px-4 py-2 rounded-xl bg-white/80 backdrop-blur-md border border-black/10 shadow-sm text-2xl font-medium text-slate-900 tracking-tight">
@@ -605,7 +605,7 @@ export default function SkillsSection() {
 
       {/* Habilidades Dinâmicas cadastradas pelo Admin CMS */}
       {cmsCategories.length > 0 && (
-        <div className="mt-10 space-y-4">
+        <div className="mt-8 space-y-4">
           <div className="flex items-center justify-between">
             <h3 className="text-xs font-mono font-bold uppercase tracking-[0.25em] text-gn-accent">
               Competências Complementares

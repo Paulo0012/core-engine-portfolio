@@ -253,8 +253,8 @@ export default function TechStackSection({ projects = [] }: TechStackSectionProp
   const SelectedIcon = selectedTech?.icon;
 
   return (
-    <section id="linguagens" className="scroll-mt-32 pt-16 overflow-hidden">
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+    <section id="linguagens" className="scroll-mt-24 pt-9 md:pt-11 overflow-hidden">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7">
         <div className="space-y-2">
           <h2 className="text-2xl font-medium text-gn-highlight tracking-tight flex items-center gap-3">
             <Code2 className="text-gn-highlight" size={28} />

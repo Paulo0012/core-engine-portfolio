@@ -45,13 +45,13 @@ export default function ArchitectureSection() {
   };
 
   return (
-    <section id="arquitetura" className="scroll-mt-32 pt-16 space-y-10">
+    <section id="arquitetura" className="scroll-mt-24 pt-9 md:pt-11 space-y-8">
       {/* Cabeçalho */}
       <div className="space-y-3 max-w-3xl">
-        <h2 className="text-2xl sm:text-3xl font-black font-mono text-gn-highlight tracking-tight">
+        <h2 className="inline-flex items-center px-4 py-2 rounded-xl bg-white/80 backdrop-blur-md border border-black/10 shadow-sm text-2xl sm:text-3xl font-black font-mono text-slate-900 tracking-tight">
           {'{_ ARQUITETURA DE SISTEMAS & DADOS }'}
         </h2>
-        <p className="text-sm text-gn-highlight/85 font-normal leading-relaxed">
+        <p className="block px-4 py-2.5 rounded-2xl bg-white/80 backdrop-blur-md border border-black/10 shadow-sm text-sm text-slate-700 font-normal leading-relaxed">
           Infraestrutura e engenharia em movimento: modelagem relacional, automação de processos, esteiras CI/CD e pipelines de dados
         </p>
       </div>
@@ -70,7 +70,7 @@ export default function ArchitectureSection() {
               className={`group px-4 py-3.5 rounded-xl border text-left font-mono transition-all duration-300 flex items-center gap-3 ${
                 isActive
                   ? 'bg-gn-highlight text-gn-bg border-gn-highlight shadow-lg shadow-black/15 -translate-y-0.5'
-                  : 'bg-white/40 backdrop-blur-md text-gn-highlight border-black/10 hover:bg-white/70 hover:border-gn-highlight/30'
+                  : 'bg-white/80 text-slate-900 border-black/10 hover:bg-white/95 hover:border-gn-highlight/30'
               }`}
             >
               <div

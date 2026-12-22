@@ -226,8 +226,8 @@ export default function EducationSection() {
   const isPdfFile = Boolean(certHref && /\.pdf(\?|$)/i.test(certHref));
 
   return (
-    <section id="formacoes" className="scroll-mt-32 pt-16">
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+    <section id="formacoes" className="scroll-mt-24 pt-9 md:pt-11">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
         <div className="space-y-2">
           <h2 className="text-2xl font-medium text-gn-highlight tracking-tight flex items-center gap-3">
             <GraduationCap className="text-gn-highlight" size={28} />
@@ -595,7 +595,13 @@ export default function EducationSection() {
                   </div>
                 ) : isImageFile ? (
                   <div className="rounded-xl overflow-hidden border border-gn-surface bg-black/10 flex justify-center">
-                    <img src={certHref} alt={selectedCert.name} className="max-h-[55vh] object-contain" />
+                    <img
+                      src={certHref}
+                      alt={selectedCert.name}
+                      loading="lazy"
+                      decoding="async"
+                      className="max-h-[55vh] object-contain"
+                    />
                   </div>
                 ) : isPdfFile ? (
                   <div className="rounded-xl overflow-hidden border border-gn-surface bg-white h-[55vh] w-full">

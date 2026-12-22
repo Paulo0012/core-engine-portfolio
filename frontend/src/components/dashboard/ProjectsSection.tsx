@@ -204,9 +204,9 @@ export default function ProjectsSection({ projects, loading = false }: ProjectsS
   };
 
   return (
-    <section id="projetos" className="scroll-mt-32 pt-16">
+    <section id="projetos" className="scroll-mt-24 pt-9 md:pt-11">
       {/* CABEÇALHO CENTRALIZADO DA SEÇÃO */}
-      <div className="text-center max-w-2xl mx-auto mb-16 space-y-3">
+      <div className="text-center max-w-2xl mx-auto mb-10 space-y-3">
         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/80 backdrop-blur-md border border-black/15 text-[11px] font-mono uppercase tracking-[0.25em] text-gn-highlight shadow-xs">
           <FolderGit2 size={14} className="text-gn-highlight" /> Engenharia Aplicada & Cases
         </div>
@@ -316,7 +316,7 @@ export default function ProjectsSection({ projects, loading = false }: ProjectsS
                           <BeamCard variant="hover" radius="3xl" className="h-full flex flex-col shadow-xs hover:shadow-xl transition-shadow duration-300">
                             <div 
                               onClick={() => openProjectModal(p)}
-                              className="p-5 flex flex-col justify-between h-full bg-white/80 hover:bg-white/95 backdrop-blur-md border border-transparent hover:border-slate-400/60 rounded-[22.5px] transition-all duration-300 group cursor-pointer"
+                              className="p-5 flex flex-col justify-between h-full bg-white/90 hover:bg-white border border-transparent hover:border-slate-400/60 rounded-[22.5px] transition-all duration-300 group cursor-pointer"
                             >
                             {/* Mídia / Prévia no Topo */}
                             <div className="relative rounded-2xl overflow-hidden border border-gn-surface/30 bg-[#050505] aspect-video w-full shrink-0">
@@ -507,6 +507,8 @@ export default function ProjectsSection({ projects, loading = false }: ProjectsS
                   <div className="rounded-xl overflow-hidden border border-gn-surface bg-black">
                     <video
                       src={fallbackVideoSrc}
+                      poster={getMediaUrl(selectedProject.cover_image) || undefined}
+                      preload="metadata"
                       controls
                       className="w-full max-h-[500px] object-contain"
                     />
@@ -625,6 +627,8 @@ export default function ProjectsSection({ projects, loading = false }: ProjectsS
           <img
             src={lightboxImg.src}
             alt={lightboxImg.caption || 'Imagem ampliada'}
+            loading="lazy"
+            decoding="async"
             className="max-w-full max-h-[82vh] rounded-xl object-contain shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           />

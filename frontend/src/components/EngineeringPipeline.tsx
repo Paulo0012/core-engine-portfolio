@@ -344,7 +344,7 @@ export default function EngineeringPipeline() {
   const CurrentStepIcon = currentStep.icon;
 
   return (
-    <section id="engenharia" className="scroll-mt-32 pt-16 space-y-14">
+    <section id="engenharia" className="scroll-mt-24 pt-9 md:pt-11 space-y-10">
       {/* Cabeçalho da Seção */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div className="space-y-3">
