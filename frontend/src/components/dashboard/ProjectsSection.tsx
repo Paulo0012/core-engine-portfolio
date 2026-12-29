@@ -6,7 +6,12 @@ import {
 } from 'lucide-react';
 import BeamCard from '../ui/BeamCard';
 import FadeUp from '../ui/FadeUp';
-import { getDirectVideoUrl, getGoogleDriveEmbedUrl } from '../../utils/videoUrl';
+import {
+  getDirectVideoUrl,
+  getGoogleDriveEmbedUrl,
+  getGoogleDriveThumbnailUrl,
+  isGoogleDriveUrl,
+} from '../../utils/videoUrl';
 
 interface ProjectGallery {
   id: number;
@@ -127,6 +132,7 @@ export default function ProjectsSection({ projects, loading = false }: ProjectsS
   const [lightboxImg, setLightboxImg] = useState<{ src: string; caption?: string } | null>(null);
   const [mobileFilter, setMobileFilter] = useState<'ALL' | ColumnDef['key']>('ALL');
   const [failedCardVideos, setFailedCardVideos] = useState<Record<string, boolean>>({});
+  const [failedCardThumbs, setFailedCardThumbs] = useState<Record<string, boolean>>({});
 
   const initialCaseParam =
     typeof window !== 'undefined'
@@ -302,11 +308,18 @@ export default function ProjectsSection({ projects, loading = false }: ProjectsS
                 ) : (
                   colProjects.map((p, pIndex) => {
                     const coverUrl = getMediaUrl(p.cover_image);
+                    const driveThumbUrl = !failedCardThumbs[String(p.id)]
+                      ? getGoogleDriveThumbnailUrl(p.video_url)
+                      : null;
+                    const effectiveCoverUrl = coverUrl || driveThumbUrl || '';
                     const hasVideo = Boolean(p.video_url || p.video_demo);
                     const projectKey = String(p.id);
                     const externalStreamUrl = !failedCardVideos[projectKey]
                       ? getDirectVideoUrl(p.video_url)
                       : null;
+                    const isDriveStream = Boolean(
+                      externalStreamUrl && isGoogleDriveUrl(p.video_url),
+                    );
                     const cardVideoSrc = externalStreamUrl || getMediaUrl(p.video_demo);
                     const isVideoFailed = Boolean(failedCardVideos[projectKey] && !p.video_demo);
 
@@ -324,7 +337,8 @@ export default function ProjectsSection({ projects, loading = false }: ProjectsS
                                 <video
                                   key={cardVideoSrc}
                                   src={cardVideoSrc}
-                                  poster={coverUrl || undefined}
+                                  poster={effectiveCoverUrl || undefined}
+                                  crossOrigin={isDriveStream ? 'anonymous' : undefined}
                                   autoPlay
                                   muted
                                   loop
@@ -335,12 +349,17 @@ export default function ProjectsSection({ projects, loading = false }: ProjectsS
                                   }
                                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                                 />
-                              ) : coverUrl ? (
+                              ) : effectiveCoverUrl ? (
                                 <img 
-                                  src={coverUrl} 
+                                  src={effectiveCoverUrl} 
                                   alt={p.title}
                                   loading="lazy"
                                   decoding="async"
+                                  onError={() => {
+                                    if (!coverUrl && driveThumbUrl) {
+                                      setFailedCardThumbs((prev) => ({ ...prev, [projectKey]: true }));
+                                    }
+                                  }}
                                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" 
                                 />
                               ) : p.video_url ? (

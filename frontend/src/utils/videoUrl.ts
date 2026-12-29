@@ -47,7 +47,17 @@ export function getGoogleDriveEmbedUrl(url?: string | null): string | null {
 
 export function getGoogleDriveStreamUrl(url?: string | null): string | null {
   const fileId = extractGoogleDriveFileId(url);
-  return fileId ? `https://drive.google.com/uc?export=download&id=${fileId}` : null;
+  return fileId
+    ? `https://drive.usercontent.google.com/download?id=${fileId}&export=download&confirm=t`
+    : null;
+}
+
+export function getGoogleDriveThumbnailUrl(
+  url?: string | null,
+  width = 1000,
+): string | null {
+  const fileId = extractGoogleDriveFileId(url);
+  return fileId ? `https://drive.google.com/thumbnail?id=${fileId}&sz=w${width}` : null;
 }
 
 export function getDirectVideoUrl(url?: string | null): string | null {
